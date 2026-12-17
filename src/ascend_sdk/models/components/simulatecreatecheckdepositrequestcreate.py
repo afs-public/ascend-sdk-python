@@ -2,8 +2,27 @@
 
 from __future__ import annotations
 from .decimalcreate import DecimalCreate, DecimalCreateTypedDict
+from ascend_sdk import utils
 from ascend_sdk.types import BaseModel
-from typing_extensions import TypedDict
+from ascend_sdk.utils import validate_open_enum
+from enum import Enum
+from pydantic.functional_validators import PlainValidator
+from typing import Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+class CheckType(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""The type of the simulated check"""
+
+    CHECK_TYPE_UNSPECIFIED = "CHECK_TYPE_UNSPECIFIED"
+    BUSINESS = "BUSINESS"
+    CERTIFIED = "CERTIFIED"
+    CORPORATE = "CORPORATE"
+    FOREIGN = "FOREIGN"
+    OFFICIAL = "OFFICIAL"
+    OTHER = "OTHER"
+    PERSONAL = "PERSONAL"
+    TREASURY = "TREASURY"
 
 
 class SimulateCreateCheckDepositRequestCreateTypedDict(TypedDict):
@@ -18,6 +37,8 @@ class SimulateCreateCheckDepositRequestCreateTypedDict(TypedDict):
     """
     parent: str
     r"""The parent account of the check deposit"""
+    check_type: NotRequired[CheckType]
+    r"""The type of the simulated check"""
 
 
 class SimulateCreateCheckDepositRequestCreate(BaseModel):
@@ -33,3 +54,8 @@ class SimulateCreateCheckDepositRequestCreate(BaseModel):
 
     parent: str
     r"""The parent account of the check deposit"""
+
+    check_type: Annotated[
+        Optional[CheckType], PlainValidator(validate_open_enum(False))
+    ] = None
+    r"""The type of the simulated check"""

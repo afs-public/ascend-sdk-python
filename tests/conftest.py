@@ -4,10 +4,10 @@ import random
 import time
 import uuid
 from typing import Optional
+from zoneinfo import ZoneInfo
 import pytest
 import requests
 
-import pytz
 from typing import Optional
 from ascend_sdk import SDK
 from ascend_sdk.models import components
@@ -44,7 +44,7 @@ def retry_on_transient_error(op, max_attempts=20, delay_seconds=2):
 
 @pytest.fixture
 def current_time():
-    ct_timezone = pytz.timezone("America/Chicago")
+    ct_timezone = ZoneInfo("America/Chicago")
     return datetime.datetime.now(ct_timezone)
 
 

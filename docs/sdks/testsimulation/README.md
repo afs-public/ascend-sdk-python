@@ -5,6 +5,10 @@
 
 ### Available Operations
 
+* [force_approve_holdings_group_deposit](#force_approve_holdings_group_deposit) - Force Approve Holdings Group Deposit
+* [force_reject_holdings_group_deposit](#force_reject_holdings_group_deposit) - Force Reject Holdings Group Deposit
+* [force_approve_holdings_group_withdrawal](#force_approve_holdings_group_withdrawal) - Force Approve Holdings Group Withdrawal
+* [force_reject_holdings_group_withdrawal](#force_reject_holdings_group_withdrawal) - Force Reject Holdings Group Withdrawal
 * [simulate_create_check_deposit](#simulate_create_check_deposit) - Simulate Check Deposit Creation
 * [force_approve_check_deposit](#force_approve_check_deposit) - Check Deposit Approval
 * [force_approve_ach_deposit](#force_approve_ach_deposit) - ACH Deposit Approval
@@ -29,6 +33,226 @@
 * [force_reject_cash_journal](#force_reject_cash_journal) - Force Reject Cash Journal
 * [force_approve_position_journal](#force_approve_position_journal) - Force Approve Position Journal
 * [force_reject_position_journal](#force_reject_position_journal) - Force Reject Position Journal
+
+## force_approve_holdings_group_deposit
+
+Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceApprove" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.test_simulation.force_approve_holdings_group_deposit(holdings_group_id="01H8FB90ZRRFWXB4XC2JPJ1D4Y", deposit_id="20260430000001", force_approve_holdings_group_deposit_request_create={
+        "name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001",
+    })
+
+    assert res.holdings_group_deposit is not None
+
+    # Handle response
+    print(res.holdings_group_deposit)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                            | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          | Example                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `holdings_group_id`                                                                                                                  | *str*                                                                                                                                | :heavy_check_mark:                                                                                                                   | The holdingsGroup id.                                                                                                                | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                           |
+| `deposit_id`                                                                                                                         | *str*                                                                                                                                | :heavy_check_mark:                                                                                                                   | The deposit id.                                                                                                                      | 20260430000001                                                                                                                       |
+| `force_approve_holdings_group_deposit_request_create`                                                                                | [components.ForceApproveHoldingsGroupDepositRequestCreate](../../models/components/forceapproveholdingsgroupdepositrequestcreate.md) | :heavy_check_mark:                                                                                                                   | N/A                                                                                                                                  |                                                                                                                                      |
+| `retries`                                                                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                     | :heavy_minus_sign:                                                                                                                   | Configuration to override the default retry behavior of the client.                                                                  |                                                                                                                                      |
+
+### Response
+
+**[operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse](../../models/operations/holdingsgroupdepositsforceapproveholdingsgroupdepositresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| errors.Status    | 400, 403, 404    | application/json |
+| errors.SDKError  | 4XX, 5XX         | \*/\*            |
+
+## force_reject_holdings_group_deposit
+
+Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceReject" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.test_simulation.force_reject_holdings_group_deposit(holdings_group_id="01H8FB90ZRRFWXB4XC2JPJ1D4Y", deposit_id="20260430000001", force_reject_holdings_group_deposit_request_create={
+        "name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001",
+    })
+
+    assert res.holdings_group_deposit is not None
+
+    # Handle response
+    print(res.holdings_group_deposit)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                          | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        | Example                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `holdings_group_id`                                                                                                                | *str*                                                                                                                              | :heavy_check_mark:                                                                                                                 | The holdingsGroup id.                                                                                                              | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                         |
+| `deposit_id`                                                                                                                       | *str*                                                                                                                              | :heavy_check_mark:                                                                                                                 | The deposit id.                                                                                                                    | 20260430000001                                                                                                                     |
+| `force_reject_holdings_group_deposit_request_create`                                                                               | [components.ForceRejectHoldingsGroupDepositRequestCreate](../../models/components/forcerejectholdingsgroupdepositrequestcreate.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |                                                                                                                                    |
+| `retries`                                                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                   | :heavy_minus_sign:                                                                                                                 | Configuration to override the default retry behavior of the client.                                                                |                                                                                                                                    |
+
+### Response
+
+**[operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse](../../models/operations/holdingsgroupdepositsforcerejectholdingsgroupdepositresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| errors.Status    | 400, 403, 404    | application/json |
+| errors.SDKError  | 4XX, 5XX         | \*/\*            |
+
+## force_approve_holdings_group_withdrawal
+
+Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceApprove" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.test_simulation.force_approve_holdings_group_withdrawal(holdings_group_id="01H8FB90ZRRFWXB4XC2JPJ1D4Y", withdrawal_id="20260430000001", force_approve_holdings_group_withdrawal_request_create={
+        "name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001",
+    })
+
+    assert res.holdings_group_withdrawal is not None
+
+    # Handle response
+    print(res.holdings_group_withdrawal)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                  | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                | Example                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `holdings_group_id`                                                                                                                        | *str*                                                                                                                                      | :heavy_check_mark:                                                                                                                         | The holdingsGroup id.                                                                                                                      | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                                 |
+| `withdrawal_id`                                                                                                                            | *str*                                                                                                                                      | :heavy_check_mark:                                                                                                                         | The withdrawal id.                                                                                                                         | 20260430000001                                                                                                                             |
+| `force_approve_holdings_group_withdrawal_request_create`                                                                                   | [components.ForceApproveHoldingsGroupWithdrawalRequestCreate](../../models/components/forceapproveholdingsgroupwithdrawalrequestcreate.md) | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |                                                                                                                                            |
+| `retries`                                                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                           | :heavy_minus_sign:                                                                                                                         | Configuration to override the default retry behavior of the client.                                                                        |                                                                                                                                            |
+
+### Response
+
+**[operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse](../../models/operations/holdingsgroupwithdrawalsforceapproveholdingsgroupwithdrawalresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| errors.Status    | 400, 403, 404    | application/json |
+| errors.SDKError  | 4XX, 5XX         | \*/\*            |
+
+## force_reject_holdings_group_withdrawal
+
+Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceReject" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.test_simulation.force_reject_holdings_group_withdrawal(holdings_group_id="01H8FB90ZRRFWXB4XC2JPJ1D4Y", withdrawal_id="20260430000001", force_reject_holdings_group_withdrawal_request_create={
+        "name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001",
+    })
+
+    assert res.holdings_group_withdrawal is not None
+
+    # Handle response
+    print(res.holdings_group_withdrawal)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                | Type                                                                                                                                     | Required                                                                                                                                 | Description                                                                                                                              | Example                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `holdings_group_id`                                                                                                                      | *str*                                                                                                                                    | :heavy_check_mark:                                                                                                                       | The holdingsGroup id.                                                                                                                    | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                               |
+| `withdrawal_id`                                                                                                                          | *str*                                                                                                                                    | :heavy_check_mark:                                                                                                                       | The withdrawal id.                                                                                                                       | 20260430000001                                                                                                                           |
+| `force_reject_holdings_group_withdrawal_request_create`                                                                                  | [components.ForceRejectHoldingsGroupWithdrawalRequestCreate](../../models/components/forcerejectholdingsgroupwithdrawalrequestcreate.md) | :heavy_check_mark:                                                                                                                       | N/A                                                                                                                                      |                                                                                                                                          |
+| `retries`                                                                                                                                | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                         | :heavy_minus_sign:                                                                                                                       | Configuration to override the default retry behavior of the client.                                                                      |                                                                                                                                          |
+
+### Response
+
+**[operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse](../../models/operations/holdingsgroupwithdrawalsforcerejectholdingsgroupwithdrawalresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| errors.Status    | 400, 403, 404    | application/json |
+| errors.SDKError  | 4XX, 5XX         | \*/\*            |
 
 ## simulate_create_check_deposit
 

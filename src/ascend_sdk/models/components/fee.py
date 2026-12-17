@@ -80,6 +80,7 @@ class FeeType(str, Enum, metaclass=utils.OpenEnumMeta):
     CONFIRM = "CONFIRM"
     CLEARING = "CLEARING"
     PROMOTIONAL_CREDIT_CLAWBACK = "PROMOTIONAL_CREDIT_CLAWBACK"
+    SETTLEMENT = "SETTLEMENT"
 
 
 class FeeTypedDict(TypedDict):

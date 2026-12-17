@@ -57,4 +57,5 @@ with SDK(
 | Error Type       | Status Code      | Content Type     |
 | ---------------- | ---------------- | ---------------- |
 | errors.Status    | 400, 403         | application/json |
+| errors.Status    | 503, 504         | application/json |
 | errors.SDKError  | 4XX, 5XX         | \*/\*            |

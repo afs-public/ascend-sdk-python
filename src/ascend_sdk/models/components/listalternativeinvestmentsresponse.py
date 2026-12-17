@@ -13,7 +13,7 @@ class ListAlternativeInvestmentsResponseTypedDict(TypedDict):
     alternative_investments: NotRequired[List[AlternativeInvestmentTypedDict]]
     r"""The array of alternative investment assets."""
     next_page_token: NotRequired[str]
-    r"""A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed.  If this field is omitted, there are no subsequent pages."""
+    r"""A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed. If this field is omitted, there are no subsequent pages."""
 
 
 class ListAlternativeInvestmentsResponse(BaseModel):
@@ -23,4 +23,4 @@ class ListAlternativeInvestmentsResponse(BaseModel):
     r"""The array of alternative investment assets."""
 
     next_page_token: Optional[str] = None
-    r"""A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed.  If this field is omitted, there are no subsequent pages."""
+    r"""A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed. If this field is omitted, there are no subsequent pages."""

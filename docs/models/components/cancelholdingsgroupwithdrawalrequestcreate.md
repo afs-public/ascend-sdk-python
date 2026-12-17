@@ -1,0 +1,11 @@
+# CancelHoldingsGroupWithdrawalRequestCreate
+
+Request to cancel an existing Holdings Group withdrawal
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      | Example                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `name`                                                                                           | *str*                                                                                            | :heavy_check_mark:                                                                               | Full name of the Holdings Group withdrawal resource, which contains account id and withdrawal id | holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001                             |
+| `reason`                                                                                         | *Optional[str]*                                                                                  | :heavy_minus_sign:                                                                               | Reason why the Holdings Group withdrawal is being canceled                                       | User Request                                                                                     |

@@ -65,6 +65,7 @@ class PositionJournalStateState(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""The high level state of a transfer, one of:
     - `PROCESSING` - The transfer is being processed and will be posted if successful.
     - `PENDING_REVIEW` - The transfer is pending review and will continue processing if approved.
+    - `INVESTOR_REVIEW_PENDING` - The transfer is pending investor review and will continue processing if approved.
     - `POSTED` - The transfer has been posted to the ledger and will be completed at the end of the processing window if not canceled first.
     - `COMPLETED` - The transfer has been batched and completed.
     - `REJECTED` - The transfer was rejected.
@@ -100,6 +101,7 @@ class PositionJournalStateTypedDict(TypedDict):
     r"""The high level state of a transfer, one of:
     - `PROCESSING` - The transfer is being processed and will be posted if successful.
     - `PENDING_REVIEW` - The transfer is pending review and will continue processing if approved.
+    - `INVESTOR_REVIEW_PENDING` - The transfer is pending investor review and will continue processing if approved.
     - `POSTED` - The transfer has been posted to the ledger and will be completed at the end of the processing window if not canceled first.
     - `COMPLETED` - The transfer has been batched and completed.
     - `REJECTED` - The transfer was rejected.
@@ -132,6 +134,7 @@ class PositionJournalState(BaseModel):
     r"""The high level state of a transfer, one of:
     - `PROCESSING` - The transfer is being processed and will be posted if successful.
     - `PENDING_REVIEW` - The transfer is pending review and will continue processing if approved.
+    - `INVESTOR_REVIEW_PENDING` - The transfer is pending investor review and will continue processing if approved.
     - `POSTED` - The transfer has been posted to the ledger and will be completed at the end of the processing window if not canceled first.
     - `COMPLETED` - The transfer has been batched and completed.
     - `REJECTED` - The transfer was rejected.

@@ -33,3 +33,4 @@ The purpose of the operating account.
 | `SETTLEMENT`                       | SETTLEMENT                         |
 | `TRANSFER_LOCATION`                | TRANSFER_LOCATION                  |
 | `CONTROL_DEPOSITORY`               | CONTROL_DEPOSITORY                 |
+| `AVERAGE_PRICE`                    | AVERAGE_PRICE                      |

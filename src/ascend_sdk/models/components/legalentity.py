@@ -751,8 +751,6 @@ class LegalEntityTypedDict(TypedDict):
     r"""Indicates whether the trust is a revocable trust. By default, this is set to `false`."""
     tax_form_id: NotRequired[str]
     r"""Unique identifier for the tax form associated with this legal entity. This identifier is assigned after successful consent to tax certification"""
-    tax_id: NotRequired[str]
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
     tax_id_last_four: NotRequired[str]
     r"""The last four characters of the related person's tax identifier; Masked/truncated to \"last four\" in most usage contexts to preserve data privacy."""
     tax_id_type: NotRequired[LegalEntityTaxIDType]
@@ -881,9 +879,6 @@ class LegalEntity(BaseModel):
     tax_form_id: Optional[str] = None
     r"""Unique identifier for the tax form associated with this legal entity. This identifier is assigned after successful consent to tax certification"""
 
-    tax_id: Optional[str] = None
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
-
     tax_id_last_four: Optional[str] = None
     r"""The last four characters of the related person's tax identifier; Masked/truncated to \"last four\" in most usage contexts to preserve data privacy."""
 
@@ -929,7 +924,6 @@ class LegalEntity(BaseModel):
             "related_document_ids",
             "revocable_trust",
             "tax_form_id",
-            "tax_id",
             "tax_id_last_four",
             "tax_id_type",
             "tax_profile",

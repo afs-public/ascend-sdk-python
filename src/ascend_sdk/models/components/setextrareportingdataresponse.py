@@ -289,7 +289,7 @@ class SetExtraReportingDataResponseBasketOrderTypedDict(TypedDict):
     client_order_id: NotRequired[str]
     r"""User-supplied unique order ID. Cannot be more than 40 characters long."""
     client_order_received_time: NotRequired[Nullable[datetime]]
-    r"""Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided."""
+    r"""Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided. This time is used for CAT reporting and should be provided with at least millisecond precision."""
     create_time: NotRequired[Nullable[datetime]]
     r"""Time of the order creation"""
     cumulative_notional_value: NotRequired[
@@ -387,7 +387,7 @@ class SetExtraReportingDataResponseBasketOrder(BaseModel):
     r"""User-supplied unique order ID. Cannot be more than 40 characters long."""
 
     client_order_received_time: OptionalNullable[datetime] = UNSET
-    r"""Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided."""
+    r"""Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided. This time is used for CAT reporting and should be provided with at least millisecond precision."""
 
     create_time: OptionalNullable[datetime] = UNSET
     r"""Time of the order creation"""

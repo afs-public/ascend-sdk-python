@@ -141,14 +141,14 @@ class OrderCommission(BaseModel):
 
 
 class CumulativeNotionalValueTypedDict(TypedDict):
-    r"""The sum of order quantity & price, across all fills, reported in the currency specified in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
+    r"""The sum of quantity x price across all fills, reported in the currency specified in the order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
 
     value: NotRequired[str]
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
 class CumulativeNotionalValue(BaseModel):
-    r"""The sum of order quantity & price, across all fills, reported in the currency specified in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
+    r"""The sum of quantity x price across all fills, reported in the currency specified in the order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
 
     value: Optional[str] = None
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
@@ -827,7 +827,7 @@ class OrderTypedDict(TypedDict):
     create_time: NotRequired[Nullable[datetime]]
     r"""Time of the order creation"""
     cumulative_notional_value: NotRequired[Nullable[CumulativeNotionalValueTypedDict]]
-    r"""The sum of order quantity & price, across all fills, reported in the currency specified in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
+    r"""The sum of quantity x price across all fills, reported in the currency specified in the order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
     currency_code: NotRequired[str]
     r"""Defaults to \"USD\". Only \"USD\" is supported. Full list of currency codes is defined at: https://en.wikipedia.org/wiki/ISO_4217"""
     desk_handling_requested: NotRequired[bool]
@@ -970,7 +970,7 @@ class Order(BaseModel):
     r"""Time of the order creation"""
 
     cumulative_notional_value: OptionalNullable[CumulativeNotionalValue] = UNSET
-    r"""The sum of order quantity & price, across all fills, reported in the currency specified in the order. (This will be rounded to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
+    r"""The sum of quantity x price across all fills, reported in the currency specified in the order. For Fixed Income assets each fill contributes face quantity x percentage-of-par price / 100; fills are summed exactly and the total is rounded once (to 2 decimal places for USD currencies). Will be absent if an order has no fill information."""
 
     currency_code: Optional[str] = None
     r"""Defaults to \"USD\". Only \"USD\" is supported. Full list of currency codes is defined at: https://en.wikipedia.org/wiki/ISO_4217"""

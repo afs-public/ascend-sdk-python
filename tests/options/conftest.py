@@ -1,9 +1,9 @@
 import datetime
 import os
 import uuid
+from zoneinfo import ZoneInfo
 
 import pytest
-import pytz
 
 from ascend_sdk.models import components
 
@@ -15,7 +15,7 @@ def _outside_exercise_submission_window():
     attempt 400s with "outside allowed time window" regardless of which
     contract or expiration date is used.
     """
-    now_ct = datetime.datetime.now(pytz.timezone("America/Chicago")).time()
+    now_ct = datetime.datetime.now(ZoneInfo("America/Chicago")).time()
     return not (datetime.time(15, 0) <= now_ct <= datetime.time(16, 19, 59))
 
 
@@ -35,7 +35,7 @@ def _find_option_expiring_today(s):
     """
     # "Today" must match the America/Chicago submission window this test is
     # gated on -- system-local dates diverge from it on machines east of UTC.
-    today = datetime.datetime.now(pytz.timezone("America/Chicago")).date()
+    today = datetime.datetime.now(ZoneInfo("America/Chicago")).date()
     # Filter server-side: without the expiration/usable constraints this
     # walks the entire option universe page by page on no-match days.
     filter_ = (

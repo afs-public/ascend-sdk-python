@@ -24,11 +24,13 @@ class AlternativeInvestments(BaseSDK):
     ) -> operations.AlternativeInvestmentsListAlternativeInvestmentsResponse:
         r"""List Alternative Investment Assets
 
-        Retrieves a list of available alternative investment assets and their details.  Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.  Ex:`/trading/v1/assets/-/alternativeInvestments`
+        Retrieves a list of available alternative investment assets and their details. Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.
+
+        Ex:`/trading/v1/assets/-/alternativeInvestments`
 
         :param asset_id: The asset id.
-        :param page_size: The maximum number of orders to return.  - Max value =100  - Values above 100 will be coerced to 100.  - If the specified value is greater than the number of orders, the service will return fewer than the specified value.  - If unspecified, at most 100 orders will be returned.
-        :param page_token: For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page.  All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
+        :param page_size: The maximum number of orders to return. - Max value =100 - Values above 100 will be coerced to 100. - If the specified value is greater than the number of orders, the service will return fewer than the specified value. - If unspecified, at most 100 orders will be returned.
+        :param page_token: For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page. All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
         :param filter_: A CEL string to filter results. All fields from the response can be used as filters.   See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) guide for syntax details and examples.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -135,11 +137,13 @@ class AlternativeInvestments(BaseSDK):
     ) -> operations.AlternativeInvestmentsListAlternativeInvestmentsResponse:
         r"""List Alternative Investment Assets
 
-        Retrieves a list of available alternative investment assets and their details.  Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.  Ex:`/trading/v1/assets/-/alternativeInvestments`
+        Retrieves a list of available alternative investment assets and their details. Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.
+
+        Ex:`/trading/v1/assets/-/alternativeInvestments`
 
         :param asset_id: The asset id.
-        :param page_size: The maximum number of orders to return.  - Max value =100  - Values above 100 will be coerced to 100.  - If the specified value is greater than the number of orders, the service will return fewer than the specified value.  - If unspecified, at most 100 orders will be returned.
-        :param page_token: For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page.  All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
+        :param page_size: The maximum number of orders to return. - Max value =100 - Values above 100 will be coerced to 100. - If the specified value is greater than the number of orders, the service will return fewer than the specified value. - If unspecified, at most 100 orders will be returned.
+        :param page_token: For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page. All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
         :param filter_: A CEL string to filter results. All fields from the response can be used as filters.   See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) guide for syntax details and examples.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .datecreate import DateCreate, DateCreateTypedDict
 from .employmentcreate import EmploymentCreate, EmploymentCreateTypedDict
+from .financialsourcecreate import FinancialSourceCreate, FinancialSourceCreateTypedDict
 from .foreignidentificationcreate import (
     ForeignIdentificationCreate,
     ForeignIdentificationCreateTypedDict,
@@ -137,10 +138,12 @@ class LegalNaturalPersonCreateTypedDict(TypedDict):
     r"""A Party's self-disclosed list of names representing family members who are politically exposed."""
     politically_exposed_organization: NotRequired[str]
     r"""A Party's self-disclosed list of named politically exposed organizations they are personally associated with."""
+    sources_of_wealth: NotRequired[List[FinancialSourceCreateTypedDict]]
+    r"""Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one source category with an optional elaboration; For foreign persons, `natural_person_fdd` also captures this as free text"""
     subject_to_backup_withholding: NotRequired[bool]
     r"""Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to `false`."""
     tax_id: NotRequired[str]
-    r"""The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type"""
+    r"""The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type; Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
     tax_id_type: NotRequired[TaxIDType]
     r"""The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN."""
 
@@ -253,11 +256,14 @@ class LegalNaturalPersonCreate(BaseModel):
     politically_exposed_organization: Optional[str] = None
     r"""A Party's self-disclosed list of named politically exposed organizations they are personally associated with."""
 
+    sources_of_wealth: Optional[List[FinancialSourceCreate]] = None
+    r"""Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one source category with an optional elaboration; For foreign persons, `natural_person_fdd` also captures this as free text"""
+
     subject_to_backup_withholding: Optional[bool] = None
     r"""Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to `false`."""
 
     tax_id: Optional[str] = None
-    r"""The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type"""
+    r"""The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type; Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
 
     tax_id_type: Annotated[
         Optional[TaxIDType], PlainValidator(validate_open_enum(False))

@@ -13,3 +13,5 @@ The type of treasury
 | `BILL`                             | BILL                               |
 | `NOTE`                             | NOTE                               |
 | `TIPS`                             | TIPS                               |
+| `GENERAL_OBLIGATION`               | GENERAL_OBLIGATION                 |
+| `REVENUE`                          | REVENUE                            |

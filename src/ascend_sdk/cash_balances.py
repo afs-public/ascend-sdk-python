@@ -83,7 +83,7 @@ class CashBalances(BaseSDK):
                 security_source=self.sdk_configuration.security,
             ),
             request=req,
-            error_status_codes=["400", "403", "4XX", "5XX"],
+            error_status_codes=["400", "403", "4XX", "503", "504", "5XX"],
             retry_config=retry_config,
         )
 
@@ -96,6 +96,9 @@ class CashBalances(BaseSDK):
                 http_meta=components.HTTPMetadata(request=req, response=http_res),
             )
         if utils.match_response(http_res, ["400", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, ["503", "504"], "application/json"):
             response_data = unmarshal_json_response(errors.StatusData, http_res)
             raise errors.Status(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -185,7 +188,7 @@ class CashBalances(BaseSDK):
                 security_source=self.sdk_configuration.security,
             ),
             request=req,
-            error_status_codes=["400", "403", "4XX", "5XX"],
+            error_status_codes=["400", "403", "4XX", "503", "504", "5XX"],
             retry_config=retry_config,
         )
 
@@ -198,6 +201,9 @@ class CashBalances(BaseSDK):
                 http_meta=components.HTTPMetadata(request=req, response=http_res),
             )
         if utils.match_response(http_res, ["400", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, ["503", "504"], "application/json"):
             response_data = unmarshal_json_response(errors.StatusData, http_res)
             raise errors.Status(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

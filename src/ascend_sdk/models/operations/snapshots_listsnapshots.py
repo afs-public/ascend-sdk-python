@@ -15,7 +15,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class SnapshotsListSnapshotsRequestTypedDict(TypedDict):
     filter_: NotRequired[str]
-    r"""A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information;"""
+    r"""A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information; Dates outside the caller's lookback window (30 days before today through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents must also include a process_date condition that names at most 31 distinct dates, or the request fails with INVALID_ARGUMENT;"""
     page_size: NotRequired[int]
     r"""The number of snapshots to be returned per page. Defaults to 500. Maximum is 1000."""
     page_token: NotRequired[str]
@@ -28,7 +28,7 @@ class SnapshotsListSnapshotsRequest(BaseModel):
         pydantic.Field(alias="filter"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information;"""
+    r"""A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information; Dates outside the caller's lookback window (30 days before today through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents must also include a process_date condition that names at most 31 distinct dates, or the request fails with INVALID_ARGUMENT;"""
 
     page_size: Annotated[
         Optional[int],
@@ -50,7 +50,7 @@ class SnapshotsListSnapshotsResponseTypedDict(TypedDict):
     ]
     r"""OK"""
     status: NotRequired[components_status.StatusTypedDict]
-    r"""INVALID_ARGUMENT: The request is invalid."""
+    r"""INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all correspondents, the filter does not limit process_date to at most 31 distinct dates."""
 
 
 class SnapshotsListSnapshotsResponse(BaseModel):
@@ -66,4 +66,4 @@ class SnapshotsListSnapshotsResponse(BaseModel):
     r"""OK"""
 
     status: Optional[components_status.Status] = None
-    r"""INVALID_ARGUMENT: The request is invalid."""
+    r"""INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all correspondents, the filter does not limit process_date to at most 31 distinct dates."""

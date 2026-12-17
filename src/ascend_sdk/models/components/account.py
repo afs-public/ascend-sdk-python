@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .agreement import Agreement, AgreementTypedDict
 from .enrollment import Enrollment, EnrollmentTypedDict
+from .financialsource import FinancialSource, FinancialSourceTypedDict
 from .identifier import Identifier, IdentifierTypedDict
 from .interestedparty import InterestedParty, InterestedPartyTypedDict
 from .party import Party, PartyTypedDict
@@ -340,7 +341,7 @@ class CustomerProfile(BaseModel):
 
 
 class InvestmentProfileTypedDict(TypedDict):
-    r"""The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA"""
+    r"""The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here."""
 
     account_goals: NotRequired[Nullable[AccountGoalsTypedDict]]
     r"""Account goals."""
@@ -351,7 +352,7 @@ class InvestmentProfileTypedDict(TypedDict):
 
 
 class InvestmentProfile(BaseModel):
-    r"""The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA"""
+    r"""The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here."""
 
     account_goals: OptionalNullable[AccountGoals] = UNSET
     r"""Account goals."""
@@ -436,6 +437,7 @@ class RegistrationType(str, Enum, metaclass=utils.OpenEnumMeta):
     CUSTODIAL_REGISTRATION = "CUSTODIAL_REGISTRATION"
     FUTURES_REGISTRATION = "FUTURES_REGISTRATION"
     CUSTODIAL_ROTH_IRA_REGISTRATION = "CUSTODIAL_ROTH_IRA_REGISTRATION"
+    HOLDINGS_GROUP_REGISTRATION = "HOLDINGS_GROUP_REGISTRATION"
 
 
 class ReserveClass(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -448,6 +450,124 @@ class ReserveClass(str, Enum, metaclass=utils.OpenEnumMeta):
     STREET = "STREET"
     G_L = "G_L"
     FUTURES_CUSTOMER = "FUTURES_CUSTOMER"
+
+
+class ReturnedMailFirstDateTypedDict(TypedDict):
+    r"""First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date."""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class ReturnedMailFirstDate(BaseModel):
+    r"""First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date."""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class ReturnedMailLastDateTypedDict(TypedDict):
+    r"""Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false."""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class ReturnedMailLastDate(BaseModel):
+    r"""Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false."""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class ReturnedMailTypedDict(TypedDict):
+    r"""Returned-mail state of the account. Never carried on the account changed webhook."""
+
+    returned_mail_boolean: NotRequired[bool]
+    r"""Whether the account currently has returned mail: at least one undeliverable mail piece counted since the last reset."""
+    returned_mail_first_date: NotRequired[Nullable[ReturnedMailFirstDateTypedDict]]
+    r"""First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date."""
+    returned_mail_last_date: NotRequired[Nullable[ReturnedMailLastDateTypedDict]]
+    r"""Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false."""
+    returned_mail_restricted_boolean: NotRequired[bool]
+    r"""Whether an active RETURNED_MAIL_BY_CUSTODIAN restriction exists. Applied at three counted bounces within a trailing 12 months; lifted only by a returned-mail reset."""
+    returned_mail_strike_count: NotRequired[int]
+    r"""Counted bounces in the open returned-mail episode. Increments per counted bounce and never decreases without a reset; 0 when returned_mail_boolean is false."""
+
+
+class ReturnedMail(BaseModel):
+    r"""Returned-mail state of the account. Never carried on the account changed webhook."""
+
+    returned_mail_boolean: Optional[bool] = None
+    r"""Whether the account currently has returned mail: at least one undeliverable mail piece counted since the last reset."""
+
+    returned_mail_first_date: OptionalNullable[ReturnedMailFirstDate] = UNSET
+    r"""First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date."""
+
+    returned_mail_last_date: OptionalNullable[ReturnedMailLastDate] = UNSET
+    r"""Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false."""
+
+    returned_mail_restricted_boolean: Optional[bool] = None
+    r"""Whether an active RETURNED_MAIL_BY_CUSTODIAN restriction exists. Applied at three counted bounces within a trailing 12 months; lifted only by a returned-mail reset."""
+
+    returned_mail_strike_count: Optional[int] = None
+    r"""Counted bounces in the open returned-mail episode. Increments per counted bounce and never decreases without a reset; 0 when returned_mail_boolean is false."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = [
+            "returned_mail_boolean",
+            "returned_mail_first_date",
+            "returned_mail_last_date",
+            "returned_mail_restricted_boolean",
+            "returned_mail_strike_count",
+        ]
+        nullable_fields = ["returned_mail_first_date", "returned_mail_last_date"]
+        null_default_fields = []
+
+        serialized = handler(self)
+
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k)
+            serialized.pop(k, None)
+
+            optional_nullable = k in optional_fields and k in nullable_fields
+            is_set = (
+                self.__pydantic_fields_set__.intersection({n})
+                or k in null_default_fields
+            )  # pylint: disable=no-member
+
+            if val is not None and val != UNSET_SENTINEL:
+                m[k] = val
+            elif val != UNSET_SENTINEL and (
+                not k in optional_fields or (optional_nullable and is_set)
+            ):
+                m[k] = val
+
+        return m
 
 
 class AccountState(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -514,9 +634,15 @@ class AccountTypedDict(TypedDict):
     account_group_id: NotRequired[str]
     r"""An Account Group is a way of segmenting accounts within a Correspondent; It is up to the client to define what these groups are and AFS Operations is responsible for configuring them; If the client requests additional groups/codes, they can be added; Examples of Account Groups could hypothetically include HNW (High Net Worth), GOLD (Gold Status Customer), and NWC (Northwest Branch Customer)"""
     account_id: NotRequired[str]
-    r"""A globally unique identifier referencing a single account; This is the main identifier for an account used for machine-to-machine interactions"""
+    r"""A globally unique identifier referencing a single account; This is the main identifier for an account used for machine-to-machine interactions
+
+    Format: a 26-character ULID (uppercase Crockford base32).
+    """
     account_number: NotRequired[str]
-    r"""A \"unique\" identifier referencing this single account This should be the human readable identifier for the account used for display"""
+    r"""The human-readable identifier for the account, unique across Apex. Use it for display and support interactions; account_id is the stable key to use in API calls.
+
+    Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8 characters for accounts migrated from Apex Classic (which retain their Classic account number). Validate with ^[A-Z0-9]{7,8}$.
+    """
     active_restrictions: NotRequired[List[str]]
     r"""The list of restrictions currently impacting a given account; Restrictions suspend one or more entitlements dependent on their mapping"""
     advised: NotRequired[bool]
@@ -552,7 +678,7 @@ class AccountTypedDict(TypedDict):
     interested_parties: NotRequired[List[InterestedPartyTypedDict]]
     r"""A list of natural persons indicated to receive selected account documents such as account statements"""
     investment_profile: NotRequired[Nullable[InvestmentProfileTypedDict]]
-    r"""The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA"""
+    r"""The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here."""
     managed: NotRequired[bool]
     r"""A boolean to indicate if an account is managed. By default, this is set to `false`."""
     margin_group_id: NotRequired[str]
@@ -575,6 +701,10 @@ class AccountTypedDict(TypedDict):
     r"""The registration of the account (e.g. Individual, Joint, IRA, etc.)"""
     reserve_class: NotRequired[ReserveClass]
     r"""The Reserve Class associated with the account"""
+    returned_mail: NotRequired[Nullable[ReturnedMailTypedDict]]
+    r"""Returned-mail state of the account. Never carried on the account changed webhook."""
+    sources_of_funds: NotRequired[List[FinancialSourceTypedDict]]
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
     state: NotRequired[AccountState]
     r"""Indicates if the account is `OPEN`, `PENDING`, or `CLOSED`"""
     tax_profile: NotRequired[Nullable[AccountTaxProfileTypedDict]]
@@ -597,10 +727,16 @@ class Account(BaseModel):
     r"""An Account Group is a way of segmenting accounts within a Correspondent; It is up to the client to define what these groups are and AFS Operations is responsible for configuring them; If the client requests additional groups/codes, they can be added; Examples of Account Groups could hypothetically include HNW (High Net Worth), GOLD (Gold Status Customer), and NWC (Northwest Branch Customer)"""
 
     account_id: Optional[str] = None
-    r"""A globally unique identifier referencing a single account; This is the main identifier for an account used for machine-to-machine interactions"""
+    r"""A globally unique identifier referencing a single account; This is the main identifier for an account used for machine-to-machine interactions
+
+    Format: a 26-character ULID (uppercase Crockford base32).
+    """
 
     account_number: Optional[str] = None
-    r"""A \"unique\" identifier referencing this single account This should be the human readable identifier for the account used for display"""
+    r"""The human-readable identifier for the account, unique across Apex. Use it for display and support interactions; account_id is the stable key to use in API calls.
+
+    Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8 characters for accounts migrated from Apex Classic (which retain their Classic account number). Validate with ^[A-Z0-9]{7,8}$.
+    """
 
     active_restrictions: Optional[List[str]] = None
     r"""The list of restrictions currently impacting a given account; Restrictions suspend one or more entitlements dependent on their mapping"""
@@ -669,7 +805,7 @@ class Account(BaseModel):
     r"""A list of natural persons indicated to receive selected account documents such as account statements"""
 
     investment_profile: OptionalNullable[InvestmentProfile] = UNSET
-    r"""The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA"""
+    r"""The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here."""
 
     managed: Optional[bool] = None
     r"""A boolean to indicate if an account is managed. By default, this is set to `false`."""
@@ -714,6 +850,12 @@ class Account(BaseModel):
         Optional[ReserveClass], PlainValidator(validate_open_enum(False))
     ] = None
     r"""The Reserve Class associated with the account"""
+
+    returned_mail: OptionalNullable[ReturnedMail] = UNSET
+    r"""Returned-mail state of the account. Never carried on the account changed webhook."""
+
+    sources_of_funds: Optional[List[FinancialSource]] = None
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
 
     state: Annotated[
         Optional[AccountState], PlainValidator(validate_open_enum(False))
@@ -768,6 +910,8 @@ class Account(BaseModel):
             "primary_registered_rep_id",
             "registration_type",
             "reserve_class",
+            "returned_mail",
+            "sources_of_funds",
             "state",
             "tax_profile",
             "title",
@@ -780,6 +924,7 @@ class Account(BaseModel):
             "create_time",
             "investment_profile",
             "open_time",
+            "returned_mail",
             "tax_profile",
         ]
         null_default_fields = []

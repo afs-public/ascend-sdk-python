@@ -37,6 +37,10 @@ from .futuresenrollmentmetadatacreate import (
     FuturesEnrollmentMetadataCreate,
     FuturesEnrollmentMetadataCreateTypedDict,
 )
+from .holdingsgroupenrollmentmetadatacreate import (
+    HoldingsGroupEnrollmentMetadataCreate,
+    HoldingsGroupEnrollmentMetadataCreateTypedDict,
+)
 from .individualenrollmentmetadatacreate import (
     IndividualEnrollmentMetadataCreate,
     IndividualEnrollmentMetadataCreateTypedDict,
@@ -164,13 +168,12 @@ class EnrollmentCreateType(str, Enum, metaclass=utils.OpenEnumMeta):
     REGISTRATION_FUTURES = "REGISTRATION_FUTURES"
     EVENT_CONTRACTS_KALSHI = "EVENT_CONTRACTS_KALSHI"
     REGISTRATION_CUSTODIAL_IRA_ROTH = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+    REGISTRATION_HOLDINGS_GROUP = "REGISTRATION_HOLDINGS_GROUP"
 
 
 class EnrollmentCreateTypedDict(TypedDict):
     r"""An Enrollment represents programs the account may enroll in."""
 
-    principal_approver_id: str
-    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver."""
     type: EnrollmentCreateType
     r"""Describes the name of the enrollment; Expressed as an enum"""
     beneficiary_enrollment_metadata: NotRequired[
@@ -205,6 +208,10 @@ class EnrollmentCreateTypedDict(TypedDict):
     r"""Percentages for FPSL Enrollment, must equal 100"""
     futures_enrollment_metadata: NotRequired[FuturesEnrollmentMetadataCreateTypedDict]
     r"""Enrollment metadata for the FUTURES enrollment type"""
+    holdings_group_enrollment_metadata: NotRequired[
+        HoldingsGroupEnrollmentMetadataCreateTypedDict
+    ]
+    r"""Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax withholding information required for international holdings groups."""
     individual_enrollment_metadata: NotRequired[
         IndividualEnrollmentMetadataCreateTypedDict
     ]
@@ -259,6 +266,8 @@ class EnrollmentCreateTypedDict(TypedDict):
         PartnershipEnrollmentMetadataCreateTypedDict
     ]
     r"""Enrollment metadata for the PARTNERSHIP enrollment type"""
+    principal_approver_id: NotRequired[str]
+    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead."""
     sole_proprietorship_enrollment_metadata: NotRequired[
         SoleProprietorshipEnrollmentMetadataCreateTypedDict
     ]
@@ -273,9 +282,6 @@ class EnrollmentCreateTypedDict(TypedDict):
 
 class EnrollmentCreate(BaseModel):
     r"""An Enrollment represents programs the account may enroll in."""
-
-    principal_approver_id: str
-    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver."""
 
     type: Annotated[EnrollmentCreateType, PlainValidator(validate_open_enum(False))]
     r"""Describes the name of the enrollment; Expressed as an enum"""
@@ -322,6 +328,11 @@ class EnrollmentCreate(BaseModel):
 
     futures_enrollment_metadata: Optional[FuturesEnrollmentMetadataCreate] = None
     r"""Enrollment metadata for the FUTURES enrollment type"""
+
+    holdings_group_enrollment_metadata: Optional[
+        HoldingsGroupEnrollmentMetadataCreate
+    ] = None
+    r"""Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax withholding information required for international holdings groups."""
 
     individual_enrollment_metadata: Optional[IndividualEnrollmentMetadataCreate] = None
     r"""Enrollment metadata for Individual accounts enrollment type"""
@@ -385,6 +396,9 @@ class EnrollmentCreate(BaseModel):
         None
     )
     r"""Enrollment metadata for the PARTNERSHIP enrollment type"""
+
+    principal_approver_id: Optional[str] = None
+    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead."""
 
     sole_proprietorship_enrollment_metadata: Optional[
         SoleProprietorshipEnrollmentMetadataCreate

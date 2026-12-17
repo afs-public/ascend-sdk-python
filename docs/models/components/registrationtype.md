@@ -30,3 +30,4 @@ The registration of the account (e.g. Individual, Joint, IRA, etc.)
 | `CUSTODIAL_REGISTRATION`                         | CUSTODIAL_REGISTRATION                           |
 | `FUTURES_REGISTRATION`                           | FUTURES_REGISTRATION                             |
 | `CUSTODIAL_ROTH_IRA_REGISTRATION`                | CUSTODIAL_ROTH_IRA_REGISTRATION                  |
+| `HOLDINGS_GROUP_REGISTRATION`                    | HOLDINGS_GROUP_REGISTRATION                      |

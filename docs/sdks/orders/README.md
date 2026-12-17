@@ -10,6 +10,7 @@
 * [get_order](#get_order) - Get Order
 * [cancel_order](#cancel_order) - Cancel Order
 * [set_extra_reporting_data](#set_extra_reporting_data) - Set Extra Reporting Data
+* [report_rejected_order](#report_rejected_order) - Report Rejected Order
 * [list_correspondent_orders](#list_correspondent_orders) - List Correspondent Orders
 
 ## create_order
@@ -300,6 +301,75 @@ with SDK(
 | Error Type         | Status Code        | Content Type       |
 | ------------------ | ------------------ | ------------------ |
 | errors.Status      | 400, 401, 403, 404 | application/json   |
+| errors.Status      | 500, 503           | application/json   |
+| errors.SDKError    | 4XX, 5XX           | \*/\*              |
+
+## report_rejected_order
+
+Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a CAT report on the correspondent's behalf.
+
+ Use this when no Apex order ID exists — either because the order never reached Apex (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the order exists in Apex's system (any status), use SetExtraReportingData instead.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="OrderService_ReportRejectedOrder" method="post" path="/trading/v1/accounts/{account_id}/orders:reportRejected" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+from ascend_sdk.utils import parse_datetime
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.orders.report_rejected_order(account_id="01HBRQ5BW6ZAY4BNWP4GWRD80X", report_rejected_order_request_create=components.ReportRejectedOrderRequestCreate(
+        cancel_confirmed_time=parse_datetime("2025-12-13T15:28:17.262732Z"),
+        order=components.OrderCreate(
+            asset_type=components.AssetType.EQUITY,
+            client_order_id="a6d5258b-6b23-478a-8145-98e79d60427a",
+            identifier="SBUX",
+            identifier_type=components.OrderCreateIdentifierType.SYMBOL,
+            order_type=components.OrderType.MARKET,
+            side=components.Side.BUY,
+            time_in_force=components.TimeInForce.DAY,
+        ),
+        parent="accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X",
+        reject_initiator=components.RejectInitiator.FIRM,
+    ))
+
+    assert res.report_rejected_order_response is not None
+
+    # Handle response
+    print(res.report_rejected_order_response)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                               | *str*                                                                                                      | :heavy_check_mark:                                                                                         | The account id.                                                                                            | 01HBRQ5BW6ZAY4BNWP4GWRD80X                                                                                 |
+| `report_rejected_order_request_create`                                                                     | [components.ReportRejectedOrderRequestCreate](../../models/components/reportrejectedorderrequestcreate.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |                                                                                                            |
+| `retries`                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                           | :heavy_minus_sign:                                                                                         | Configuration to override the default retry behavior of the client.                                        |                                                                                                            |
+
+### Response
+
+**[operations.OrderServiceReportRejectedOrderResponse](../../models/operations/orderservicereportrejectedorderresponse.md)**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| errors.Status      | 400, 401, 403, 409 | application/json   |
 | errors.Status      | 500, 503           | application/json   |
 | errors.SDKError    | 4XX, 5XX           | \*/\*              |
 

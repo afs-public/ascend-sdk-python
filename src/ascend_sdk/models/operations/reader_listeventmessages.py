@@ -25,6 +25,8 @@ class ReaderListEventMessagesRequestTypedDict(TypedDict):
     `correspondent_id`
     `account_group_id`
     `account_id`
+    `firm_id`
+    *If `publish_time` is not specified, a default will be set for the current day at midnight US Central Time.
     """
     page_size: NotRequired[int]
     r"""The number of entries to return in a single page; Default = 100; Maximum = 1000"""
@@ -48,6 +50,8 @@ class ReaderListEventMessagesRequest(BaseModel):
     `correspondent_id`
     `account_group_id`
     `account_id`
+    `firm_id`
+    *If `publish_time` is not specified, a default will be set for the current day at midnight US Central Time.
     """
 
     page_size: Annotated[

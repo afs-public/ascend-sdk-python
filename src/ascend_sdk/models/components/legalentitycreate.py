@@ -127,7 +127,7 @@ class LegalEntityCreateTypedDict(TypedDict):
     registration_region: str
     r"""The legal home of an entity. A region of registration, in the context of a corporation, refers to the specific geographic area where the corporation is legally registered and incorporated Defines the legal jurisdiction and framework under which the corporation operates, including legal regulations, tax obligations, and compliance requirements Region must be provided as a two-character CLDR country code"""
     tax_id: str
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
+    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
     tax_id_type: LegalEntityCreateTaxIDType
     r"""The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN."""
     tax_profile: TaxProfileCreateTypedDict
@@ -215,7 +215,7 @@ class LegalEntityCreate(BaseModel):
     r"""The legal home of an entity. A region of registration, in the context of a corporation, refers to the specific geographic area where the corporation is legally registered and incorporated Defines the legal jurisdiction and framework under which the corporation operates, including legal regulations, tax obligations, and compliance requirements Region must be provided as a two-character CLDR country code"""
 
     tax_id: str
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
+    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
 
     tax_id_type: Annotated[
         LegalEntityCreateTaxIDType, PlainValidator(validate_open_enum(False))

@@ -40,7 +40,6 @@ with SDK(
 
     res = sdk.enrollments_and_agreements.enroll_account(account_id="01HC3MAQ4DR9QN1V8MJ4CN1HMK", enroll_account_request_create=components.EnrollAccountRequestCreate(
         enrollment=components.EnrollmentCreate(
-            principal_approver_id="02HB7N66WW02WL3B6B9W29K0HW",
             type=components.EnrollmentCreateType.REGISTRATION_INDIVIDUAL,
         ),
     ))

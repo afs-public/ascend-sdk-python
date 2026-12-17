@@ -29,6 +29,8 @@ class EventMessageTypedDict(TypedDict):
     r"""A data payload containing the fields specific to the type of event being sent"""
     event_type: NotRequired[str]
     r"""Specifies the action that triggered the event as well as what resource changed"""
+    firm_id: NotRequired[str]
+    r"""The firm ID related to the event"""
     message_id: NotRequired[str]
     r"""A unique identifier for the event"""
     name: NotRequired[str]
@@ -60,6 +62,9 @@ class EventMessage(BaseModel):
     event_type: Optional[str] = None
     r"""Specifies the action that triggered the event as well as what resource changed"""
 
+    firm_id: Optional[str] = None
+    r"""The firm ID related to the event"""
+
     message_id: Optional[str] = None
     r"""A unique identifier for the event"""
 
@@ -81,6 +86,7 @@ class EventMessage(BaseModel):
             "correspondent_id",
             "data",
             "event_type",
+            "firm_id",
             "message_id",
             "name",
             "partition_key",

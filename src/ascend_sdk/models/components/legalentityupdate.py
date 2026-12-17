@@ -183,7 +183,7 @@ class LegalEntityUpdateTypedDict(TypedDict):
     subject_to_backup_withholding: NotRequired[bool]
     r"""Boolean indicator whether the LE is subject to backup withholding. By default, this is set to `false`."""
     tax_id: NotRequired[str]
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
+    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
     tax_id_type: NotRequired[LegalEntityUpdateTaxIDType]
     r"""The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN."""
     tax_profile: NotRequired[TaxProfileUpdateTypedDict]
@@ -302,7 +302,7 @@ class LegalEntityUpdate(BaseModel):
     r"""Boolean indicator whether the LE is subject to backup withholding. By default, this is set to `false`."""
 
     tax_id: Optional[str] = None
-    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type"""
+    r"""The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead."""
 
     tax_id_type: Annotated[
         Optional[LegalEntityUpdateTaxIDType], PlainValidator(validate_open_enum(False))

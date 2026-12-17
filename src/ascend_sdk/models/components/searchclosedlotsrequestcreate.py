@@ -14,7 +14,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class SearchClosedLotsRequestCreateIdentifierType(
     str, Enum, metaclass=utils.OpenEnumMeta
 ):
-    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)"""
+    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier."""
 
     IDENTIFIER_TYPE_UNSPECIFIED = "IDENTIFIER_TYPE_UNSPECIFIED"
     ASSET_ID = "ASSET_ID"
@@ -35,9 +35,9 @@ class SearchClosedLotsRequestCreateTypedDict(TypedDict):
     Related types are [google.type.TimeOfDay][google.type.TimeOfDay] and `google.protobuf.Timestamp`.
     """
     identifier: NotRequired[str]
-    r"""The security identifiers (see identifier_type) to filter closed lots for one or more securities. If not specified, closed lots meeting all other request criteria are returned regardless of security. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)"""
+    r"""The security identifiers (see identifier_type) to filter closed lots for one or more securities. If not specified, closed lots meeting all other request criteria are returned regardless of security."""
     identifier_type: NotRequired[SearchClosedLotsRequestCreateIdentifierType]
-    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)"""
+    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier."""
     page_size: NotRequired[int]
     r"""Default page_size is 100, max page_size is 1000. Please note that the page_size must remain constant across all the requests when using a page_token to retrieve results of a given page."""
     page_token: NotRequired[str]
@@ -66,13 +66,13 @@ class SearchClosedLotsRequestCreate(BaseModel):
     """
 
     identifier: Optional[str] = None
-    r"""The security identifiers (see identifier_type) to filter closed lots for one or more securities. If not specified, closed lots meeting all other request criteria are returned regardless of security. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)"""
+    r"""The security identifiers (see identifier_type) to filter closed lots for one or more securities. If not specified, closed lots meeting all other request criteria are returned regardless of security."""
 
     identifier_type: Annotated[
         Optional[SearchClosedLotsRequestCreateIdentifierType],
         PlainValidator(validate_open_enum(False)),
     ] = None
-    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)"""
+    r"""The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier."""
 
     page_size: Optional[int] = None
     r"""Default page_size is 100, max page_size is 1000. Please note that the page_size must remain constant across all the requests when using a page_token to retrieve results of a given page."""

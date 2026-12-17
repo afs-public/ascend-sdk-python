@@ -54,14 +54,28 @@ class AvailableLiquidityAmount(BaseModel):
 
 
 class FullyPaidUnsettledFundsAmountTypedDict(TypedDict):
-    r"""The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative."""
+    r"""The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds."""
 
     value: NotRequired[str]
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
 class FullyPaidUnsettledFundsAmount(BaseModel):
-    r"""The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative."""
+    r"""The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds."""
+
+    value: Optional[str] = None
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class NoLeverageAvailableCashToWithdrawAmountTypedDict(TypedDict):
+    r"""The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted."""
+
+    value: NotRequired[str]
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class NoLeverageAvailableCashToWithdrawAmount(BaseModel):
+    r"""The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted."""
 
     value: Optional[str] = None
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
@@ -193,9 +207,9 @@ class CalculateCashBalanceResponseTypedDict(TypedDict):
     fully_paid_unsettled_funds_amount: NotRequired[
         Nullable[FullyPaidUnsettledFundsAmountTypedDict]
     ]
-    r"""The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative."""
+    r"""The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds."""
     include_fully_paid_unsettled_funds: NotRequired[bool]
-    r"""Whether fully paid unsettled funds are included in balances."""
+    r"""Whether fully paid unsettled funds are included in available balances. When false, the reported amount is deducted when calculating `available_cash_to_withdraw_amount` and `available_liquidity_amount` for CASH accounts."""
     intraday_buy_trades: NotRequired[
         List[CalculateCashBalanceResponseTradeSummaryTypedDict]
     ]
@@ -212,6 +226,10 @@ class CalculateCashBalanceResponseTypedDict(TypedDict):
         List[CalculateCashBalanceResponseTransferSummaryTypedDict]
     ]
     r"""The account's intraday withdrawals that have posted to the ledger. The amounts are **added** to `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since withdrawals have negative amounts, the calculated values will **decrease**."""
+    no_leverage_available_cash_to_withdraw_amount: NotRequired[
+        Nullable[NoLeverageAvailableCashToWithdrawAmountTypedDict]
+    ]
+    r"""The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted."""
     open_balance_amount: NotRequired[Nullable[OpenBalanceAmountTypedDict]]
     r"""The account's starting cash balance for the day in USD as calculated by the margin system. It is used as the base to calculate `available_cash_to_withdraw_amount`. This value is always non-negative."""
     open_buy_orders: NotRequired[
@@ -271,10 +289,10 @@ class CalculateCashBalanceResponse(BaseModel):
     fully_paid_unsettled_funds_amount: OptionalNullable[
         FullyPaidUnsettledFundsAmount
     ] = UNSET
-    r"""The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative."""
+    r"""The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds."""
 
     include_fully_paid_unsettled_funds: Optional[bool] = None
-    r"""Whether fully paid unsettled funds are included in balances."""
+    r"""Whether fully paid unsettled funds are included in available balances. When false, the reported amount is deducted when calculating `available_cash_to_withdraw_amount` and `available_liquidity_amount` for CASH accounts."""
 
     intraday_buy_trades: Optional[List[CalculateCashBalanceResponseTradeSummary]] = None
     r"""The account's intraday buy trades. The net amounts are **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since trades have positive amounts, the calculated values will **decrease**."""
@@ -291,6 +309,11 @@ class CalculateCashBalanceResponse(BaseModel):
         List[CalculateCashBalanceResponseTransferSummary]
     ] = None
     r"""The account's intraday withdrawals that have posted to the ledger. The amounts are **added** to `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since withdrawals have negative amounts, the calculated values will **decrease**."""
+
+    no_leverage_available_cash_to_withdraw_amount: OptionalNullable[
+        NoLeverageAvailableCashToWithdrawAmount
+    ] = UNSET
+    r"""The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted."""
 
     open_balance_amount: OptionalNullable[OpenBalanceAmount] = UNSET
     r"""The account's starting cash balance for the day in USD as calculated by the margin system. It is used as the base to calculate `available_cash_to_withdraw_amount`. This value is always non-negative."""
@@ -351,6 +374,7 @@ class CalculateCashBalanceResponse(BaseModel):
             "intraday_deposits",
             "intraday_returns",
             "intraday_withdrawals",
+            "no_leverage_available_cash_to_withdraw_amount",
             "open_balance_amount",
             "open_buy_orders",
             "open_liquidity_amount",
@@ -367,6 +391,7 @@ class CalculateCashBalanceResponse(BaseModel):
             "available_cash_to_withdraw_amount",
             "available_liquidity_amount",
             "fully_paid_unsettled_funds_amount",
+            "no_leverage_available_cash_to_withdraw_amount",
             "open_balance_amount",
             "open_liquidity_amount",
             "pending_debit_dividends_amount",

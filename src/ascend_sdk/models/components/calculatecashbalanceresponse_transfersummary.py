@@ -49,6 +49,7 @@ class CalculateCashBalanceResponseTransferSummaryMechanism(
     TPJ = "TPJ"
     WIRE = "WIRE"
     EXTERNAL_ACH = "EXTERNAL_ACH"
+    HOLDINGS_GROUP = "HOLDINGS_GROUP"
 
 
 class CalculateCashBalanceResponseTransferSummaryTypedDict(TypedDict):

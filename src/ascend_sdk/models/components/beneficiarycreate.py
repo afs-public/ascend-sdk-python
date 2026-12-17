@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 from .datecreate import DateCreate, DateCreateTypedDict
+from .foreignidentificationcreate import (
+    ForeignIdentificationCreate,
+    ForeignIdentificationCreateTypedDict,
+)
 from .phonenumbercreate import PhoneNumberCreate, PhoneNumberCreateTypedDict
 from .postaladdresscreate import PostalAddressCreate, PostalAddressCreateTypedDict
 from ascend_sdk import utils
@@ -64,6 +68,8 @@ class BeneficiaryCreateTypedDict(TypedDict):
     r"""The entity type of the beneficiary; Required if the beneficiary is a legal entity."""
     family_name: NotRequired[str]
     r"""Family name of a natural person; Required if the beneficiary is a natural person."""
+    foreign_identification: NotRequired[ForeignIdentificationCreateTypedDict]
+    r"""Foreign identification"""
     given_name: NotRequired[str]
     r"""The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person."""
     mailing_address: NotRequired[PostalAddressCreateTypedDict]
@@ -133,6 +139,9 @@ class BeneficiaryCreate(BaseModel):
 
     family_name: Optional[str] = None
     r"""Family name of a natural person; Required if the beneficiary is a natural person."""
+
+    foreign_identification: Optional[ForeignIdentificationCreate] = None
+    r"""Foreign identification"""
 
     given_name: Optional[str] = None
     r"""The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person."""

@@ -42,3 +42,4 @@ Otherwise, must be empty.
 | `REGISTRATION_FUTURES`                     | REGISTRATION_FUTURES                       |
 | `EVENT_CONTRACTS_KALSHI`                   | EVENT_CONTRACTS_KALSHI                     |
 | `REGISTRATION_CUSTODIAL_IRA_ROTH`          | REGISTRATION_CUSTODIAL_IRA_ROTH            |
+| `REGISTRATION_HOLDINGS_GROUP`              | REGISTRATION_HOLDINGS_GROUP                |

@@ -246,7 +246,12 @@ class PositionTypedDict(TypedDict):
     pending_withdrawal: NotRequired[Nullable[PendingWithdrawalTypedDict]]
     r"""Represents the amount of cash that has been requested for withdrawal but has not posted to the Ledger"""
     position_version: NotRequired[str]
-    r"""Represents a chronologically-ordered version identifier that enables efficient position state tracking and event ordering. The system guarantees that positions from earlier dates have smaller version numbers than those from later dates"""
+    r"""A chronologically-ordered version identifier for a single position, scoped to (account_id, asset_id).
+
+    Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version  never decreases. It increases across process date and increases within a day as activity is applied to that position. - Safe as a \"latest wins\" key: when comparing two states for the same  account_id and asset_id, the higher position_version is the newer state.
+
+    Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own  independent sequence, so a version from one position says nothing about  another — including the asset and cash positions touched by the same  transaction, which are versioned independently.
+    """
     settled: NotRequired[Nullable[SettledTypedDict]]
     r"""This field refers to the quantity of assets that have completed the entire clearing and settlement cycle, where ownership of the securities has been officially transferred and payment has been fully processed. The settled position includes all transactions that have been recorded in the Ledger with process_date, activity_date, and settle_date on or before the date specified in the response."""
     short: NotRequired[Nullable[ShortTypedDict]]
@@ -300,7 +305,12 @@ class Position(BaseModel):
     r"""Represents the amount of cash that has been requested for withdrawal but has not posted to the Ledger"""
 
     position_version: Optional[str] = None
-    r"""Represents a chronologically-ordered version identifier that enables efficient position state tracking and event ordering. The system guarantees that positions from earlier dates have smaller version numbers than those from later dates"""
+    r"""A chronologically-ordered version identifier for a single position, scoped to (account_id, asset_id).
+
+    Guarantees: - Monotonic per position: for a given account_id and asset_id, position_version  never decreases. It increases across process date and increases within a day as activity is applied to that position. - Safe as a \"latest wins\" key: when comparing two states for the same  account_id and asset_id, the higher position_version is the newer state.
+
+    Not guaranteed: - Not comparable across positions. Each (account_id, asset_id) has its own  independent sequence, so a version from one position says nothing about  another — including the asset and cash positions touched by the same  transaction, which are versioned independently.
+    """
 
     settled: OptionalNullable[Settled] = UNSET
     r"""This field refers to the quantity of assets that have completed the entire clearing and settlement cycle, where ownership of the securities has been officially transferred and payment has been fully processed. The settled position includes all transactions that have been recorded in the Ledger with process_date, activity_date, and settle_date on or before the date specified in the response."""

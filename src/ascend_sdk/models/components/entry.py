@@ -1288,6 +1288,10 @@ class Subtype(str, Enum, metaclass=utils.OpenEnumMeta):
     REDEMPTION_OF_WARRANTS = "REDEMPTION_OF_WARRANTS"
     INTERIM_PAYMENT = "INTERIM_PAYMENT"
     FINAL_PAYMENT = "FINAL_PAYMENT"
+    FULL_PREREFUNDING = "FULL_PREREFUNDING"
+    PARTIAL_PREREFUNDING = "PARTIAL_PREREFUNDING"
+    PARTIAL_DEFEASANCE = "PARTIAL_DEFEASANCE"
+    SELF_TENDER = "SELF_TENDER"
 
 
 class CashDividendTypedDict(TypedDict):
@@ -1856,6 +1860,7 @@ class EntryDepositType(str, Enum, metaclass=utils.OpenEnumMeta):
     ICT = "ICT"
     JOURNAL = "JOURNAL"
     EXTERNAL_ACH = "EXTERNAL_ACH"
+    HOLDINGS_GROUP = "HOLDINGS_GROUP"
 
 
 class DepositTypedDict(TypedDict):
@@ -2297,6 +2302,7 @@ class EntryFeeType(str, Enum, metaclass=utils.OpenEnumMeta):
     CONFIRM = "CONFIRM"
     CLEARING = "CLEARING"
     PROMOTIONAL_CREDIT_CLAWBACK = "PROMOTIONAL_CREDIT_CLAWBACK"
+    SETTLEMENT = "SETTLEMENT"
 
 
 class EntryFeeTypedDict(TypedDict):
@@ -3254,6 +3260,10 @@ class EntrySubtype(str, Enum, metaclass=utils.OpenEnumMeta):
     REDEMPTION_OF_WARRANTS = "REDEMPTION_OF_WARRANTS"
     INTERIM_PAYMENT = "INTERIM_PAYMENT"
     FINAL_PAYMENT = "FINAL_PAYMENT"
+    FULL_PREREFUNDING = "FULL_PREREFUNDING"
+    PARTIAL_PREREFUNDING = "PARTIAL_PREREFUNDING"
+    PARTIAL_DEFEASANCE = "PARTIAL_DEFEASANCE"
+    SELF_TENDER = "SELF_TENDER"
 
 
 class LiquidationTypedDict(TypedDict):
@@ -3364,6 +3374,14 @@ class Liquidation(BaseModel):
                 m[k] = val
 
         return m
+
+
+class MarkToMarketTypedDict(TypedDict):
+    r"""Used to record daily mark-to-market adjustments for short positions"""
+
+
+class MarkToMarket(BaseModel):
+    r"""Used to record daily mark-to-market adjustments for short positions"""
 
 
 class EntryMaturityCashRateTypedDict(TypedDict):
@@ -4189,6 +4207,206 @@ class EntryPrice(BaseModel):
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
+class EntryPrincipalPaydownCashRateTypedDict(TypedDict):
+    r"""The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit"""
+
+    value: NotRequired[str]
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class EntryPrincipalPaydownCashRate(BaseModel):
+    r"""The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit"""
+
+    value: Optional[str] = None
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class EntryPrincipalPaydownCorporateActionGeneralInformationTypedDict(TypedDict):
+    r"""Common fields for corporate actions"""
+
+    corporate_action_id: NotRequired[str]
+    r"""A unique alphanumeric value that is assigned to uniquely identify each corporate action event"""
+    disbursed_asset_id: NotRequired[str]
+    r"""Asset Id of the new security after the corporate action event is processed"""
+    disbursed_cusip: NotRequired[str]
+    r"""When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed"""
+    disbursed_symbol_description: NotRequired[str]
+    r"""When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed"""
+    target_asset_id: NotRequired[str]
+    r"""Asset Id of the existing security before the corporate action event is processed"""
+    target_cusip: NotRequired[str]
+    r"""External Identifier of the existing security before the corporate action event is processed"""
+    target_symbol_description: NotRequired[str]
+    r"""Name of the issuer of a security and additional descriptive information about the existing security before the corporate action event is processed"""
+
+
+class EntryPrincipalPaydownCorporateActionGeneralInformation(BaseModel):
+    r"""Common fields for corporate actions"""
+
+    corporate_action_id: Optional[str] = None
+    r"""A unique alphanumeric value that is assigned to uniquely identify each corporate action event"""
+
+    disbursed_asset_id: Optional[str] = None
+    r"""Asset Id of the new security after the corporate action event is processed"""
+
+    disbursed_cusip: Optional[str] = None
+    r"""When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed"""
+
+    disbursed_symbol_description: Optional[str] = None
+    r"""When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed"""
+
+    target_asset_id: Optional[str] = None
+    r"""Asset Id of the existing security before the corporate action event is processed"""
+
+    target_cusip: Optional[str] = None
+    r"""External Identifier of the existing security before the corporate action event is processed"""
+
+    target_symbol_description: Optional[str] = None
+    r"""Name of the issuer of a security and additional descriptive information about the existing security before the corporate action event is processed"""
+
+
+class EntryPrincipalPaydownPaymentDateTypedDict(TypedDict):
+    r"""The anticipated payment date at the depository"""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class EntryPrincipalPaydownPaymentDate(BaseModel):
+    r"""The anticipated payment date at the depository"""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class EntryPrincipalPaydownRecordDateTypedDict(TypedDict):
+    r"""The date on which positions are recorded in order to calculate entitlement"""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class EntryPrincipalPaydownRecordDate(BaseModel):
+    r"""The date on which positions are recorded in order to calculate entitlement"""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class EntryPrincipalPaydownSettledTypedDict(TypedDict):
+    r"""Corresponds to the position's settled quantity"""
+
+    value: NotRequired[str]
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class EntryPrincipalPaydownSettled(BaseModel):
+    r"""Corresponds to the position's settled quantity"""
+
+    value: Optional[str] = None
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class PrincipalPaydownTypedDict(TypedDict):
+    r"""Used to record principal payments on fixed income pool factor securities"""
+
+    cash_rate: NotRequired[Nullable[EntryPrincipalPaydownCashRateTypedDict]]
+    r"""The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit"""
+    corporate_action_general_information: NotRequired[
+        Nullable[EntryPrincipalPaydownCorporateActionGeneralInformationTypedDict]
+    ]
+    r"""Common fields for corporate actions"""
+    payment_date: NotRequired[Nullable[EntryPrincipalPaydownPaymentDateTypedDict]]
+    r"""The anticipated payment date at the depository"""
+    record_date: NotRequired[Nullable[EntryPrincipalPaydownRecordDateTypedDict]]
+    r"""The date on which positions are recorded in order to calculate entitlement"""
+    settled: NotRequired[Nullable[EntryPrincipalPaydownSettledTypedDict]]
+    r"""Corresponds to the position's settled quantity"""
+
+
+class PrincipalPaydown(BaseModel):
+    r"""Used to record principal payments on fixed income pool factor securities"""
+
+    cash_rate: OptionalNullable[EntryPrincipalPaydownCashRate] = UNSET
+    r"""The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit"""
+
+    corporate_action_general_information: OptionalNullable[
+        EntryPrincipalPaydownCorporateActionGeneralInformation
+    ] = UNSET
+    r"""Common fields for corporate actions"""
+
+    payment_date: OptionalNullable[EntryPrincipalPaydownPaymentDate] = UNSET
+    r"""The anticipated payment date at the depository"""
+
+    record_date: OptionalNullable[EntryPrincipalPaydownRecordDate] = UNSET
+    r"""The date on which positions are recorded in order to calculate entitlement"""
+
+    settled: OptionalNullable[EntryPrincipalPaydownSettled] = UNSET
+    r"""Corresponds to the position's settled quantity"""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = [
+            "cash_rate",
+            "corporate_action_general_information",
+            "payment_date",
+            "record_date",
+            "settled",
+        ]
+        nullable_fields = [
+            "cash_rate",
+            "corporate_action_general_information",
+            "payment_date",
+            "record_date",
+            "settled",
+        ]
+        null_default_fields = []
+
+        serialized = handler(self)
+
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k)
+            serialized.pop(k, None)
+
+            optional_nullable = k in optional_fields and k in nullable_fields
+            is_set = (
+                self.__pydantic_fields_set__.intersection({n})
+                or k in null_default_fields
+            )  # pylint: disable=no-member
+
+            if val is not None and val != UNSET_SENTINEL:
+                m[k] = val
+            elif val != UNSET_SENTINEL and (
+                not k in optional_fields or (optional_nullable and is_set)
+            ):
+                m[k] = val
+
+        return m
+
+
 class EntryProcessDateTypedDict(TypedDict):
     r"""The date that the entry was booked on"""
 
@@ -4214,14 +4432,14 @@ class EntryProcessDate(BaseModel):
 
 
 class EntryQuantityTypedDict(TypedDict):
-    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements."""
+    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements."""
 
     value: NotRequired[str]
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
 class EntryQuantity(BaseModel):
-    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements."""
+    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements."""
 
     value: Optional[str] = None
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
@@ -4378,6 +4596,10 @@ class EntryRedemptionFullSubtype(str, Enum, metaclass=utils.OpenEnumMeta):
     REDEMPTION_OF_WARRANTS = "REDEMPTION_OF_WARRANTS"
     INTERIM_PAYMENT = "INTERIM_PAYMENT"
     FINAL_PAYMENT = "FINAL_PAYMENT"
+    FULL_PREREFUNDING = "FULL_PREREFUNDING"
+    PARTIAL_PREREFUNDING = "PARTIAL_PREREFUNDING"
+    PARTIAL_DEFEASANCE = "PARTIAL_DEFEASANCE"
+    SELF_TENDER = "SELF_TENDER"
 
 
 class RedemptionFullTypedDict(TypedDict):
@@ -4574,6 +4796,50 @@ class EntryRedemptionPartialQuantity(BaseModel):
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
+class EntryRedemptionPartialSubtype(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Corresponds to the subtype of corporate action type"""
+
+    CORPORATEACTIONSUBTYPE_UNSPECIFIED = "CORPORATEACTIONSUBTYPE_UNSPECIFIED"
+    ADDITIONAL_DIVIDEND = "ADDITIONAL_DIVIDEND"
+    APPROXIMATE_RATE = "APPROXIMATE_RATE"
+    DIVIDEND_ARREARS = "DIVIDEND_ARREARS"
+    DIVIDEND_CANCELLED = "DIVIDEND_CANCELLED"
+    DIVIDEND_PAYMENT_TAX_CLASSIFICATIONS = "DIVIDEND_PAYMENT_TAX_CLASSIFICATIONS"
+    DIVIDEND_RESCINDED = "DIVIDEND_RESCINDED"
+    ESTIMATED_RETURN_OF_CAPITAL = "ESTIMATED_RETURN_OF_CAPITAL"
+    ESTIMATED_RETURN_OF_CAPITAL_PLUS_INCOME = "ESTIMATED_RETURN_OF_CAPITAL_PLUS_INCOME"
+    EXTRA_DIVIDEND = "EXTRA_DIVIDEND"
+    EXTRA_DIVIDEND_PLUS_INCOME = "EXTRA_DIVIDEND_PLUS_INCOME"
+    FINAL_PAYMENT_TRANSFER_BOOKS_ARE_CLOSED = "FINAL_PAYMENT_TRANSFER_BOOKS_ARE_CLOSED"
+    GROSS_RATE = "GROSS_RATE"
+    INITIAL_DIVIDEND = "INITIAL_DIVIDEND"
+    INITIAL_DIVIDEND_LONG_PERIOD = "INITIAL_DIVIDEND_LONG_PERIOD"
+    INITIAL_DIVIDEND_SHORT_PERIOD = "INITIAL_DIVIDEND_SHORT_PERIOD"
+    LIMITED_PARTNERSHIP_DISTRIBUTION = "LIMITED_PARTNERSHIP_DISTRIBUTION"
+    LIQUIDATION = "LIQUIDATION"
+    NET_RATE = "NET_RATE"
+    OTHER = "OTHER"
+    PROCEEDS_FROM_SALE_OF_RIGHTS = "PROCEEDS_FROM_SALE_OF_RIGHTS"
+    REGULAR_DIVIDEND = "REGULAR_DIVIDEND"
+    RETURN_OF_CAPITAL = "RETURN_OF_CAPITAL"
+    RETURN_OF_CAPITAL_PLUS_INCOME = "RETURN_OF_CAPITAL_PLUS_INCOME"
+    SPECIAL_DIVIDEND = "SPECIAL_DIVIDEND"
+    SPECIAL_DIVIDEND_PLUS_INCOME = "SPECIAL_DIVIDEND_PLUS_INCOME"
+    YEAR_END_DIVIDEND = "YEAR_END_DIVIDEND"
+    YEAR_END_DIVIDEND_PLUS_INCOME = "YEAR_END_DIVIDEND_PLUS_INCOME"
+    PARTIAL = "PARTIAL"
+    FULL = "FULL"
+    MATURITY = "MATURITY"
+    TERMINATION = "TERMINATION"
+    REDEMPTION_OF_WARRANTS = "REDEMPTION_OF_WARRANTS"
+    INTERIM_PAYMENT = "INTERIM_PAYMENT"
+    FINAL_PAYMENT = "FINAL_PAYMENT"
+    FULL_PREREFUNDING = "FULL_PREREFUNDING"
+    PARTIAL_PREREFUNDING = "PARTIAL_PREREFUNDING"
+    PARTIAL_DEFEASANCE = "PARTIAL_DEFEASANCE"
+    SELF_TENDER = "SELF_TENDER"
+
+
 class RedemptionPartialTypedDict(TypedDict):
     r"""Used when securities are redeemed by the issuer for cash, in part, before their scheduled maturity date and details related to the redemption. The outstanding amount of securities will be proportionally reduced based on a specific percentage of holding"""
 
@@ -4589,6 +4855,8 @@ class RedemptionPartialTypedDict(TypedDict):
     r"""The anticipated payment date at the depository"""
     quantity: NotRequired[Nullable[EntryRedemptionPartialQuantityTypedDict]]
     r"""Corresponds to the position's trade quantity"""
+    subtype: NotRequired[EntryRedemptionPartialSubtype]
+    r"""Corresponds to the subtype of corporate action type"""
 
 
 class RedemptionPartial(BaseModel):
@@ -4614,6 +4882,12 @@ class RedemptionPartial(BaseModel):
     quantity: OptionalNullable[EntryRedemptionPartialQuantity] = UNSET
     r"""Corresponds to the position's trade quantity"""
 
+    subtype: Annotated[
+        Optional[EntryRedemptionPartialSubtype],
+        PlainValidator(validate_open_enum(False)),
+    ] = None
+    r"""Corresponds to the subtype of corporate action type"""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = [
@@ -4622,6 +4896,7 @@ class RedemptionPartial(BaseModel):
             "corporate_action_general_information",
             "payment_date",
             "quantity",
+            "subtype",
         ]
         nullable_fields = [
             "cash_rate",
@@ -5394,6 +5669,14 @@ class SettleDate(BaseModel):
     r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
 
 
+class ShortPositionAdjustmentTypedDict(TypedDict):
+    r"""Used to record adjustments to the Short Memo location in the case of bookkeeping errors"""
+
+
+class ShortPositionAdjustment(BaseModel):
+    r"""Used to record adjustments to the Short Memo location in the case of bookkeeping errors"""
+
+
 class EntrySide(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Denotes whether the trade is a buy or sell"""
 
@@ -6152,6 +6435,7 @@ class TenderOfferType(str, Enum, metaclass=utils.OpenEnumMeta):
     TENDER_OFFER_TYPE_UNSPECIFIED = "TENDER_OFFER_TYPE_UNSPECIFIED"
     ODD_LOT_TENDER = "ODD_LOT_TENDER"
     DUTCH_AUCTION = "DUTCH_AUCTION"
+    SELF_TENDER = "SELF_TENDER"
 
 
 class TenderOfferTypedDict(TypedDict):
@@ -6549,6 +6833,172 @@ class EntryTrade(BaseModel):
         return m
 
 
+class EntryContributionType(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""The reason for the contribution"""
+
+    CONTRIBUTION_TYPE_UNSPECIFIED = "CONTRIBUTION_TYPE_UNSPECIFIED"
+    REGULAR = "REGULAR"
+    EMPLOYEE = "EMPLOYEE"
+    EMPLOYER = "EMPLOYER"
+    RECHARACTERIZATION = "RECHARACTERIZATION"
+    ROLLOVER_60_DAY = "ROLLOVER_60_DAY"
+    ROLLOVER_DIRECT = "ROLLOVER_DIRECT"
+    TRANSFER = "TRANSFER"
+    TRUSTEE_FEE = "TRUSTEE_FEE"
+    CONVERSION = "CONVERSION"
+    REPAYMENT = "REPAYMENT"
+    CONTRIBUTION_NON_REPORTABLE = "CONTRIBUTION_NON_REPORTABLE"
+
+
+class ContributionTypedDict(TypedDict):
+    r"""Contribution context when assets are moving into a retirement account"""
+
+    contribution_type: NotRequired[EntryContributionType]
+    r"""The reason for the contribution"""
+    contribution_year: NotRequired[int]
+    r"""Tax year the contribution should be applied to"""
+    originating_account_number: NotRequired[str]
+    r"""Human readable account identifier for the account the assets were journaled from."""
+
+
+class Contribution(BaseModel):
+    r"""Contribution context when assets are moving into a retirement account"""
+
+    contribution_type: Annotated[
+        Optional[EntryContributionType], PlainValidator(validate_open_enum(False))
+    ] = None
+    r"""The reason for the contribution"""
+
+    contribution_year: Optional[int] = None
+    r"""Tax year the contribution should be applied to"""
+
+    originating_account_number: Optional[str] = None
+    r"""Human readable account identifier for the account the assets were journaled from."""
+
+
+class EntryTransferDistributionType(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""The reason for the distribution"""
+
+    DISTRIBUTION_TYPE_UNSPECIFIED = "DISTRIBUTION_TYPE_UNSPECIFIED"
+    PREMATURE = "PREMATURE"
+    DISABILITY = "DISABILITY"
+    DEATH = "DEATH"
+    NORMAL = "NORMAL"
+    SOSEPP = "SOSEPP"
+    ROLLOVER_TO_QUALIFIED_PLAN = "ROLLOVER_TO_QUALIFIED_PLAN"
+    ROLLOVER_TO_IRA = "ROLLOVER_TO_IRA"
+    DIST_TRANSFER = "DIST_TRANSFER"
+    EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE = (
+        "EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE"
+    )
+    EXCESS_CONTRIBUTION_REMOVAL_AFTER_TAX_DEADLINE = (
+        "EXCESS_CONTRIBUTION_REMOVAL_AFTER_TAX_DEADLINE"
+    )
+    RECHARACTERIZATION_PRIOR_YEAR = "RECHARACTERIZATION_PRIOR_YEAR"
+    RECHARACTERIZATION_CURRENT_YEAR = "RECHARACTERIZATION_CURRENT_YEAR"
+    DIST_CONVERSION = "DIST_CONVERSION"
+    MANAGEMENT_FEE = "MANAGEMENT_FEE"
+    PREMATURE_SIMPLE_IRA_LESS_THAN_2_YEARS = "PREMATURE_SIMPLE_IRA_LESS_THAN_2_YEARS"
+    NORMAL_ROTH_IRA_GREATER_THAN_5_YEARS = "NORMAL_ROTH_IRA_GREATER_THAN_5_YEARS"
+    PLAN_LOAN_401_K = "PLAN_LOAN_401K"
+    NET_INCOME_ATTRIBUTABLE = "NET_INCOME_ATTRIBUTABLE"
+    REVOCATION = "REVOCATION"
+    NON_REPORTABLE = "NON_REPORTABLE"
+    QUALIFIED_CHARITABLE_DISTRIBUTION = "QUALIFIED_CHARITABLE_DISTRIBUTION"
+
+
+class EntryExcessRemovalTypedDict(TypedDict):
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
+    contribution_tax_year: NotRequired[int]
+    r"""Tax year the excess contribution being removed was applied to"""
+    year_contribution_deposited: NotRequired[int]
+    r"""Calendar year the excess contribution was deposited, which may differ from contribution_tax_year"""
+
+
+class EntryExcessRemoval(BaseModel):
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
+    contribution_tax_year: Optional[int] = None
+    r"""Tax year the excess contribution being removed was applied to"""
+
+    year_contribution_deposited: Optional[int] = None
+    r"""Calendar year the excess contribution was deposited, which may differ from contribution_tax_year"""
+
+
+class DistributionTypedDict(TypedDict):
+    r"""Distribution context when assets are moving out of a retirement account"""
+
+    destination_account_number: NotRequired[str]
+    r"""Human readable account identifier for the account the assets were journaled to."""
+    distribution_type: NotRequired[EntryTransferDistributionType]
+    r"""The reason for the distribution"""
+    distribution_year: NotRequired[int]
+    r"""Tax year the distribution should be applied to"""
+    excess_removal: NotRequired[Nullable[EntryExcessRemovalTypedDict]]
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+    total_distribution: NotRequired[bool]
+    r"""Indicates whether or not a distribution is a full liquidation of a tax-advantaged account"""
+
+
+class Distribution(BaseModel):
+    r"""Distribution context when assets are moving out of a retirement account"""
+
+    destination_account_number: Optional[str] = None
+    r"""Human readable account identifier for the account the assets were journaled to."""
+
+    distribution_type: Annotated[
+        Optional[EntryTransferDistributionType],
+        PlainValidator(validate_open_enum(False)),
+    ] = None
+    r"""The reason for the distribution"""
+
+    distribution_year: Optional[int] = None
+    r"""Tax year the distribution should be applied to"""
+
+    excess_removal: OptionalNullable[EntryExcessRemoval] = UNSET
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
+    total_distribution: Optional[bool] = None
+    r"""Indicates whether or not a distribution is a full liquidation of a tax-advantaged account"""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = [
+            "destination_account_number",
+            "distribution_type",
+            "distribution_year",
+            "excess_removal",
+            "total_distribution",
+        ]
+        nullable_fields = ["excess_removal"]
+        null_default_fields = []
+
+        serialized = handler(self)
+
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k)
+            serialized.pop(k, None)
+
+            optional_nullable = k in optional_fields and k in nullable_fields
+            is_set = (
+                self.__pydantic_fields_set__.intersection({n})
+                or k in null_default_fields
+            )  # pylint: disable=no-member
+
+            if val is not None and val != UNSET_SENTINEL:
+                m[k] = val
+            elif val != UNSET_SENTINEL and (
+                not k in optional_fields or (optional_nullable and is_set)
+            ):
+                m[k] = val
+
+        return m
+
+
 class EntryTransferFairMarketValueTypedDict(TypedDict):
     r"""Total value of the securities being transferred. Used for sponsored transfers activity to ensure cost basis is accurately moved with the assets to the new account"""
 
@@ -6601,6 +7051,8 @@ class EntryTransferType(str, Enum, metaclass=utils.OpenEnumMeta):
     STOCK_REWARD = "STOCK_REWARD"
     TOKENIZATION_TRANSFER = "TOKENIZATION_TRANSFER"
     ESCHEATMENT = "ESCHEATMENT"
+    RETIREMENT_JOURNAL = "RETIREMENT_JOURNAL"
+    POSITION_TRANSFER = "POSITION_TRANSFER"
 
 
 class EntryTransferTypedDict(TypedDict):
@@ -6610,10 +7062,18 @@ class EntryTransferTypedDict(TypedDict):
     r"""Free form text field"""
     client_brokerage: NotRequired[str]
     r"""String field that can be populated with the broker dealer undergoing a clearing platform conversion. Used for activity description purposes"""
+    contribution: NotRequired[Nullable[ContributionTypedDict]]
+    r"""Contribution context when assets are moving into a retirement account"""
+    destination_account_number: NotRequired[str]
+    r"""Account number that positions are being moved TO. Populated on the sending leg of the journal so the sender's activity can identify the destination account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name."""
+    distribution: NotRequired[Nullable[DistributionTypedDict]]
+    r"""Distribution context when assets are moving out of a retirement account"""
     fair_market_value: NotRequired[Nullable[EntryTransferFairMarketValueTypedDict]]
     r"""Total value of the securities being transferred. Used for sponsored transfers activity to ensure cost basis is accurately moved with the assets to the new account"""
     fair_market_value_date: NotRequired[Nullable[EntryFairMarketValueDateTypedDict]]
     r"""Date from which the asset was valued and used in the fair market value calculation"""
+    originating_account_number: NotRequired[str]
+    r"""Account number that positions are being moved FROM. Populated on the receiving leg of the journal so the recipient's activity can identify the source account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name."""
     transfer_type: NotRequired[EntryTransferType]
     r"""Provides more detail on the type of transfer"""
 
@@ -6627,11 +7087,23 @@ class EntryTransfer(BaseModel):
     client_brokerage: Optional[str] = None
     r"""String field that can be populated with the broker dealer undergoing a clearing platform conversion. Used for activity description purposes"""
 
+    contribution: OptionalNullable[Contribution] = UNSET
+    r"""Contribution context when assets are moving into a retirement account"""
+
+    destination_account_number: Optional[str] = None
+    r"""Account number that positions are being moved TO. Populated on the sending leg of the journal so the sender's activity can identify the destination account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name."""
+
+    distribution: OptionalNullable[Distribution] = UNSET
+    r"""Distribution context when assets are moving out of a retirement account"""
+
     fair_market_value: OptionalNullable[EntryTransferFairMarketValue] = UNSET
     r"""Total value of the securities being transferred. Used for sponsored transfers activity to ensure cost basis is accurately moved with the assets to the new account"""
 
     fair_market_value_date: OptionalNullable[EntryFairMarketValueDate] = UNSET
     r"""Date from which the asset was valued and used in the fair market value calculation"""
+
+    originating_account_number: Optional[str] = None
+    r"""Account number that positions are being moved FROM. Populated on the receiving leg of the journal so the recipient's activity can identify the source account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name."""
 
     transfer_type: Annotated[
         Optional[EntryTransferType], PlainValidator(validate_open_enum(False))
@@ -6643,11 +7115,20 @@ class EntryTransfer(BaseModel):
         optional_fields = [
             "additional_instructions",
             "client_brokerage",
+            "contribution",
+            "destination_account_number",
+            "distribution",
             "fair_market_value",
             "fair_market_value_date",
+            "originating_account_number",
             "transfer_type",
         ]
-        nullable_fields = ["fair_market_value", "fair_market_value_date"]
+        nullable_fields = [
+            "contribution",
+            "distribution",
+            "fair_market_value",
+            "fair_market_value_date",
+        ]
         null_default_fields = []
 
         serialized = handler(self)
@@ -6919,6 +7400,25 @@ class EntryDistributionType(str, Enum, metaclass=utils.OpenEnumMeta):
     QUALIFIED_CHARITABLE_DISTRIBUTION = "QUALIFIED_CHARITABLE_DISTRIBUTION"
 
 
+class ExcessRemovalTypedDict(TypedDict):
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
+    contribution_tax_year: NotRequired[int]
+    r"""Tax year the excess contribution being removed was applied to"""
+    year_contribution_deposited: NotRequired[int]
+    r"""Calendar year the excess contribution was deposited, which may differ from contribution_tax_year"""
+
+
+class ExcessRemoval(BaseModel):
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
+    contribution_tax_year: Optional[int] = None
+    r"""Tax year the excess contribution being removed was applied to"""
+
+    year_contribution_deposited: Optional[int] = None
+    r"""Calendar year the excess contribution was deposited, which may differ from contribution_tax_year"""
+
+
 class RetirementType(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""Used for descriptive purposes only. Indicates the type of retirement account"""
 
@@ -6944,6 +7444,7 @@ class EntryWithdrawalType(str, Enum, metaclass=utils.OpenEnumMeta):
     ICT = "ICT"
     JOURNAL = "JOURNAL"
     EXTERNAL_ACH = "EXTERNAL_ACH"
+    HOLDINGS_GROUP = "HOLDINGS_GROUP"
 
 
 class WithdrawalTypedDict(TypedDict):
@@ -6961,6 +7462,8 @@ class WithdrawalTypedDict(TypedDict):
     r"""Provides information on the reason for the distribution from a retirement account"""
     distribution_year: NotRequired[int]
     r"""tax year associated with the distribution"""
+    excess_removal: NotRequired[Nullable[ExcessRemovalTypedDict]]
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
     fed_reference_number: NotRequired[str]
     r"""Unique tracking number provided to allow tracking a wire transfer from the initiating bank to the receiving bank"""
     originating_institution: NotRequired[str]
@@ -6997,6 +7500,9 @@ class Withdrawal(BaseModel):
     distribution_year: Optional[int] = None
     r"""tax year associated with the distribution"""
 
+    excess_removal: OptionalNullable[ExcessRemoval] = UNSET
+    r"""Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE"""
+
     fed_reference_number: Optional[str] = None
     r"""Unique tracking number provided to allow tracking a wire transfer from the initiating bank to the receiving bank"""
 
@@ -7017,6 +7523,50 @@ class Withdrawal(BaseModel):
         Optional[EntryWithdrawalType], PlainValidator(validate_open_enum(False))
     ] = None
     r"""Provides information on the method through which a deposit/ withdrawal was initiated"""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = [
+            "additional_instructions",
+            "closing_account",
+            "destination_account_number",
+            "destination_institution",
+            "distribution_type",
+            "distribution_year",
+            "excess_removal",
+            "fed_reference_number",
+            "originating_institution",
+            "periodic",
+            "retirement_type",
+            "total_distribution",
+            "type",
+        ]
+        nullable_fields = ["excess_removal"]
+        null_default_fields = []
+
+        serialized = handler(self)
+
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k)
+            serialized.pop(k, None)
+
+            optional_nullable = k in optional_fields and k in nullable_fields
+            is_set = (
+                self.__pydantic_fields_set__.intersection({n})
+                or k in null_default_fields
+            )  # pylint: disable=no-member
+
+            if val is not None and val != UNSET_SENTINEL:
+                m[k] = val
+            elif val != UNSET_SENTINEL and (
+                not k in optional_fields or (optional_nullable and is_set)
+            ):
+                m[k] = val
+
+        return m
 
 
 class Review(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -7427,6 +7977,8 @@ class EntryTypedDict(TypedDict):
     r"""Used to record the The payment of an obligation an issuer has agreed to make to holders of an interest-bearing security and details related to the interest payment. Usually, the payment is made in cash and on a scheduled basis"""
     liquidation: NotRequired[Nullable[LiquidationTypedDict]]
     r"""Used to record the dismantling of a business by an issuer, paying off debts in order of priority and distributing the remaining assets in cash and/or securities to the owners of the securities and details related to the liquidation"""
+    mark_to_market: NotRequired[Nullable[MarkToMarketTypedDict]]
+    r"""Used to record daily mark-to-market adjustments for short positions"""
     maturity: NotRequired[Nullable[MaturityTypedDict]]
     r"""Used to record he final repayment, usually in cash, by an issuer for the entire issue, or remaining outstanding securities of a specific security on a specified date and details related to the maturity"""
     merger: NotRequired[Nullable[MergerTypedDict]]
@@ -7447,10 +7999,12 @@ class EntryTypedDict(TypedDict):
     r"""Used to record payments on interest-bearing securities where the payment is made in additional securities rather than cash and details related to the payment"""
     price: NotRequired[Nullable[EntryPriceTypedDict]]
     r"""The monetary value paid for a given security in a trade Required, except for currency movements"""
+    principal_paydown: NotRequired[Nullable[PrincipalPaydownTypedDict]]
+    r"""Used to record principal payments on fixed income pool factor securities"""
     process_date: NotRequired[Nullable[EntryProcessDateTypedDict]]
     r"""The date that the entry was booked on"""
     quantity: NotRequired[Nullable[EntryQuantityTypedDict]]
-    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements."""
+    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements."""
     receive: NotRequired[Nullable[ReceiveTypedDict]]
     r"""Object containing metadata for receive events"""
     redemption_full: NotRequired[Nullable[RedemptionFullTypedDict]]
@@ -7471,6 +8025,8 @@ class EntryTypedDict(TypedDict):
     r"""Used to record payments made by the issuer to security holders when the security is subject to redemptions other than full and partial calls (e.g., early CD redemptions) and details related to the sale of rights"""
     settle_date: NotRequired[Nullable[SettleDateTypedDict]]
     r"""The date a given entry/ activity will officially settle"""
+    short_position_adjustment: NotRequired[Nullable[ShortPositionAdjustmentTypedDict]]
+    r"""Used to record adjustments to the Short Memo location in the case of bookkeeping errors"""
     side: NotRequired[EntrySide]
     r"""Denotes whether the trade is a buy or sell"""
     side_modifier: NotRequired[EntrySideModifier]
@@ -7627,6 +8183,9 @@ class Entry(BaseModel):
     liquidation: OptionalNullable[Liquidation] = UNSET
     r"""Used to record the dismantling of a business by an issuer, paying off debts in order of priority and distributing the remaining assets in cash and/or securities to the owners of the securities and details related to the liquidation"""
 
+    mark_to_market: OptionalNullable[MarkToMarket] = UNSET
+    r"""Used to record daily mark-to-market adjustments for short positions"""
+
     maturity: OptionalNullable[Maturity] = UNSET
     r"""Used to record he final repayment, usually in cash, by an issuer for the entire issue, or remaining outstanding securities of a specific security on a specified date and details related to the maturity"""
 
@@ -7657,11 +8216,14 @@ class Entry(BaseModel):
     price: OptionalNullable[EntryPrice] = UNSET
     r"""The monetary value paid for a given security in a trade Required, except for currency movements"""
 
+    principal_paydown: OptionalNullable[PrincipalPaydown] = UNSET
+    r"""Used to record principal payments on fixed income pool factor securities"""
+
     process_date: OptionalNullable[EntryProcessDate] = UNSET
     r"""The date that the entry was booked on"""
 
     quantity: OptionalNullable[EntryQuantity] = UNSET
-    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements."""
+    r"""The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements."""
 
     receive: OptionalNullable[Receive] = UNSET
     r"""Object containing metadata for receive events"""
@@ -7692,6 +8254,9 @@ class Entry(BaseModel):
 
     settle_date: OptionalNullable[SettleDate] = UNSET
     r"""The date a given entry/ activity will officially settle"""
+
+    short_position_adjustment: OptionalNullable[ShortPositionAdjustment] = UNSET
+    r"""Used to record adjustments to the Short Memo location in the case of bookkeeping errors"""
 
     side: Annotated[Optional[EntrySide], PlainValidator(validate_open_enum(False))] = (
         None
@@ -7795,6 +8360,7 @@ class Entry(BaseModel):
             "interest",
             "interest_payment",
             "liquidation",
+            "mark_to_market",
             "maturity",
             "merger",
             "name",
@@ -7805,6 +8371,7 @@ class Entry(BaseModel):
             "originating_resource_name",
             "payment_in_kind",
             "price",
+            "principal_paydown",
             "process_date",
             "quantity",
             "receive",
@@ -7817,6 +8384,7 @@ class Entry(BaseModel):
             "rounding_adjustment",
             "sale_of_rights",
             "settle_date",
+            "short_position_adjustment",
             "side",
             "side_modifier",
             "spin_off",
@@ -7867,6 +8435,7 @@ class Entry(BaseModel):
             "interest",
             "interest_payment",
             "liquidation",
+            "mark_to_market",
             "maturity",
             "merger",
             "name_change",
@@ -7874,6 +8443,7 @@ class Entry(BaseModel):
             "original_process_date",
             "payment_in_kind",
             "price",
+            "principal_paydown",
             "process_date",
             "quantity",
             "receive",
@@ -7885,6 +8455,7 @@ class Entry(BaseModel):
             "rounding_adjustment",
             "sale_of_rights",
             "settle_date",
+            "short_position_adjustment",
             "spin_off",
             "stock_dividend",
             "stock_split",

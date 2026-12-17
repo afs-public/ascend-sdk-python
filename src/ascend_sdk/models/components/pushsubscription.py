@@ -10,6 +10,7 @@ from ascend_sdk.types import (
     UNSET_SENTINEL,
 )
 from ascend_sdk.utils import validate_open_enum
+from datetime import datetime
 from enum import Enum
 from pydantic import model_serializer
 from pydantic.functional_validators import PlainValidator
@@ -55,6 +56,8 @@ class PushSubscriptionTypedDict(TypedDict):
     r"""The id of the client to receive events for; The subscription will receive events related to the specified client, and any of its correspondents and accounts; This can only be set at creation time and is mutually exclusive with correspondent_id and account_group_id"""
     correspondent_id: NotRequired[str]
     r"""The id of the correspondent to receive events for; The subscription will receive events related to the specified correspondent and any of its accounts; This can only be set at creation time and is mutually exclusive with client_id and account_group_id"""
+    create_time: NotRequired[Nullable[datetime]]
+    r"""The time at which the subscription was created"""
     display_name: NotRequired[str]
     r"""The user-defined name for the subscription"""
     event_types: NotRequired[List[str]]
@@ -83,6 +86,9 @@ class PushSubscription(BaseModel):
     correspondent_id: Optional[str] = None
     r"""The id of the correspondent to receive events for; The subscription will receive events related to the specified correspondent and any of its accounts; This can only be set at creation time and is mutually exclusive with client_id and account_group_id"""
 
+    create_time: OptionalNullable[datetime] = UNSET
+    r"""The time at which the subscription was created"""
+
     display_name: Optional[str] = None
     r"""The user-defined name for the subscription"""
 
@@ -110,6 +116,7 @@ class PushSubscription(BaseModel):
             "account_group_id",
             "client_id",
             "correspondent_id",
+            "create_time",
             "display_name",
             "event_types",
             "http_callback",
@@ -118,7 +125,7 @@ class PushSubscription(BaseModel):
             "state",
             "subscription_id",
         ]
-        nullable_fields = ["http_callback"]
+        nullable_fields = ["create_time", "http_callback"]
         null_default_fields = []
 
         serialized = handler(self)
