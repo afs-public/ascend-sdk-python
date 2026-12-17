@@ -417,6 +417,8 @@ class FixedIncomeSubtype(str, Enum, metaclass=utils.OpenEnumMeta):
     BILL = "BILL"
     NOTE = "NOTE"
     TIPS = "TIPS"
+    GENERAL_OBLIGATION = "GENERAL_OBLIGATION"
+    REVENUE = "REVENUE"
 
 
 class FixedIncomeType(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -543,6 +545,20 @@ class NextCallDate(BaseModel):
     r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
 
 
+class NextCallPriceTypedDict(TypedDict):
+    r"""The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable."""
+
+    value: NotRequired[str]
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
+class NextCallPrice(BaseModel):
+    r"""The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable."""
+
+    value: Optional[str] = None
+    r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
+
+
 class NextCouponDateTypedDict(TypedDict):
     r"""Date of next coupon payment"""
 
@@ -556,6 +572,30 @@ class NextCouponDateTypedDict(TypedDict):
 
 class NextCouponDate(BaseModel):
     r"""Date of next coupon payment"""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class OriginalMaturityDateTypedDict(TypedDict):
+    r"""The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date."""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class OriginalMaturityDate(BaseModel):
+    r"""The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date."""
 
     day: Optional[int] = None
     r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
@@ -657,6 +697,10 @@ class SpRatingDate(BaseModel):
 class FixedIncomeTypedDict(TypedDict):
     r"""FixedIncome specific asset details"""
 
+    amt_applicable: NotRequired[Nullable[bool]]
+    r"""Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT)."""
+    bank_qualified: NotRequired[Nullable[bool]]
+    r"""Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that meets certain criteria allowing banks to deduct the interest costs of carrying the bond."""
     call_type: NotRequired[CallType]
     r"""The type of call"""
     callable: NotRequired[bool]
@@ -671,6 +715,8 @@ class FixedIncomeTypedDict(TypedDict):
     r"""Type of coupon rate"""
     duration: NotRequired[Nullable[DurationTypedDict]]
     r"""Weighted average time until a bond's cash flows are received in years"""
+    eurobond: NotRequired[Nullable[bool]]
+    r"""Whether the bond is a eurobond: a debt security issued in a currency other than that of the country or market in which it is issued, and cleared via Euroclear. May only be true when fixed_income_type is CORPORATE or CD."""
     first_coupon_date: NotRequired[Nullable[FirstCouponDateTypedDict]]
     r"""date of first coupon"""
     fixed_income_status: NotRequired[FixedIncomeStatus]
@@ -691,26 +737,46 @@ class FixedIncomeTypedDict(TypedDict):
     r"""date of last coupon"""
     maturity_date: NotRequired[Nullable[MaturityDateTypedDict]]
     r"""The date the fixed income security matures"""
+    municipal_administrative_area: NotRequired[str]
+    r"""Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a two-letter USPS state abbreviation. Only specified for municipal bonds."""
+    municipal_taxable_federal: NotRequired[Nullable[bool]]
+    r"""Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds."""
     next_call_date: NotRequired[Nullable[NextCallDateTypedDict]]
     r"""The date of the next call"""
+    next_call_price: NotRequired[Nullable[NextCallPriceTypedDict]]
+    r"""The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable."""
     next_coupon_date: NotRequired[Nullable[NextCouponDateTypedDict]]
     r"""Date of next coupon payment"""
+    original_maturity_date: NotRequired[Nullable[OriginalMaturityDateTypedDict]]
+    r"""The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date."""
     par_value: NotRequired[Nullable[ParValueTypedDict]]
     r"""The amount the issuer agrees to pay the investor upon maturity"""
     perpetual: NotRequired[bool]
     r"""Indicates whether the bond is perpetual"""
+    pre_refunded: NotRequired[Nullable[bool]]
+    r"""Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the redemption date, not the original stated maturity (see original_maturity_date)."""
     price_at_issuance: NotRequired[Nullable[PriceAtIssuanceTypedDict]]
     r"""The price at which fixed income security was issued as a percentage of par value in %"""
     sp_rating: NotRequired[SpRating]
     r"""Standard & Poor's (S&P) rating of the creditworthiness of borrowers. Correspondents must be configured to view this field."""
     sp_rating_date: NotRequired[Nullable[SpRatingDateTypedDict]]
     r"""The date of Standard & Poor's (S&P) rating of the creditworthiness of borrowers. Correspondents must be configured to view this field."""
+    structured_note: NotRequired[Nullable[bool]]
+    r"""Whether the bond is a structured note: a debt security whose return is derived from an underlying asset, index, or embedded derivative rather than a conventional fixed coupon."""
     underlying_symbol: NotRequired[str]
     r"""The symbol for the issuer’s equity"""
+    use_of_proceeds: NotRequired[str]
+    r"""How the issuer will use the bond's proceeds."""
 
 
 class FixedIncome(BaseModel):
     r"""FixedIncome specific asset details"""
+
+    amt_applicable: OptionalNullable[bool] = UNSET
+    r"""Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT)."""
+
+    bank_qualified: OptionalNullable[bool] = UNSET
+    r"""Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that meets certain criteria allowing banks to deduct the interest costs of carrying the bond."""
 
     call_type: Annotated[
         Optional[CallType], PlainValidator(validate_open_enum(False))
@@ -743,6 +809,9 @@ class FixedIncome(BaseModel):
         ),
     ] = UNSET
     r"""Weighted average time until a bond's cash flows are received in years"""
+
+    eurobond: OptionalNullable[bool] = UNSET
+    r"""Whether the bond is a eurobond: a debt security issued in a currency other than that of the country or market in which it is issued, and cleared via Euroclear. May only be true when fixed_income_type is CORPORATE or CD."""
 
     first_coupon_date: OptionalNullable[FirstCouponDate] = UNSET
     r"""date of first coupon"""
@@ -780,17 +849,32 @@ class FixedIncome(BaseModel):
     maturity_date: OptionalNullable[MaturityDate] = UNSET
     r"""The date the fixed income security matures"""
 
+    municipal_administrative_area: Optional[str] = None
+    r"""Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a two-letter USPS state abbreviation. Only specified for municipal bonds."""
+
+    municipal_taxable_federal: OptionalNullable[bool] = UNSET
+    r"""Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds."""
+
     next_call_date: OptionalNullable[NextCallDate] = UNSET
     r"""The date of the next call"""
 
+    next_call_price: OptionalNullable[NextCallPrice] = UNSET
+    r"""The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable."""
+
     next_coupon_date: OptionalNullable[NextCouponDate] = UNSET
     r"""Date of next coupon payment"""
+
+    original_maturity_date: OptionalNullable[OriginalMaturityDate] = UNSET
+    r"""The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date."""
 
     par_value: OptionalNullable[ParValue] = UNSET
     r"""The amount the issuer agrees to pay the investor upon maturity"""
 
     perpetual: Optional[bool] = None
     r"""Indicates whether the bond is perpetual"""
+
+    pre_refunded: OptionalNullable[bool] = UNSET
+    r"""Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the redemption date, not the original stated maturity (see original_maturity_date)."""
 
     price_at_issuance: OptionalNullable[PriceAtIssuance] = UNSET
     r"""The price at which fixed income security was issued as a percentage of par value in %"""
@@ -803,12 +887,20 @@ class FixedIncome(BaseModel):
     sp_rating_date: OptionalNullable[SpRatingDate] = UNSET
     r"""The date of Standard & Poor's (S&P) rating of the creditworthiness of borrowers. Correspondents must be configured to view this field."""
 
+    structured_note: OptionalNullable[bool] = UNSET
+    r"""Whether the bond is a structured note: a debt security whose return is derived from an underlying asset, index, or embedded derivative rather than a conventional fixed coupon."""
+
     underlying_symbol: Optional[str] = None
     r"""The symbol for the issuer’s equity"""
+
+    use_of_proceeds: Optional[str] = None
+    r"""How the issuer will use the bond's proceeds."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = [
+            "amt_applicable",
+            "bank_qualified",
             "call_type",
             "callable",
             "convertible",
@@ -816,6 +908,7 @@ class FixedIncome(BaseModel):
             "coupon_rate",
             "coupon_type",
             "duration",
+            "eurobond",
             "first_coupon_date",
             "fixed_income_status",
             "fixed_income_subtype",
@@ -826,28 +919,43 @@ class FixedIncome(BaseModel):
             "issuer",
             "last_coupon_date",
             "maturity_date",
+            "municipal_administrative_area",
+            "municipal_taxable_federal",
             "next_call_date",
+            "next_call_price",
             "next_coupon_date",
+            "original_maturity_date",
             "par_value",
             "perpetual",
+            "pre_refunded",
             "price_at_issuance",
             "sp_rating",
             "sp_rating_date",
+            "structured_note",
             "underlying_symbol",
+            "use_of_proceeds",
         ]
         nullable_fields = [
+            "amt_applicable",
+            "bank_qualified",
             "coupon_rate",
             "duration",
+            "eurobond",
             "first_coupon_date",
             "issue_date",
             "issue_size",
             "last_coupon_date",
             "maturity_date",
+            "municipal_taxable_federal",
             "next_call_date",
+            "next_call_price",
             "next_coupon_date",
+            "original_maturity_date",
             "par_value",
+            "pre_refunded",
             "price_at_issuance",
             "sp_rating_date",
+            "structured_note",
         ]
         null_default_fields = []
 
@@ -1031,6 +1139,7 @@ class PennyPilotIndicator(str, Enum, metaclass=utils.OpenEnumMeta):
     PENNY_PILOT_INDICATOR_UNSPECIFIED = "PENNY_PILOT_INDICATOR_UNSPECIFIED"
     PENNY_PILOT = "PENNY_PILOT"
     NON_PENNY_PILOT = "NON_PENNY_PILOT"
+    PENNY_ALL_PRICES = "PENNY_ALL_PRICES"
 
 
 class PositionLimitTypedDict(TypedDict):

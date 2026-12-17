@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 8e79a215-74e9-4072-aeb8-5d65f586ae9a
 management:
-  docChecksum: 70882cf5942133b64adb100535aa74e7
-  docVersion: v1:20261012:uat:fb5b9d92ca9a
+  docChecksum: 57821b6d38096a2228737d16e06311ee
+  docVersion: v1:20261212:uat:3cc8dcf487ed
   speakeasyVersion: 1.608.0
   generationVersion: 2.691.6
-  releaseVersion: 1.8.15
-  configChecksum: b664c9a87ab5d2badd4c02cd72de6c9b
+  releaseVersion: 1.9.0
+  configChecksum: ba3523c0c0b0e3edb940d3d132271af5
 features:
   python:
     additionalDependencies: 1.0.0
@@ -90,6 +90,8 @@ generatedFiles:
   - docs/models/components/accountrequestupdate.md
   - docs/models/components/accountrequestupdatecataccountholdertype.md
   - docs/models/components/accountrisktolerance.md
+  - docs/models/components/accountsemploymentbusinessindustrialclassification.md
+  - docs/models/components/accountsemploymentcreatebusinessindustrialclassification.md
   - docs/models/components/accountstate.md
   - docs/models/components/accounttaxprofile.md
   - docs/models/components/accounttaxprofilecreate.md
@@ -189,6 +191,7 @@ generatedFiles:
   - docs/models/components/activitycashinlieucorporateactiongeneralinformation.md
   - docs/models/components/activitycashrate.md
   - docs/models/components/activitycommission.md
+  - docs/models/components/activitycontribution.md
   - docs/models/components/activitycontributiontype.md
   - docs/models/components/activityconversion.md
   - docs/models/components/activityconversioncashrate.md
@@ -201,11 +204,13 @@ generatedFiles:
   - docs/models/components/activitydate.md
   - docs/models/components/activitydeposit.md
   - docs/models/components/activitydeposittype.md
+  - docs/models/components/activitydistribution.md
   - docs/models/components/activitydistributiontype.md
   - docs/models/components/activitydrip.md
   - docs/models/components/activitydripaction.md
   - docs/models/components/activityeffectivedate.md
   - docs/models/components/activityeventcontractsettlement.md
+  - docs/models/components/activityexcessremoval.md
   - docs/models/components/activityexchange.md
   - docs/models/components/activityexchangecashrate.md
   - docs/models/components/activityexchangecorporateactiongeneralinformation.md
@@ -244,6 +249,7 @@ generatedFiles:
   - docs/models/components/activityliquidationrecorddate.md
   - docs/models/components/activityliquidationsettled.md
   - docs/models/components/activityliquidationsubtype.md
+  - docs/models/components/activitymarktomarket.md
   - docs/models/components/activitymaturity.md
   - docs/models/components/activitymaturitycashrate.md
   - docs/models/components/activitymaturitycorporateactiongeneralinformation.md
@@ -282,6 +288,12 @@ generatedFiles:
   - docs/models/components/activitypriceadjustmentpercent.md
   - docs/models/components/activitypriceadjustmentrecord.md
   - docs/models/components/activitypriceadjustmenttype.md
+  - docs/models/components/activityprincipalpaydown.md
+  - docs/models/components/activityprincipalpaydowncashrate.md
+  - docs/models/components/activityprincipalpaydowncorporateactiongeneralinformation.md
+  - docs/models/components/activityprincipalpaydownpaymentdate.md
+  - docs/models/components/activityprincipalpaydownrecorddate.md
+  - docs/models/components/activityprincipalpaydownsettled.md
   - docs/models/components/activityprocessdate.md
   - docs/models/components/activityquantity.md
   - docs/models/components/activityrate.md
@@ -323,6 +335,7 @@ generatedFiles:
   - docs/models/components/activitysaleofrightssettled.md
   - docs/models/components/activitysettled.md
   - docs/models/components/activitysettledate.md
+  - docs/models/components/activityshortpositionadjustment.md
   - docs/models/components/activityside.md
   - docs/models/components/activitysidemodifier.md
   - docs/models/components/activityspinoff.md
@@ -359,6 +372,9 @@ generatedFiles:
   - docs/models/components/activitytradepriceadjustmentrecord.md
   - docs/models/components/activitytradepriceadjustmenttype.md
   - docs/models/components/activitytransfer.md
+  - docs/models/components/activitytransfercontributiontype.md
+  - docs/models/components/activitytransferdistributiontype.md
+  - docs/models/components/activitytransferexcessremoval.md
   - docs/models/components/activitytransferfairmarketvalue.md
   - docs/models/components/activitytransferfairmarketvaluedate.md
   - docs/models/components/activitytransfertype.md
@@ -410,7 +426,9 @@ generatedFiles:
   - docs/models/components/alternativeorderorderstatus.md
   - docs/models/components/alternativeorderquantity.md
   - docs/models/components/alternativeorderside.md
+  - docs/models/components/alternativeprospectiveoffering.md
   - docs/models/components/altinvestment.md
+  - docs/models/components/altspreipocompanypricedate.md
   - docs/models/components/amount.md
   - docs/models/components/amount1.md
   - docs/models/components/amount2.md
@@ -454,6 +472,7 @@ generatedFiles:
   - docs/models/components/availableenrollment.md
   - docs/models/components/availableliquidityamount.md
   - docs/models/components/availablerestriction.md
+  - docs/models/components/availablevolume.md
   - docs/models/components/averagebasisindicator.md
   - docs/models/components/averageprice.md
   - docs/models/components/bankaccount.md
@@ -512,10 +531,14 @@ generatedFiles:
   - docs/models/components/beneficiaryenrollmentmetadata.md
   - docs/models/components/beneficiaryenrollmentmetadatacreate.md
   - docs/models/components/beneficiaryentitytype.md
+  - docs/models/components/beneficiaryexpirationdate.md
+  - docs/models/components/beneficiaryforeignidentification.md
+  - docs/models/components/beneficiaryissuedate.md
   - docs/models/components/beneficiaryphonenumber.md
   - docs/models/components/beneficiaryrelationtype.md
   - docs/models/components/beneficiaryshortcode.md
   - docs/models/components/beneficiarytaxidtype.md
+  - docs/models/components/beneficiarytype.md
   - docs/models/components/bidaskprice.md
   - docs/models/components/bidaskpriceprice.md
   - docs/models/components/bidaskpricetype.md
@@ -583,6 +606,8 @@ generatedFiles:
   - docs/models/components/cancelexecutionresponsequantity.md
   - docs/models/components/cancelexecutionresponsestate.md
   - docs/models/components/cancelfeerequestcreate.md
+  - docs/models/components/cancelholdingsgroupdepositrequestcreate.md
+  - docs/models/components/cancelholdingsgroupwithdrawalrequestcreate.md
   - docs/models/components/cancelictdepositrequestcreate.md
   - docs/models/components/cancelictwithdrawalrequestcreate.md
   - docs/models/components/cancelinitiator.md
@@ -690,6 +715,7 @@ generatedFiles:
   - docs/models/components/checkpartytyperequestcreate.md
   - docs/models/components/checkpartytyperesponse.md
   - docs/models/components/checkpartytyperesponsepartytype.md
+  - docs/models/components/checktype.md
   - docs/models/components/checktypes.md
   - docs/models/components/checkwithdrawalschedule.md
   - docs/models/components/checkwithdrawalscheduleamount.md
@@ -715,6 +741,7 @@ generatedFiles:
   - docs/models/components/closeaccountrequestcreate.md
   - docs/models/components/closedlot.md
   - docs/models/components/closedlotquantity.md
+  - docs/models/components/closeholdingsgrouprequestcreate.md
   - docs/models/components/cnoticedate.md
   - docs/models/components/code.md
   - docs/models/components/commission.md
@@ -749,6 +776,7 @@ generatedFiles:
   - docs/models/components/compressedorderspecialreportinginstructions.md
   - docs/models/components/compressedordertimeinforce.md
   - docs/models/components/consentmethod.md
+  - docs/models/components/contribution.md
   - docs/models/components/contributionconstraints.md
   - docs/models/components/contributionconstraintscontributiontypeinfo.md
   - docs/models/components/contributionconstraintscontributiontypeinfotype.md
@@ -768,6 +796,7 @@ generatedFiles:
   - docs/models/components/coupontype.md
   - docs/models/components/coveredlotindicator.md
   - docs/models/components/createddate.md
+  - docs/models/components/createholdingsgrouprequestcreate.md
   - docs/models/components/createuploadlinkrequestcreate.md
   - docs/models/components/credit.md
   - docs/models/components/credittype.md
@@ -836,8 +865,10 @@ generatedFiles:
   - docs/models/components/disposaloriginalnetamount.md
   - docs/models/components/disposalsettledate.md
   - docs/models/components/disposaltradedate.md
+  - docs/models/components/distribution.md
   - docs/models/components/distributionconstraints.md
   - docs/models/components/distributionconstraintsdistributiontypeinfo.md
+  - docs/models/components/distributionconstraintsdistributiontypeinfopreviousyeardeadline.md
   - docs/models/components/distributionconstraintsdistributiontypeinfotype.md
   - docs/models/components/distributionsummary.md
   - docs/models/components/distributionsummaryamount.md
@@ -872,6 +903,7 @@ generatedFiles:
   - docs/models/components/employmentcreate.md
   - docs/models/components/employmentstatus.md
   - docs/models/components/employmentupdate.md
+  - docs/models/components/employmentupdatebusinessindustrialclassification.md
   - docs/models/components/employmentupdateemploymentstatus.md
   - docs/models/components/enddate.md
   - docs/models/components/endlargetraderrequestcreate.md
@@ -879,6 +911,8 @@ generatedFiles:
   - docs/models/components/endrestrictionrequestcreate.md
   - docs/models/components/enrollaccountrequestcreate.md
   - docs/models/components/enrollaccountresponse.md
+  - docs/models/components/enrollholdingsgrouprequestcreate.md
+  - docs/models/components/enrollholdingsgroupresponse.md
   - docs/models/components/enrollment.md
   - docs/models/components/enrollmentcorporationenrollmentmetadatadeterminedaccountriskrating.md
   - docs/models/components/enrollmentcorporationenrollmentmetadatadividendreinvestmentplan.md
@@ -1019,6 +1053,7 @@ generatedFiles:
   - docs/models/components/entrycashinlieucorporateactiongeneralinformation.md
   - docs/models/components/entrycashrate.md
   - docs/models/components/entrycommission.md
+  - docs/models/components/entrycontributiontype.md
   - docs/models/components/entryconversioncashrate.md
   - docs/models/components/entryconversioncorporateactiongeneralinformation.md
   - docs/models/components/entryconversiontype.md
@@ -1027,6 +1062,7 @@ generatedFiles:
   - docs/models/components/entrydeposittype.md
   - docs/models/components/entrydistributiontype.md
   - docs/models/components/entryeffectivedate.md
+  - docs/models/components/entryexcessremoval.md
   - docs/models/components/entryexchangecashrate.md
   - docs/models/components/entryexchangecorporateactiongeneralinformation.md
   - docs/models/components/entryexchangetype.md
@@ -1086,6 +1122,11 @@ generatedFiles:
   - docs/models/components/entrypriceadjustmentpercent.md
   - docs/models/components/entrypriceadjustmentrecord.md
   - docs/models/components/entrypriceadjustmenttype.md
+  - docs/models/components/entryprincipalpaydowncashrate.md
+  - docs/models/components/entryprincipalpaydowncorporateactiongeneralinformation.md
+  - docs/models/components/entryprincipalpaydownpaymentdate.md
+  - docs/models/components/entryprincipalpaydownrecorddate.md
+  - docs/models/components/entryprincipalpaydownsettled.md
   - docs/models/components/entryprocessdate.md
   - docs/models/components/entryquantity.md
   - docs/models/components/entryrate.md
@@ -1101,6 +1142,7 @@ generatedFiles:
   - docs/models/components/entryredemptionpartialcorporateactiongeneralinformation.md
   - docs/models/components/entryredemptionpartialpaymentdate.md
   - docs/models/components/entryredemptionpartialquantity.md
+  - docs/models/components/entryredemptionpartialsubtype.md
   - docs/models/components/entryreversestocksplitaction.md
   - docs/models/components/entryreversestocksplitcorporateactiongeneralinformation.md
   - docs/models/components/entryreversestockspliteffectivedate.md
@@ -1143,6 +1185,7 @@ generatedFiles:
   - docs/models/components/entrytradepriceadjustmentamount.md
   - docs/models/components/entrytradepriceadjustmenttype.md
   - docs/models/components/entrytransfer.md
+  - docs/models/components/entrytransferdistributiontype.md
   - docs/models/components/entrytransferfairmarketvalue.md
   - docs/models/components/entrytransfertype.md
   - docs/models/components/entrytype.md
@@ -1168,6 +1211,7 @@ generatedFiles:
   - docs/models/components/estimatedvaluedescriptor.md
   - docs/models/components/eventcontractsettlement.md
   - docs/models/components/eventmessage.md
+  - docs/models/components/excessremoval.md
   - docs/models/components/exchange.md
   - docs/models/components/execution.md
   - docs/models/components/executionaccruedinterestamount.md
@@ -1205,6 +1249,11 @@ generatedFiles:
   - docs/models/components/filledquantity.md
   - docs/models/components/financialprofile.md
   - docs/models/components/financialprofilecreate.md
+  - docs/models/components/financialsource.md
+  - docs/models/components/financialsourcecreate.md
+  - docs/models/components/financialsourcesource.md
+  - docs/models/components/financialsourceupdate.md
+  - docs/models/components/financialsourceupdatesource.md
   - docs/models/components/finracoacode.md
   - docs/models/components/firstbnoticedate.md
   - docs/models/components/firstcoupondate.md
@@ -1217,6 +1266,8 @@ generatedFiles:
   - docs/models/components/forceapproveachwithdrawalrequestcreate.md
   - docs/models/components/forceapprovecashjournalrequestcreate.md
   - docs/models/components/forceapprovecheckdepositrequestcreate.md
+  - docs/models/components/forceapproveholdingsgroupdepositrequestcreate.md
+  - docs/models/components/forceapproveholdingsgroupwithdrawalrequestcreate.md
   - docs/models/components/forceapproveictdepositrequestcreate.md
   - docs/models/components/forceapproveictwithdrawalrequestcreate.md
   - docs/models/components/forceapprovepositionjournalrequestcreate.md
@@ -1227,6 +1278,8 @@ generatedFiles:
   - docs/models/components/forcerejectachdepositrequestcreate.md
   - docs/models/components/forcerejectachwithdrawalrequestcreate.md
   - docs/models/components/forcerejectcashjournalrequestcreate.md
+  - docs/models/components/forcerejectholdingsgroupdepositrequestcreate.md
+  - docs/models/components/forcerejectholdingsgroupwithdrawalrequestcreate.md
   - docs/models/components/forcerejectictdepositrequestcreate.md
   - docs/models/components/forcerejectictwithdrawalrequestcreate.md
   - docs/models/components/forcerejectpositionjournalrequestcreate.md
@@ -1271,6 +1324,91 @@ generatedFiles:
   - docs/models/components/grosscreditamount.md
   - docs/models/components/holding.md
   - docs/models/components/holdingquantity.md
+  - docs/models/components/holdingsgroup.md
+  - docs/models/components/holdingsgroupbirthdate.md
+  - docs/models/components/holdingsgroupbusinessindustrialclassification.md
+  - docs/models/components/holdingsgroupcftcdocumentdeliverypreference.md
+  - docs/models/components/holdingsgroupcnoticedate.md
+  - docs/models/components/holdingsgroupcorporatestructure.md
+  - docs/models/components/holdingsgroupcreate.md
+  - docs/models/components/holdingsgroupcustomerreferralsource.md
+  - docs/models/components/holdingsgroupdeathdate.md
+  - docs/models/components/holdingsgroupdeposit.md
+  - docs/models/components/holdingsgroupdepositamount.md
+  - docs/models/components/holdingsgroupdepositcreate.md
+  - docs/models/components/holdingsgroupdepositstate.md
+  - docs/models/components/holdingsgroupdepositstatestate.md
+  - docs/models/components/holdingsgroupdomicile.md
+  - docs/models/components/holdingsgroupeffectivedate.md
+  - docs/models/components/holdingsgroupemployeraddress.md
+  - docs/models/components/holdingsgroupemployment.md
+  - docs/models/components/holdingsgroupemploymentstatus.md
+  - docs/models/components/holdingsgroupenrollmentmetadata.md
+  - docs/models/components/holdingsgroupenrollmentmetadatacreate.md
+  - docs/models/components/holdingsgroupentityduediligence.md
+  - docs/models/components/holdingsgroupentitytype.md
+  - docs/models/components/holdingsgroupexecutiondate.md
+  - docs/models/components/holdingsgroupexemptcustomerreason.md
+  - docs/models/components/holdingsgroupexpirationdate.md
+  - docs/models/components/holdingsgroupfederaltaxclassification.md
+  - docs/models/components/holdingsgroupfirstbnoticedate.md
+  - docs/models/components/holdingsgroupforeignidentification.md
+  - docs/models/components/holdingsgroupformationdate.md
+  - docs/models/components/holdingsgroupfundingtype.md
+  - docs/models/components/holdingsgroupidentityverificationresult.md
+  - docs/models/components/holdingsgroupirsformtype.md
+  - docs/models/components/holdingsgroupissuedate.md
+  - docs/models/components/holdingsgrouplargetrader.md
+  - docs/models/components/holdingsgrouplegaladdress.md
+  - docs/models/components/holdingsgrouplegalentity.md
+  - docs/models/components/holdingsgrouplegalnaturalperson.md
+  - docs/models/components/holdingsgroupmailingaddress.md
+  - docs/models/components/holdingsgroupmaritalstatus.md
+  - docs/models/components/holdingsgroupnamesuffix.md
+  - docs/models/components/holdingsgroupnaturalpersonfdd.md
+  - docs/models/components/holdingsgroupnegativenews.md
+  - docs/models/components/holdingsgroupnoncitizenresidency.md
+  - docs/models/components/holdingsgroupothersourcesofwealth.md
+  - docs/models/components/holdingsgroupparty.md
+  - docs/models/components/holdingsgrouppartycnoticedate.md
+  - docs/models/components/holdingsgrouppartyeffectivedate.md
+  - docs/models/components/holdingsgrouppartyfederaltaxclassification.md
+  - docs/models/components/holdingsgrouppartyfirstbnoticedate.md
+  - docs/models/components/holdingsgrouppartyirsformtype.md
+  - docs/models/components/holdingsgrouppartylargetrader.md
+  - docs/models/components/holdingsgrouppartynegativenews.md
+  - docs/models/components/holdingsgrouppartyreportingeligibility.md
+  - docs/models/components/holdingsgrouppartytaxcertificationdate.md
+  - docs/models/components/holdingsgrouppartytaxidtype.md
+  - docs/models/components/holdingsgrouppartytaxpayercertificationstate.md
+  - docs/models/components/holdingsgrouppartytaxprofile.md
+  - docs/models/components/holdingsgrouppartyustinstatus.md
+  - docs/models/components/holdingsgrouppartywithholdingstate.md
+  - docs/models/components/holdingsgrouppersonaladdress.md
+  - docs/models/components/holdingsgroupphonenumber.md
+  - docs/models/components/holdingsgroupprospectusdeliverypreference.md
+  - docs/models/components/holdingsgroupproxydeliverypreference.md
+  - docs/models/components/holdingsgrouprelationtype.md
+  - docs/models/components/holdingsgroupreportingeligibility.md
+  - docs/models/components/holdingsgroupreserveclass.md
+  - docs/models/components/holdingsgroupresidencystatus.md
+  - docs/models/components/holdingsgroupshortcode.md
+  - docs/models/components/holdingsgroupstate.md
+  - docs/models/components/holdingsgroupstatementdeliverypreference.md
+  - docs/models/components/holdingsgrouptaxcertificationdate.md
+  - docs/models/components/holdingsgrouptaxdocumentdeliverypreference.md
+  - docs/models/components/holdingsgrouptaxidtype.md
+  - docs/models/components/holdingsgrouptaxpayercertificationstate.md
+  - docs/models/components/holdingsgrouptaxprofile.md
+  - docs/models/components/holdingsgrouptradeconfirmationdeliverypreference.md
+  - docs/models/components/holdingsgrouptype.md
+  - docs/models/components/holdingsgroupustinstatus.md
+  - docs/models/components/holdingsgroupwithdrawal.md
+  - docs/models/components/holdingsgroupwithdrawalamount.md
+  - docs/models/components/holdingsgroupwithdrawalcreate.md
+  - docs/models/components/holdingsgroupwithdrawalstate.md
+  - docs/models/components/holdingsgroupwithdrawalstatestate.md
+  - docs/models/components/holdingsgroupwithholdingstate.md
   - docs/models/components/holdingstartdate.md
   - docs/models/components/httpcallback.md
   - docs/models/components/httpmetadata.md
@@ -1362,6 +1500,11 @@ generatedFiles:
   - docs/models/components/immediatefamilymember.md
   - docs/models/components/immediatefamilymembercreate.md
   - docs/models/components/index.md
+  - docs/models/components/indicationofinterest.md
+  - docs/models/components/indicationofinterestamount.md
+  - docs/models/components/indicationofinterestcreate.md
+  - docs/models/components/indicationofinterestofferingtype.md
+  - docs/models/components/indicationofinterestupdate.md
   - docs/models/components/individualenrollmentmetadata.md
   - docs/models/components/individualenrollmentmetadatacreate.md
   - docs/models/components/individualenrollmentmetadatacreatedividendreinvestmentplan.md
@@ -1536,6 +1679,7 @@ generatedFiles:
   - docs/models/components/listalternativeinvestmentdocumentsresponse.md
   - docs/models/components/listalternativeinvestmentsresponse.md
   - docs/models/components/listalternativeordersresponse.md
+  - docs/models/components/listalternativeprospectiveofferingsresponse.md
   - docs/models/components/listassetsresponse.md
   - docs/models/components/listassettradingconfigsresponse.md
   - docs/models/components/listavailableenrollmentsresponse.md
@@ -1552,6 +1696,8 @@ generatedFiles:
   - docs/models/components/listentitlementsresponse.md
   - docs/models/components/listentriesresponse.md
   - docs/models/components/listeventmessagesresponse.md
+  - docs/models/components/listholdingsgroupsresponse.md
+  - docs/models/components/listindicationofinterestsresponse.md
   - docs/models/components/listinvestigationsresponse.md
   - docs/models/components/listlegalentitiesresponse.md
   - docs/models/components/listlegalnaturalpersonsresponse.md
@@ -1561,9 +1707,11 @@ generatedFiles:
   - docs/models/components/listpreipocompaniesresponse.md
   - docs/models/components/listpreipocompanyfundingroundsresponse.md
   - docs/models/components/listpreipocompanynewseventsresponse.md
+  - docs/models/components/listpreipocompanypricesresponse.md
   - docs/models/components/listpreipocompanyresearchdocumentsresponse.md
   - docs/models/components/listpushsubscriptiondeliveriesresponse.md
   - docs/models/components/listpushsubscriptionsresponse.md
+  - docs/models/components/listrestrictionsresponse.md
   - docs/models/components/listschedulesummariesresponse.md
   - docs/models/components/listsigningkeysresponse.md
   - docs/models/components/listsnapshotsresponse.md
@@ -1575,6 +1723,8 @@ generatedFiles:
   - docs/models/components/llcenrollmentmetadatacreatefdiccashsweep.md
   - docs/models/components/llcenrollmentmetadatacreatemoneymarketfundsweep.md
   - docs/models/components/localmarkettradedate.md
+  - docs/models/components/locateholdingsgroupreportresponse.md
+  - docs/models/components/locateholdingsgroupreportresponseprocessdate.md
   - docs/models/components/locateictreportresponse.md
   - docs/models/components/locateictreportresponseprogram.md
   - docs/models/components/longshortindicator.md
@@ -1598,6 +1748,7 @@ generatedFiles:
   - docs/models/components/markprice.md
   - docs/models/components/markpriceprice.md
   - docs/models/components/markpricetype.md
+  - docs/models/components/marktomarket.md
   - docs/models/components/matchattributes.md
   - docs/models/components/matchstate.md
   - docs/models/components/matchtypes.md
@@ -1637,7 +1788,9 @@ generatedFiles:
   - docs/models/components/newtradeallocation.md
   - docs/models/components/nextactivityprocessdate.md
   - docs/models/components/nextcalldate.md
+  - docs/models/components/nextcallprice.md
   - docs/models/components/nextcoupondate.md
+  - docs/models/components/noleverageavailablecashtowithdrawamount.md
   - docs/models/components/noncitizenresidency.md
   - docs/models/components/noncitizenresidencycreate.md
   - docs/models/components/noncitizenresidencyupdate.md
@@ -1648,6 +1801,7 @@ generatedFiles:
   - docs/models/components/notecreate.md
   - docs/models/components/notionalvalue.md
   - docs/models/components/nsccstatus.md
+  - docs/models/components/offeringtype.md
   - docs/models/components/openbalanceamount.md
   - docs/models/components/openedonbehalfof.md
   - docs/models/components/openliquidityamount.md
@@ -1765,6 +1919,7 @@ generatedFiles:
   - docs/models/components/ordertimeinforce.md
   - docs/models/components/ordertradingsession.md
   - docs/models/components/ordertype.md
+  - docs/models/components/originalmaturitydate.md
   - docs/models/components/originalprocessdate.md
   - docs/models/components/originaltrade.md
   - docs/models/components/originaltradeallocation.md
@@ -1910,6 +2065,8 @@ generatedFiles:
   - docs/models/components/preipocompanyfundingroundclosing.md
   - docs/models/components/preipocompanynewsevent.md
   - docs/models/components/preipocompanynewseventarticle.md
+  - docs/models/components/preipocompanyprice.md
+  - docs/models/components/preipocompanypriceprice.md
   - docs/models/components/preipocompanyresearchdocument.md
   - docs/models/components/preipocompanyresearchdocumenttype.md
   - docs/models/components/preipocompanytype.md
@@ -1929,6 +2086,7 @@ generatedFiles:
   - docs/models/components/priceatissuance.md
   - docs/models/components/pricedirection.md
   - docs/models/components/primaryaccountactivitytype.md
+  - docs/models/components/principalpaydown.md
   - docs/models/components/prioryearendaccountbalance.md
   - docs/models/components/processdate.md
   - docs/models/components/program.md
@@ -2033,6 +2191,7 @@ generatedFiles:
   - docs/models/components/regularamount.md
   - docs/models/components/reissuemicrodepositsrequestcreate.md
   - docs/models/components/rejectcode.md
+  - docs/models/components/rejectinitiator.md
   - docs/models/components/rejecttransferrequestcreate.md
   - docs/models/components/rejecttransferresponse.md
   - docs/models/components/rejecttransferresponsedeliverer.md
@@ -2062,6 +2221,11 @@ generatedFiles:
   - docs/models/components/replacementshareindicator.md
   - docs/models/components/replacepartyrequestcreate.md
   - docs/models/components/reportingeligibility.md
+  - docs/models/components/reportrejectedoptionorderrequestcreate.md
+  - docs/models/components/reportrejectedoptionorderrequestcreaterejectinitiator.md
+  - docs/models/components/reportrejectedoptionorderresponse.md
+  - docs/models/components/reportrejectedorderrequestcreate.md
+  - docs/models/components/reportrejectedorderresponse.md
   - docs/models/components/requiredminimumdistribution.md
   - docs/models/components/requirements.md
   - docs/models/components/reserveclass.md
@@ -2097,6 +2261,9 @@ generatedFiles:
   - docs/models/components/retrievequoteresponseassettype.md
   - docs/models/components/retrievequoteresponsebrokercapacity.md
   - docs/models/components/retrievequoteresponseidentifiertype.md
+  - docs/models/components/returnedmail.md
+  - docs/models/components/returnedmailfirstdate.md
+  - docs/models/components/returnedmaillastdate.md
   - docs/models/components/reusebankrelationshiprequestcreate.md
   - docs/models/components/reversestocksplit.md
   - docs/models/components/review.md
@@ -2160,6 +2327,7 @@ generatedFiles:
   - docs/models/components/settlementtype.md
   - docs/models/components/short.md
   - docs/models/components/shortcode.md
+  - docs/models/components/shortpositionadjustment.md
   - docs/models/components/side.md
   - docs/models/components/sidemodifier.md
   - docs/models/components/simulatecreatecheckdepositrequestcreate.md
@@ -2172,6 +2340,7 @@ generatedFiles:
   - docs/models/components/soleproprietorshipenrollmentmetadatacreatedividendreinvestmentplan.md
   - docs/models/components/soleproprietorshipenrollmentmetadatacreatefdiccashsweep.md
   - docs/models/components/soleproprietorshipenrollmentmetadatacreatemoneymarketfundsweep.md
+  - docs/models/components/source.md
   - docs/models/components/specialinstructions.md
   - docs/models/components/specialreportinginstructions.md
   - docs/models/components/spinoff.md
@@ -2447,17 +2616,24 @@ generatedFiles:
   - docs/models/operations/accountsassignlargetraderresponse.md
   - docs/models/operations/accountscloseaccountrequest.md
   - docs/models/operations/accountscloseaccountresponse.md
+  - docs/models/operations/accountscloseholdingsgrouprequest.md
+  - docs/models/operations/accountscloseholdingsgroupresponse.md
   - docs/models/operations/accountscreateaccountresponse.md
+  - docs/models/operations/accountscreateholdingsgroupresponse.md
   - docs/models/operations/accountscreateinterestedpartyrequest.md
   - docs/models/operations/accountscreateinterestedpartyresponse.md
   - docs/models/operations/accountscreatelegalentityresponse.md
   - docs/models/operations/accountscreatelegalnaturalpersonresponse.md
   - docs/models/operations/accountscreatenoterequest.md
   - docs/models/operations/accountscreatenoteresponse.md
+  - docs/models/operations/accountscreaterestriction1request.md
+  - docs/models/operations/accountscreaterestriction1response.md
   - docs/models/operations/accountscreaterestrictionrequest.md
   - docs/models/operations/accountscreaterestrictionresponse.md
   - docs/models/operations/accountscreatetrustedcontactrequest.md
   - docs/models/operations/accountscreatetrustedcontactresponse.md
+  - docs/models/operations/accountsdeactivateenrollment1request.md
+  - docs/models/operations/accountsdeactivateenrollment1response.md
   - docs/models/operations/accountsdeactivateenrollmentrequest.md
   - docs/models/operations/accountsdeactivateenrollmentresponse.md
   - docs/models/operations/accountsdeleteinterestedpartyrequest.md
@@ -2468,12 +2644,18 @@ generatedFiles:
   - docs/models/operations/accountsendlargetrader1response.md
   - docs/models/operations/accountsendlargetraderlegalnaturalpersonrequest.md
   - docs/models/operations/accountsendlargetraderlegalnaturalpersonresponse.md
+  - docs/models/operations/accountsendrestriction1request.md
+  - docs/models/operations/accountsendrestriction1response.md
   - docs/models/operations/accountsendrestrictionrequest.md
   - docs/models/operations/accountsendrestrictionresponse.md
   - docs/models/operations/accountsenrollaccountrequest.md
   - docs/models/operations/accountsenrollaccountresponse.md
+  - docs/models/operations/accountsenrollholdingsgrouprequest.md
+  - docs/models/operations/accountsenrollholdingsgroupresponse.md
   - docs/models/operations/accountsgetaccountrequest.md
   - docs/models/operations/accountsgetaccountresponse.md
+  - docs/models/operations/accountsgetholdingsgrouprequest.md
+  - docs/models/operations/accountsgetholdingsgroupresponse.md
   - docs/models/operations/accountsgetlegalentityrequest.md
   - docs/models/operations/accountsgetlegalentityresponse.md
   - docs/models/operations/accountsgetlegalnaturalpersonrequest.md
@@ -2486,20 +2668,32 @@ generatedFiles:
   - docs/models/operations/accountslistagreementsresponse.md
   - docs/models/operations/accountslistavailableenrollments1request.md
   - docs/models/operations/accountslistavailableenrollments1response.md
+  - docs/models/operations/accountslistavailableenrollments2request.md
+  - docs/models/operations/accountslistavailableenrollments2response.md
   - docs/models/operations/accountslistavailableenrollmentsrequest.md
   - docs/models/operations/accountslistavailableenrollmentsresponse.md
   - docs/models/operations/accountslistavailablerestrictionsrequest.md
   - docs/models/operations/accountslistavailablerestrictionsresponse.md
+  - docs/models/operations/accountslistenrollments1request.md
+  - docs/models/operations/accountslistenrollments1response.md
   - docs/models/operations/accountslistenrollmentsrequest.md
   - docs/models/operations/accountslistenrollmentsresponse.md
+  - docs/models/operations/accountslistentitlements1request.md
+  - docs/models/operations/accountslistentitlements1response.md
   - docs/models/operations/accountslistentitlementsrequest.md
   - docs/models/operations/accountslistentitlementsresponse.md
+  - docs/models/operations/accountslistholdingsgroupsrequest.md
+  - docs/models/operations/accountslistholdingsgroupsresponse.md
   - docs/models/operations/accountslistlegalentitiesrequest.md
   - docs/models/operations/accountslistlegalentitiesresponse.md
   - docs/models/operations/accountslistlegalnaturalpersonsrequest.md
   - docs/models/operations/accountslistlegalnaturalpersonsresponse.md
   - docs/models/operations/accountslistnotesrequest.md
   - docs/models/operations/accountslistnotesresponse.md
+  - docs/models/operations/accountslistrestrictions1request.md
+  - docs/models/operations/accountslistrestrictions1response.md
+  - docs/models/operations/accountslistrestrictionsrequest.md
+  - docs/models/operations/accountslistrestrictionsresponse.md
   - docs/models/operations/accountsremovepartyrequest.md
   - docs/models/operations/accountsremovepartyresponse.md
   - docs/models/operations/accountsreplacepartyrequest.md
@@ -2597,6 +2791,10 @@ generatedFiles:
   - docs/models/operations/alternativeordersretrievependinginvestoractionsresponse.md
   - docs/models/operations/alternativeorderssettlealternativeorderrequest.md
   - docs/models/operations/alternativeorderssettlealternativeorderresponse.md
+  - docs/models/operations/alternativeprospectiveofferingsgetalternativeprospectiveofferingrequest.md
+  - docs/models/operations/alternativeprospectiveofferingsgetalternativeprospectiveofferingresponse.md
+  - docs/models/operations/alternativeprospectiveofferingslistalternativeprospectiveofferingsrequest.md
+  - docs/models/operations/alternativeprospectiveofferingslistalternativeprospectiveofferingsresponse.md
   - docs/models/operations/assetsgetassetcorrespondentrequest.md
   - docs/models/operations/assetsgetassetcorrespondentresponse.md
   - docs/models/operations/assetsgetassetrequest.md
@@ -2740,6 +2938,28 @@ generatedFiles:
   - docs/models/operations/feescreatefeeresponse.md
   - docs/models/operations/feesgetfeerequest.md
   - docs/models/operations/feesgetfeeresponse.md
+  - docs/models/operations/holdingsgroupdepositscancelholdingsgroupdepositrequest.md
+  - docs/models/operations/holdingsgroupdepositscancelholdingsgroupdepositresponse.md
+  - docs/models/operations/holdingsgroupdepositscreateholdingsgroupdepositrequest.md
+  - docs/models/operations/holdingsgroupdepositscreateholdingsgroupdepositresponse.md
+  - docs/models/operations/holdingsgroupdepositsforceapproveholdingsgroupdepositrequest.md
+  - docs/models/operations/holdingsgroupdepositsforceapproveholdingsgroupdepositresponse.md
+  - docs/models/operations/holdingsgroupdepositsforcerejectholdingsgroupdepositrequest.md
+  - docs/models/operations/holdingsgroupdepositsforcerejectholdingsgroupdepositresponse.md
+  - docs/models/operations/holdingsgroupdepositsgetholdingsgroupdepositrequest.md
+  - docs/models/operations/holdingsgroupdepositsgetholdingsgroupdepositresponse.md
+  - docs/models/operations/holdingsgroupreconreportslocateholdingsgroupreportrequest.md
+  - docs/models/operations/holdingsgroupreconreportslocateholdingsgroupreportresponse.md
+  - docs/models/operations/holdingsgroupwithdrawalscancelholdingsgroupwithdrawalrequest.md
+  - docs/models/operations/holdingsgroupwithdrawalscancelholdingsgroupwithdrawalresponse.md
+  - docs/models/operations/holdingsgroupwithdrawalscreateholdingsgroupwithdrawalrequest.md
+  - docs/models/operations/holdingsgroupwithdrawalscreateholdingsgroupwithdrawalresponse.md
+  - docs/models/operations/holdingsgroupwithdrawalsforceapproveholdingsgroupwithdrawalrequest.md
+  - docs/models/operations/holdingsgroupwithdrawalsforceapproveholdingsgroupwithdrawalresponse.md
+  - docs/models/operations/holdingsgroupwithdrawalsforcerejectholdingsgroupwithdrawalrequest.md
+  - docs/models/operations/holdingsgroupwithdrawalsforcerejectholdingsgroupwithdrawalresponse.md
+  - docs/models/operations/holdingsgroupwithdrawalsgetholdingsgroupwithdrawalrequest.md
+  - docs/models/operations/holdingsgroupwithdrawalsgetholdingsgroupwithdrawalresponse.md
   - docs/models/operations/ictdepositscancelictdepositrequest.md
   - docs/models/operations/ictdepositscancelictdepositresponse.md
   - docs/models/operations/ictdepositscreateictdepositrequest.md
@@ -2766,6 +2986,16 @@ generatedFiles:
   - docs/models/operations/identitylookupservicecreateidentitylookupresponse.md
   - docs/models/operations/identitylookupserviceverifyidentitylookuprequest.md
   - docs/models/operations/identitylookupserviceverifyidentitylookupresponse.md
+  - docs/models/operations/indicationofinterestscreateindicationofinterestrequest.md
+  - docs/models/operations/indicationofinterestscreateindicationofinterestresponse.md
+  - docs/models/operations/indicationofinterestsdeleteindicationofinterestrequest.md
+  - docs/models/operations/indicationofinterestsdeleteindicationofinterestresponse.md
+  - docs/models/operations/indicationofinterestsgetindicationofinterestrequest.md
+  - docs/models/operations/indicationofinterestsgetindicationofinterestresponse.md
+  - docs/models/operations/indicationofinterestslistindicationofinterestsrequest.md
+  - docs/models/operations/indicationofinterestslistindicationofinterestsresponse.md
+  - docs/models/operations/indicationofinterestsupdateindicationofinterestrequest.md
+  - docs/models/operations/indicationofinterestsupdateindicationofinterestresponse.md
   - docs/models/operations/investigationservicegetinvestigationrequest.md
   - docs/models/operations/investigationservicegetinvestigationresponse.md
   - docs/models/operations/investigationservicelinkcustomeridentificationrequest.md
@@ -2800,6 +3030,8 @@ generatedFiles:
   - docs/models/operations/optionorderservicecreateoptionorderresponse.md
   - docs/models/operations/optionorderservicegetoptionorderrequest.md
   - docs/models/operations/optionorderservicegetoptionorderresponse.md
+  - docs/models/operations/optionorderservicereportrejectedoptionorderrequest.md
+  - docs/models/operations/optionorderservicereportrejectedoptionorderresponse.md
   - docs/models/operations/optionorderservicesetoptionextrareportingdatarequest.md
   - docs/models/operations/optionorderservicesetoptionextrareportingdataresponse.md
   - docs/models/operations/orderpriceservicepreviewordercostrequest.md
@@ -2818,6 +3050,8 @@ generatedFiles:
   - docs/models/operations/orderservicelistaccountordersresponse.md
   - docs/models/operations/orderservicelistcorrespondentordersrequest.md
   - docs/models/operations/orderservicelistcorrespondentordersresponse.md
+  - docs/models/operations/orderservicereportrejectedorderrequest.md
+  - docs/models/operations/orderservicereportrejectedorderresponse.md
   - docs/models/operations/orderservicesetextrareportingdatarequest.md
   - docs/models/operations/orderservicesetextrareportingdataresponse.md
   - docs/models/operations/positionjournalscancelpositionjournalrequest.md
@@ -2839,6 +3073,10 @@ generatedFiles:
   - docs/models/operations/preipocompanyfundingroundslistpreipocompanyfundingroundsresponse.md
   - docs/models/operations/preipocompanynewseventslistpreipocompanynewseventsrequest.md
   - docs/models/operations/preipocompanynewseventslistpreipocompanynewseventsresponse.md
+  - docs/models/operations/preipocompanypricesgetpreipocompanypricerequest.md
+  - docs/models/operations/preipocompanypricesgetpreipocompanypriceresponse.md
+  - docs/models/operations/preipocompanypriceslistpreipocompanypricesrequest.md
+  - docs/models/operations/preipocompanypriceslistpreipocompanypricesresponse.md
   - docs/models/operations/preipocompanyresearchdocumentslistpreipocompanyresearchdocumentsrequest.md
   - docs/models/operations/preipocompanyresearchdocumentslistpreipocompanyresearchdocumentsresponse.md
   - docs/models/operations/programdatefilterprogram.md
@@ -2914,6 +3152,7 @@ generatedFiles:
   - docs/sdks/alternativeinvestmentdocuments/README.md
   - docs/sdks/alternativeinvestments/README.md
   - docs/sdks/alternativeorders/README.md
+  - docs/sdks/alternativeprospectiveofferings/README.md
   - docs/sdks/assets/README.md
   - docs/sdks/assettradingconfig/README.md
   - docs/sdks/authentication/README.md
@@ -2927,6 +3166,9 @@ generatedFiles:
   - docs/sdks/enrollmentsandagreements/README.md
   - docs/sdks/feesandcredits/README.md
   - docs/sdks/fixedincomepricing/README.md
+  - docs/sdks/holdingsgroupmanagement/README.md
+  - docs/sdks/holdingsgrouptransfers/README.md
+  - docs/sdks/indicationofinterests/README.md
   - docs/sdks/instantcashtransferict/README.md
   - docs/sdks/investigations/README.md
   - docs/sdks/investordocs/README.md
@@ -2940,6 +3182,7 @@ generatedFiles:
   - docs/sdks/preipocompanies/README.md
   - docs/sdks/preipofundingrounds/README.md
   - docs/sdks/preiponewsevents/README.md
+  - docs/sdks/preipoprices/README.md
   - docs/sdks/preiporesearchdocuments/README.md
   - docs/sdks/reader/README.md
   - docs/sdks/retirements/README.md
@@ -2968,6 +3211,7 @@ generatedFiles:
   - src/ascend_sdk/alternative_investment_documents.py
   - src/ascend_sdk/alternative_investments.py
   - src/ascend_sdk/alternative_orders.py
+  - src/ascend_sdk/alternative_prospective_offerings.py
   - src/ascend_sdk/asset_trading_config.py
   - src/ascend_sdk/assets.py
   - src/ascend_sdk/authentication.py
@@ -2982,7 +3226,10 @@ generatedFiles:
   - src/ascend_sdk/enrollments_and_agreements.py
   - src/ascend_sdk/fees_and_credits.py
   - src/ascend_sdk/fixed_income_pricing.py
+  - src/ascend_sdk/holdings_group_management.py
+  - src/ascend_sdk/holdings_group_transfers.py
   - src/ascend_sdk/httpclient.py
+  - src/ascend_sdk/indication_of_interests.py
   - src/ascend_sdk/instant_cash_transfer_ict_.py
   - src/ascend_sdk/investigations.py
   - src/ascend_sdk/investor_docs.py
@@ -3008,6 +3255,8 @@ generatedFiles:
   - src/ascend_sdk/models/components/accountgoalsupdate.py
   - src/ascend_sdk/models/components/accountrequestcreate.py
   - src/ascend_sdk/models/components/accountrequestupdate.py
+  - src/ascend_sdk/models/components/accountsemploymentbusinessindustrialclassification.py
+  - src/ascend_sdk/models/components/accountsemploymentcreatebusinessindustrialclassification.py
   - src/ascend_sdk/models/components/accounttaxprofilecreate.py
   - src/ascend_sdk/models/components/accounttaxprofileupdate.py
   - src/ascend_sdk/models/components/accruedinterest.py
@@ -3033,6 +3282,8 @@ generatedFiles:
   - src/ascend_sdk/models/components/alternativeinvestmentdocument.py
   - src/ascend_sdk/models/components/alternativeorder.py
   - src/ascend_sdk/models/components/alternativeordercreate.py
+  - src/ascend_sdk/models/components/alternativeprospectiveoffering.py
+  - src/ascend_sdk/models/components/altspreipocompanypricedate.py
   - src/ascend_sdk/models/components/any.py
   - src/ascend_sdk/models/components/asset.py
   - src/ascend_sdk/models/components/assetbuyingpower.py
@@ -3083,6 +3334,8 @@ generatedFiles:
   - src/ascend_sdk/models/components/cancelexecutionrequestcreate.py
   - src/ascend_sdk/models/components/cancelexecutionresponse.py
   - src/ascend_sdk/models/components/cancelfeerequestcreate.py
+  - src/ascend_sdk/models/components/cancelholdingsgroupdepositrequestcreate.py
+  - src/ascend_sdk/models/components/cancelholdingsgroupwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/cancelictdepositrequestcreate.py
   - src/ascend_sdk/models/components/cancelictwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/canceloptioninstructionrequestcreate.py
@@ -3111,6 +3364,7 @@ generatedFiles:
   - src/ascend_sdk/models/components/checkwithdrawalscheduleupdate.py
   - src/ascend_sdk/models/components/closeaccountrequestcreate.py
   - src/ascend_sdk/models/components/closedlot.py
+  - src/ascend_sdk/models/components/closeholdingsgrouprequestcreate.py
   - src/ascend_sdk/models/components/commission.py
   - src/ascend_sdk/models/components/commissioncreate.py
   - src/ascend_sdk/models/components/completetraderequestcreate.py
@@ -3121,6 +3375,7 @@ generatedFiles:
   - src/ascend_sdk/models/components/contributionsummary.py
   - src/ascend_sdk/models/components/corporationenrollmentmetadatacreate.py
   - src/ascend_sdk/models/components/countrydetail.py
+  - src/ascend_sdk/models/components/createholdingsgrouprequestcreate.py
   - src/ascend_sdk/models/components/createuploadlinkrequestcreate.py
   - src/ascend_sdk/models/components/custodialenrollmentmetadatacreate.py
   - src/ascend_sdk/models/components/custodialirarothenrollmentmetadatacreate.py
@@ -3151,10 +3406,13 @@ generatedFiles:
   - src/ascend_sdk/models/components/eddaccountenrollmentmetadatacreate.py
   - src/ascend_sdk/models/components/employmentcreate.py
   - src/ascend_sdk/models/components/employmentupdate.py
+  - src/ascend_sdk/models/components/employmentupdatebusinessindustrialclassification.py
   - src/ascend_sdk/models/components/endlargetraderrequestcreate.py
   - src/ascend_sdk/models/components/endrestrictionrequestcreate.py
   - src/ascend_sdk/models/components/enrollaccountrequestcreate.py
   - src/ascend_sdk/models/components/enrollaccountresponse.py
+  - src/ascend_sdk/models/components/enrollholdingsgrouprequestcreate.py
+  - src/ascend_sdk/models/components/enrollholdingsgroupresponse.py
   - src/ascend_sdk/models/components/enrollment.py
   - src/ascend_sdk/models/components/enrollmentcreate.py
   - src/ascend_sdk/models/components/entitlement.py
@@ -3171,10 +3429,15 @@ generatedFiles:
   - src/ascend_sdk/models/components/fee.py
   - src/ascend_sdk/models/components/feecreate.py
   - src/ascend_sdk/models/components/financialprofilecreate.py
+  - src/ascend_sdk/models/components/financialsource.py
+  - src/ascend_sdk/models/components/financialsourcecreate.py
+  - src/ascend_sdk/models/components/financialsourceupdate.py
   - src/ascend_sdk/models/components/forceapproveachdepositrequestcreate.py
   - src/ascend_sdk/models/components/forceapproveachwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forceapprovecashjournalrequestcreate.py
   - src/ascend_sdk/models/components/forceapprovecheckdepositrequestcreate.py
+  - src/ascend_sdk/models/components/forceapproveholdingsgroupdepositrequestcreate.py
+  - src/ascend_sdk/models/components/forceapproveholdingsgroupwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forceapproveictdepositrequestcreate.py
   - src/ascend_sdk/models/components/forceapproveictwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forceapprovepositionjournalrequestcreate.py
@@ -3185,6 +3448,8 @@ generatedFiles:
   - src/ascend_sdk/models/components/forcerejectachdepositrequestcreate.py
   - src/ascend_sdk/models/components/forcerejectachwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forcerejectcashjournalrequestcreate.py
+  - src/ascend_sdk/models/components/forcerejectholdingsgroupdepositrequestcreate.py
+  - src/ascend_sdk/models/components/forcerejectholdingsgroupwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forcerejectictdepositrequestcreate.py
   - src/ascend_sdk/models/components/forcerejectictwithdrawalrequestcreate.py
   - src/ascend_sdk/models/components/forcerejectpositionjournalrequestcreate.py
@@ -3204,6 +3469,13 @@ generatedFiles:
   - src/ascend_sdk/models/components/futuresenrollmentmetadatacreate.py
   - src/ascend_sdk/models/components/generateserviceaccounttokenrequestcreate.py
   - src/ascend_sdk/models/components/holding.py
+  - src/ascend_sdk/models/components/holdingsgroup.py
+  - src/ascend_sdk/models/components/holdingsgroupcreate.py
+  - src/ascend_sdk/models/components/holdingsgroupdeposit.py
+  - src/ascend_sdk/models/components/holdingsgroupdepositcreate.py
+  - src/ascend_sdk/models/components/holdingsgroupenrollmentmetadatacreate.py
+  - src/ascend_sdk/models/components/holdingsgroupwithdrawal.py
+  - src/ascend_sdk/models/components/holdingsgroupwithdrawalcreate.py
   - src/ascend_sdk/models/components/httpmetadata.py
   - src/ascend_sdk/models/components/httppushcallbackcreate.py
   - src/ascend_sdk/models/components/httppushcallbackupdate.py
@@ -3229,6 +3501,9 @@ generatedFiles:
   - src/ascend_sdk/models/components/identityverificationresultupdate.py
   - src/ascend_sdk/models/components/immediatefamilymember.py
   - src/ascend_sdk/models/components/immediatefamilymembercreate.py
+  - src/ascend_sdk/models/components/indicationofinterest.py
+  - src/ascend_sdk/models/components/indicationofinterestcreate.py
+  - src/ascend_sdk/models/components/indicationofinterestupdate.py
   - src/ascend_sdk/models/components/individualenrollmentmetadatacreate.py
   - src/ascend_sdk/models/components/ineligibleholding.py
   - src/ascend_sdk/models/components/institutioncreate.py
@@ -3275,6 +3550,7 @@ generatedFiles:
   - src/ascend_sdk/models/components/listalternativeinvestmentdocumentsresponse.py
   - src/ascend_sdk/models/components/listalternativeinvestmentsresponse.py
   - src/ascend_sdk/models/components/listalternativeordersresponse.py
+  - src/ascend_sdk/models/components/listalternativeprospectiveofferingsresponse.py
   - src/ascend_sdk/models/components/listassetsresponse.py
   - src/ascend_sdk/models/components/listassettradingconfigsresponse.py
   - src/ascend_sdk/models/components/listavailableenrollmentsresponse.py
@@ -3291,6 +3567,8 @@ generatedFiles:
   - src/ascend_sdk/models/components/listentitlementsresponse.py
   - src/ascend_sdk/models/components/listentriesresponse.py
   - src/ascend_sdk/models/components/listeventmessagesresponse.py
+  - src/ascend_sdk/models/components/listholdingsgroupsresponse.py
+  - src/ascend_sdk/models/components/listindicationofinterestsresponse.py
   - src/ascend_sdk/models/components/listinvestigationsresponse.py
   - src/ascend_sdk/models/components/listlegalentitiesresponse.py
   - src/ascend_sdk/models/components/listlegalnaturalpersonsresponse.py
@@ -3300,15 +3578,18 @@ generatedFiles:
   - src/ascend_sdk/models/components/listpreipocompaniesresponse.py
   - src/ascend_sdk/models/components/listpreipocompanyfundingroundsresponse.py
   - src/ascend_sdk/models/components/listpreipocompanynewseventsresponse.py
+  - src/ascend_sdk/models/components/listpreipocompanypricesresponse.py
   - src/ascend_sdk/models/components/listpreipocompanyresearchdocumentsresponse.py
   - src/ascend_sdk/models/components/listpushsubscriptiondeliveriesresponse.py
   - src/ascend_sdk/models/components/listpushsubscriptionsresponse.py
+  - src/ascend_sdk/models/components/listrestrictionsresponse.py
   - src/ascend_sdk/models/components/listschedulesummariesresponse.py
   - src/ascend_sdk/models/components/listsigningkeysresponse.py
   - src/ascend_sdk/models/components/listsnapshotsresponse.py
   - src/ascend_sdk/models/components/listtransfersresponse.py
   - src/ascend_sdk/models/components/listwirewithdrawalschedulesresponse.py
   - src/ascend_sdk/models/components/llcenrollmentmetadatacreate.py
+  - src/ascend_sdk/models/components/locateholdingsgroupreportresponse.py
   - src/ascend_sdk/models/components/locateictreportresponse.py
   - src/ascend_sdk/models/components/lot.py
   - src/ascend_sdk/models/components/lotcreate.py
@@ -3371,6 +3652,7 @@ generatedFiles:
   - src/ascend_sdk/models/components/preipocompanyfundinground_closing.py
   - src/ascend_sdk/models/components/preipocompanynewsevent.py
   - src/ascend_sdk/models/components/preipocompanynewsevent_article.py
+  - src/ascend_sdk/models/components/preipocompanyprice.py
   - src/ascend_sdk/models/components/preipocompanyresearchdocument.py
   - src/ascend_sdk/models/components/previewtransferrequestcreate.py
   - src/ascend_sdk/models/components/previewtransferresponse.py
@@ -3399,6 +3681,10 @@ generatedFiles:
   - src/ascend_sdk/models/components/removeordersresponse.py
   - src/ascend_sdk/models/components/removepartyrequestcreate.py
   - src/ascend_sdk/models/components/replacepartyrequestcreate.py
+  - src/ascend_sdk/models/components/reportrejectedoptionorderrequestcreate.py
+  - src/ascend_sdk/models/components/reportrejectedoptionorderresponse.py
+  - src/ascend_sdk/models/components/reportrejectedorderrequestcreate.py
+  - src/ascend_sdk/models/components/reportrejectedorderresponse.py
   - src/ascend_sdk/models/components/restriction.py
   - src/ascend_sdk/models/components/restrictioncreate.py
   - src/ascend_sdk/models/components/retirementcontributioncreate.py
@@ -3501,21 +3787,28 @@ generatedFiles:
   - src/ascend_sdk/models/operations/accounts_assignlargetrader.py
   - src/ascend_sdk/models/operations/accounts_assignlargetrader_legalentity.py
   - src/ascend_sdk/models/operations/accounts_closeaccount.py
+  - src/ascend_sdk/models/operations/accounts_closeholdingsgroup.py
   - src/ascend_sdk/models/operations/accounts_createaccount.py
+  - src/ascend_sdk/models/operations/accounts_createholdingsgroup.py
   - src/ascend_sdk/models/operations/accounts_createinterestedparty.py
   - src/ascend_sdk/models/operations/accounts_createlegalentity.py
   - src/ascend_sdk/models/operations/accounts_createlegalnaturalperson.py
   - src/ascend_sdk/models/operations/accounts_createnote.py
   - src/ascend_sdk/models/operations/accounts_createrestriction.py
+  - src/ascend_sdk/models/operations/accounts_createrestriction_1.py
   - src/ascend_sdk/models/operations/accounts_createtrustedcontact.py
   - src/ascend_sdk/models/operations/accounts_deactivateenrollment.py
+  - src/ascend_sdk/models/operations/accounts_deactivateenrollment_1.py
   - src/ascend_sdk/models/operations/accounts_deleteinterestedparty.py
   - src/ascend_sdk/models/operations/accounts_deletetrustedcontact.py
   - src/ascend_sdk/models/operations/accounts_endlargetrader_1.py
   - src/ascend_sdk/models/operations/accounts_endlargetrader_legalnaturalperson.py
   - src/ascend_sdk/models/operations/accounts_endrestriction.py
+  - src/ascend_sdk/models/operations/accounts_endrestriction_1.py
   - src/ascend_sdk/models/operations/accounts_enrollaccount.py
+  - src/ascend_sdk/models/operations/accounts_enrollholdingsgroup.py
   - src/ascend_sdk/models/operations/accounts_getaccount.py
+  - src/ascend_sdk/models/operations/accounts_getholdingsgroup.py
   - src/ascend_sdk/models/operations/accounts_getlegalentity.py
   - src/ascend_sdk/models/operations/accounts_getlegalnaturalperson.py
   - src/ascend_sdk/models/operations/accounts_getnote.py
@@ -3523,12 +3816,18 @@ generatedFiles:
   - src/ascend_sdk/models/operations/accounts_listagreements.py
   - src/ascend_sdk/models/operations/accounts_listavailableenrollments.py
   - src/ascend_sdk/models/operations/accounts_listavailableenrollments_1.py
+  - src/ascend_sdk/models/operations/accounts_listavailableenrollments_2.py
   - src/ascend_sdk/models/operations/accounts_listavailablerestrictions.py
   - src/ascend_sdk/models/operations/accounts_listenrollments.py
+  - src/ascend_sdk/models/operations/accounts_listenrollments_1.py
   - src/ascend_sdk/models/operations/accounts_listentitlements.py
+  - src/ascend_sdk/models/operations/accounts_listentitlements_1.py
+  - src/ascend_sdk/models/operations/accounts_listholdingsgroups.py
   - src/ascend_sdk/models/operations/accounts_listlegalentities.py
   - src/ascend_sdk/models/operations/accounts_listlegalnaturalpersons.py
   - src/ascend_sdk/models/operations/accounts_listnotes.py
+  - src/ascend_sdk/models/operations/accounts_listrestrictions.py
+  - src/ascend_sdk/models/operations/accounts_listrestrictions_1.py
   - src/ascend_sdk/models/operations/accounts_removeparty.py
   - src/ascend_sdk/models/operations/accounts_replaceparty.py
   - src/ascend_sdk/models/operations/accounts_updateaccount.py
@@ -3578,6 +3877,8 @@ generatedFiles:
   - src/ascend_sdk/models/operations/alternativeorders_listalternativeorders.py
   - src/ascend_sdk/models/operations/alternativeorders_retrievependinginvestoractions.py
   - src/ascend_sdk/models/operations/alternativeorders_settlealternativeorder.py
+  - src/ascend_sdk/models/operations/alternativeprospectiveofferings_getalternativeprospectiveoffering.py
+  - src/ascend_sdk/models/operations/alternativeprospectiveofferings_listalternativeprospectiveofferings.py
   - src/ascend_sdk/models/operations/assets_getasset.py
   - src/ascend_sdk/models/operations/assets_getasset_correspondent.py
   - src/ascend_sdk/models/operations/assets_listassets_1.py
@@ -3650,6 +3951,17 @@ generatedFiles:
   - src/ascend_sdk/models/operations/fees_cancelfee.py
   - src/ascend_sdk/models/operations/fees_createfee.py
   - src/ascend_sdk/models/operations/fees_getfee.py
+  - src/ascend_sdk/models/operations/holdingsgroupdeposits_cancelholdingsgroupdeposit.py
+  - src/ascend_sdk/models/operations/holdingsgroupdeposits_createholdingsgroupdeposit.py
+  - src/ascend_sdk/models/operations/holdingsgroupdeposits_forceapproveholdingsgroupdeposit.py
+  - src/ascend_sdk/models/operations/holdingsgroupdeposits_forcerejectholdingsgroupdeposit.py
+  - src/ascend_sdk/models/operations/holdingsgroupdeposits_getholdingsgroupdeposit.py
+  - src/ascend_sdk/models/operations/holdingsgroupreconreports_locateholdingsgroupreport.py
+  - src/ascend_sdk/models/operations/holdingsgroupwithdrawals_cancelholdingsgroupwithdrawal.py
+  - src/ascend_sdk/models/operations/holdingsgroupwithdrawals_createholdingsgroupwithdrawal.py
+  - src/ascend_sdk/models/operations/holdingsgroupwithdrawals_forceapproveholdingsgroupwithdrawal.py
+  - src/ascend_sdk/models/operations/holdingsgroupwithdrawals_forcerejectholdingsgroupwithdrawal.py
+  - src/ascend_sdk/models/operations/holdingsgroupwithdrawals_getholdingsgroupwithdrawal.py
   - src/ascend_sdk/models/operations/ictdeposits_cancelictdeposit.py
   - src/ascend_sdk/models/operations/ictdeposits_createictdeposit.py
   - src/ascend_sdk/models/operations/ictdeposits_forceapproveictdeposit.py
@@ -3663,6 +3975,11 @@ generatedFiles:
   - src/ascend_sdk/models/operations/ictwithdrawals_getictwithdrawal.py
   - src/ascend_sdk/models/operations/identitylookupservice_createidentitylookup.py
   - src/ascend_sdk/models/operations/identitylookupservice_verifyidentitylookup.py
+  - src/ascend_sdk/models/operations/indicationofinterests_createindicationofinterest.py
+  - src/ascend_sdk/models/operations/indicationofinterests_deleteindicationofinterest.py
+  - src/ascend_sdk/models/operations/indicationofinterests_getindicationofinterest.py
+  - src/ascend_sdk/models/operations/indicationofinterests_listindicationofinterests.py
+  - src/ascend_sdk/models/operations/indicationofinterests_updateindicationofinterest.py
   - src/ascend_sdk/models/operations/investigationservice_getinvestigation.py
   - src/ascend_sdk/models/operations/investigationservice_linkcustomeridentification.py
   - src/ascend_sdk/models/operations/investigationservice_linkdocuments.py
@@ -3680,6 +3997,7 @@ generatedFiles:
   - src/ascend_sdk/models/operations/optionorderservice_canceloptionorder.py
   - src/ascend_sdk/models/operations/optionorderservice_createoptionorder.py
   - src/ascend_sdk/models/operations/optionorderservice_getoptionorder.py
+  - src/ascend_sdk/models/operations/optionorderservice_reportrejectedoptionorder.py
   - src/ascend_sdk/models/operations/optionorderservice_setoptionextrareportingdata.py
   - src/ascend_sdk/models/operations/orderpriceservice_previewordercost.py
   - src/ascend_sdk/models/operations/orderpriceservice_retrievefixedincomemarks.py
@@ -3689,6 +4007,7 @@ generatedFiles:
   - src/ascend_sdk/models/operations/orderservice_getorder.py
   - src/ascend_sdk/models/operations/orderservice_listaccountorders.py
   - src/ascend_sdk/models/operations/orderservice_listcorrespondentorders.py
+  - src/ascend_sdk/models/operations/orderservice_reportrejectedorder.py
   - src/ascend_sdk/models/operations/orderservice_setextrareportingdata.py
   - src/ascend_sdk/models/operations/positionjournals_cancelpositionjournal.py
   - src/ascend_sdk/models/operations/positionjournals_createpositionjournal.py
@@ -3700,6 +4019,8 @@ generatedFiles:
   - src/ascend_sdk/models/operations/preipocompanyfundingrounds_getpreipocompanyfundinground.py
   - src/ascend_sdk/models/operations/preipocompanyfundingrounds_listpreipocompanyfundingrounds.py
   - src/ascend_sdk/models/operations/preipocompanynewsevents_listpreipocompanynewsevents.py
+  - src/ascend_sdk/models/operations/preipocompanyprices_getpreipocompanyprice.py
+  - src/ascend_sdk/models/operations/preipocompanyprices_listpreipocompanyprices.py
   - src/ascend_sdk/models/operations/preipocompanyresearchdocuments_listpreipocompanyresearchdocuments.py
   - src/ascend_sdk/models/operations/reader_geteventmessage.py
   - src/ascend_sdk/models/operations/reader_listeventmessages.py
@@ -3740,6 +4061,7 @@ generatedFiles:
   - src/ascend_sdk/pre_ipo_companies.py
   - src/ascend_sdk/pre_ipo_funding_rounds.py
   - src/ascend_sdk/pre_ipo_news_events.py
+  - src/ascend_sdk/pre_ipo_prices.py
   - src/ascend_sdk/pre_ipo_research_documents.py
   - src/ascend_sdk/py.typed
   - src/ascend_sdk/reader.py
@@ -3938,7 +4260,7 @@ examples:
   Accounts_CreateLegalNaturalPerson:
     speakeasy-default-accounts-create-legal-natural-person:
       requestBody:
-        application/json: {"birth_date": {}, "citizenship_countries": ["US", "CA"], "correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "employment": {"employment_status": "EMPLOYED"}, "family_name": "Doe", "given_name": "John", "personal_address": {}, "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "IRS_FORM_TYPE_UNSPECIFIED", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
+        application/json: {"birth_date": {}, "citizenship_countries": ["US", "CA"], "correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "employment": {"employment_status": "EMPLOYED"}, "family_name": "Doe", "given_name": "John", "personal_address": {}, "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "W_8BEN", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
       responses:
         "200":
           application/json: {}
@@ -4022,7 +4344,7 @@ examples:
   Accounts_CreateLegalEntity:
     speakeasy-default-accounts-create-legal-entity:
       requestBody:
-        application/json: {"correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "entity_name": "Acme, Inc", "entity_type": "CORPORATION", "legal_address": {}, "operating_regions": ["US", "CA"], "registration_region": "US", "tax_id": "987-65-4321", "tax_id_type": "TAX_ID_TYPE_SSN", "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "IRS_FORM_TYPE_UNSPECIFIED", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
+        application/json: {"correspondent_id": "01HPMZZM6RKMVZA1JQ63RQKJRP", "entity_name": "Acme, Inc", "entity_type": "CORPORATION", "legal_address": {}, "operating_regions": ["US", "CA"], "registration_region": "US", "tax_id": "987-65-4321", "tax_id_type": "TAX_ID_TYPE_SSN", "tax_profile": {"federal_tax_classification": "C_CORPORATION", "irs_form_type": "W_8BEN", "legal_tax_region_code": "US", "us_tin_status": "PASSING"}}
       responses:
         "200":
           application/json: {}
@@ -4381,7 +4703,7 @@ examples:
         path:
           account_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
       requestBody:
-        application/json: {"enrollment": {"principal_approver_id": "02HB7N66WW02WL3B6B9W29K0HW", "type": "REGISTRATION_INDIVIDUAL"}}
+        application/json: {"enrollment": {"type": "REGISTRATION_INDIVIDUAL"}}
       responses:
         "200":
           application/json: {}
@@ -5266,6 +5588,8 @@ examples:
         "400":
           application/json: {}
         default:
+          application/json: {}
+        "503":
           application/json: {}
   Fees_CreateFee:
     speakeasy-default-fees-create-fee:
@@ -7206,6 +7530,510 @@ examples:
     speakeasy-default-account-transfers-preview-transfer:
       requestBody:
         application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListRestrictions:
+    speakeasy-default-accounts-list-restrictions:
+      parameters:
+        path:
+          account_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CreateHoldingsGroup:
+    speakeasy-default-accounts-create-holdings-group:
+      requestBody:
+        application/json: {"holdings_group": {"account_group_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV"}, "legal_entity_id": "42567868-9373-4872-9d24-2e33f6c19b75", "parent_account_id": "01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListHoldingsGroups:
+    speakeasy-default-accounts-list-holdings-groups:
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_GetHoldingsGroup:
+    speakeasy-default-accounts-get-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_EnrollHoldingsGroup:
+    speakeasy-default-accounts-enroll-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      requestBody:
+        application/json: {"enrollment": {"type": "REGISTRATION_INDIVIDUAL"}, "name": "holdingsGroups/01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListEntitlements_1:
+    speakeasy-default-accounts-list-entitlements-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListRestrictions_1:
+    speakeasy-default-accounts-list-restrictions-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CreateRestriction_1:
+    speakeasy-default-accounts-create-restriction-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      requestBody:
+        application/json: {"create_reason": "Some reason for creating", "restriction_code": "MARGIN_CALL_VIOLATION_REG_T"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_EndRestriction_1:
+    speakeasy-default-accounts-end-restriction-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+          restriction_id: "FRAUD_SUSPENDED_BY_CORRESPONDENT"
+      requestBody:
+        application/json: {"reason": "Reason for ending the restriction"}
+      responses:
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_CloseHoldingsGroup:
+    speakeasy-default-accounts-close-holdings-group:
+      parameters:
+        path:
+          holdingsGroup_id: "01HXYZ1234567890ABCDEFGHIJ"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01HXYZ1234567890ABCDEFGHIJ"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListAvailableEnrollments_2:
+    speakeasy-default-accounts-list-available-enrollments-2:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_ListEnrollments_1:
+    speakeasy-default-accounts-list-enrollments-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  Accounts_DeactivateEnrollment_1:
+    speakeasy-default-accounts-deactivate-enrollment-1:
+      parameters:
+        path:
+          holdingsGroup_id: "01HC3MAQ4DR9QN1V8MJ4CN1HMK"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_CreateHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-create-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+      requestBody:
+        application/json: {"amount": {}, "client_transfer_id": "ABC-123"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_GetHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-get-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_CancelHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-cancel-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_CreateHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-create-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+      requestBody:
+        application/json: {"client_transfer_id": "ABC-123"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_GetHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-get-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_CancelHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-cancel-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupReconReports_LocateHoldingsGroupReport:
+    speakeasy-default-holdings-group-recon-reports-locate-holdings-group-report:
+      parameters:
+        path:
+          correspondent_id: "01H8MCDXH4HYJJAV921BDKCC83"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-force-approve-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit:
+    speakeasy-default-holdings-group-deposits-force-reject-holdings-group-deposit:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          deposit_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-force-approve-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal:
+    speakeasy-default-holdings-group-withdrawals-force-reject-holdings-group-withdrawal:
+      parameters:
+        path:
+          holdingsGroup_id: "01H8FB90ZRRFWXB4XC2JPJ1D4Y"
+          withdrawal_id: "20260430000001"
+      requestBody:
+        application/json: {"name": "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        default:
+          application/json: {}
+  OrderService_ReportRejectedOrder:
+    speakeasy-default-order-service-report-rejected-order:
+      parameters:
+        path:
+          account_id: "01HBRQ5BW6ZAY4BNWP4GWRD80X"
+      requestBody:
+        application/json: {"cancel_confirmed_time": "2025-12-13T15:28:17.262732Z", "order": {"asset_type": "EQUITY", "client_order_id": "a6d5258b-6b23-478a-8145-98e79d60427a", "identifier": "SBUX", "identifier_type": "SYMBOL", "order_type": "MARKET", "side": "BUY", "time_in_force": "DAY"}, "parent": "accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X", "reject_initiator": "FIRM"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  OptionOrderService_ReportRejectedOptionOrder:
+    speakeasy-default-option-order-service-report-rejected-option-order:
+      parameters:
+        path:
+          account_id: "01HBRQ5BW6ZAY4BNWP4GWRD80X"
+      requestBody:
+        application/json: {"cancel_confirmed_time": "2026-08-11T14:30:00.900Z", "option_order": {"broker_capacity": "AGENCY", "client_order_id": "a6d5258b-6b23-478a-8145-98e79d60427a", "currency_code": "USD", "legs": [{"asset_type": "OPTION", "identifier": "SBUX250221C00084000", "identifier_type": "OSI", "ratio_quantity": 1, "side": "SELL", "side_modifier": "OPEN"}], "order_date": {}, "order_type": "LIMIT", "price_direction": "CREDIT", "quantity": {}, "time_in_force": "DAY"}, "parent": "accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X", "reject_initiator": "FIRM"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_CreateIndicationOfInterest:
+    speakeasy-default-indication-of-interests-create-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+      requestBody:
+        application/json: {"amount": {}, "company_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "offering_type": "PRE_IPO_COMPANY"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_ListIndicationOfInterests:
+    speakeasy-default-indication-of-interests-list-indication-of-interests:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_GetIndicationOfInterest:
+    speakeasy-default-indication-of-interests-get-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_UpdateIndicationOfInterest:
+    speakeasy-default-indication-of-interests-update-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  IndicationOfInterests_DeleteIndicationOfInterest:
+    speakeasy-default-indication-of-interests-delete-indication-of-interest:
+      parameters:
+        path:
+          account_id: "01JR8YQT40WAQT8S95ZQGS1QN0"
+          indicationOfInterest_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      responses:
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  PreIpoCompanyPrices_ListPreIpoCompanyPrices:
+    speakeasy-default-pre-ipo-company-prices-list-pre-ipo-company-prices:
+      parameters:
+        path:
+          preIpoCompany_id: "770e8400-e29b-41d4-a716-446655440002"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  PreIpoCompanyPrices_GetPreIpoCompanyPrice:
+    speakeasy-default-pre-ipo-company-prices-get-pre-ipo-company-price:
+      parameters:
+        path:
+          preIpoCompany_id: "770e8400-e29b-41d4-a716-446655440002"
+          price_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  AlternativeProspectiveOfferings_ListAlternativeProspectiveOfferings:
+    speakeasy-default-alternative-prospective-offerings-list-alternative-prospective-offerings:
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {}
+        "500":
+          application/json: {}
+        default:
+          application/json: {}
+  AlternativeProspectiveOfferings_GetAlternativeProspectiveOffering:
+    speakeasy-default-alternative-prospective-offerings-get-alternative-prospective-offering:
+      parameters:
+        path:
+          alternativeProspectiveOffering_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       responses:
         "200":
           application/json: {}

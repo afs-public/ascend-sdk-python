@@ -20,3 +20,4 @@ The mechanism of the transfer.
 | `TPJ`                   | TPJ                     |
 | `WIRE`                  | WIRE                    |
 | `EXTERNAL_ACH`          | EXTERNAL_ACH            |
+| `HOLDINGS_GROUP`        | HOLDINGS_GROUP          |

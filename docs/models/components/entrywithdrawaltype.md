@@ -16,3 +16,4 @@ Provides information on the method through which a deposit/ withdrawal was initi
 | `ICT`                                | ICT                                  |
 | `JOURNAL`                            | JOURNAL                              |
 | `EXTERNAL_ACH`                       | EXTERNAL_ACH                         |
+| `HOLDINGS_GROUP`                     | HOLDINGS_GROUP                       |

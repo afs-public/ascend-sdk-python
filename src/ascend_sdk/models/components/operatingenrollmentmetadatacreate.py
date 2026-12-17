@@ -43,6 +43,7 @@ class OperatingPurpose(str, Enum, metaclass=utils.OpenEnumMeta):
     SETTLEMENT = "SETTLEMENT"
     TRANSFER_LOCATION = "TRANSFER_LOCATION"
     CONTROL_DEPOSITORY = "CONTROL_DEPOSITORY"
+    AVERAGE_PRICE = "AVERAGE_PRICE"
 
 
 class OperatingEnrollmentMetadataCreateTypedDict(TypedDict):
@@ -51,7 +52,7 @@ class OperatingEnrollmentMetadataCreateTypedDict(TypedDict):
     operating_purpose: OperatingPurpose
     r"""The purpose of the operating account."""
     represents_foreign_entity: NotRequired[bool]
-    r"""Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code."""
+    r"""Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic)."""
     subtitle: NotRequired[str]
     r"""Optional subtitle for the operating purpose"""
     tax_withholding_metadata: NotRequired[TaxWithholdingMetadataCreateTypedDict]
@@ -67,7 +68,7 @@ class OperatingEnrollmentMetadataCreate(BaseModel):
     r"""The purpose of the operating account."""
 
     represents_foreign_entity: Optional[bool] = None
-    r"""Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code."""
+    r"""Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic)."""
 
     subtitle: Optional[str] = None
     r"""Optional subtitle for the operating purpose"""

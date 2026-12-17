@@ -21,11 +21,11 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 python:
-  version: 1.8.15
+  version: 1.9.0
   additionalDependencies:
     dev:
       pytest: ^8.4.1
-      pytz: "2024.2"
+      tzdata: "2026.4"
     main:
       PyJWT: ^2.4.0
       cryptography: ^42.0.4

@@ -52,6 +52,141 @@ class BeneficiaryEntityType(str, Enum, metaclass=utils.OpenEnumMeta):
     ESTATE = "ESTATE"
 
 
+class BeneficiaryExpirationDateTypedDict(TypedDict):
+    r"""Identification expiration date"""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class BeneficiaryExpirationDate(BaseModel):
+    r"""Identification expiration date"""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class BeneficiaryIssueDateTypedDict(TypedDict):
+    r"""Identification issue date"""
+
+    day: NotRequired[int]
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+    month: NotRequired[int]
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+    year: NotRequired[int]
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class BeneficiaryIssueDate(BaseModel):
+    r"""Identification issue date"""
+
+    day: Optional[int] = None
+    r"""Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."""
+
+    month: Optional[int] = None
+    r"""Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."""
+
+    year: Optional[int] = None
+    r"""Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."""
+
+
+class BeneficiaryType(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""Identification type"""
+
+    IDENTIFICATION_TYPE_UNSPECIFIED = "IDENTIFICATION_TYPE_UNSPECIFIED"
+    PASSPORT = "PASSPORT"
+    NATIONAL_ID = "NATIONAL_ID"
+    DRIVERS_LICENSE = "DRIVERS_LICENSE"
+
+
+class BeneficiaryForeignIdentificationTypedDict(TypedDict):
+    r"""Foreign identification for a beneficiary; required if birth_date and tax_id are not provided."""
+
+    expiration_date: NotRequired[Nullable[BeneficiaryExpirationDateTypedDict]]
+    r"""Identification expiration date"""
+    ftin: NotRequired[Nullable[bool]]
+    r"""Denotes if the identification is a tax id or other"""
+    identification_number: NotRequired[str]
+    r"""Identification number"""
+    issue_date: NotRequired[Nullable[BeneficiaryIssueDateTypedDict]]
+    r"""Identification issue date"""
+    issuing_region_code: NotRequired[str]
+    r"""Region of issuance must be provided as a two-character CLDR country code"""
+    type: NotRequired[BeneficiaryType]
+    r"""Identification type"""
+
+
+class BeneficiaryForeignIdentification(BaseModel):
+    r"""Foreign identification for a beneficiary; required if birth_date and tax_id are not provided."""
+
+    expiration_date: OptionalNullable[BeneficiaryExpirationDate] = UNSET
+    r"""Identification expiration date"""
+
+    ftin: OptionalNullable[bool] = UNSET
+    r"""Denotes if the identification is a tax id or other"""
+
+    identification_number: Optional[str] = None
+    r"""Identification number"""
+
+    issue_date: OptionalNullable[BeneficiaryIssueDate] = UNSET
+    r"""Identification issue date"""
+
+    issuing_region_code: Optional[str] = None
+    r"""Region of issuance must be provided as a two-character CLDR country code"""
+
+    type: Annotated[
+        Optional[BeneficiaryType], PlainValidator(validate_open_enum(False))
+    ] = None
+    r"""Identification type"""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = [
+            "expiration_date",
+            "ftin",
+            "identification_number",
+            "issue_date",
+            "issuing_region_code",
+            "type",
+        ]
+        nullable_fields = ["expiration_date", "ftin", "issue_date"]
+        null_default_fields = []
+
+        serialized = handler(self)
+
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k)
+            serialized.pop(k, None)
+
+            optional_nullable = k in optional_fields and k in nullable_fields
+            is_set = (
+                self.__pydantic_fields_set__.intersection({n})
+                or k in null_default_fields
+            )  # pylint: disable=no-member
+
+            if val is not None and val != UNSET_SENTINEL:
+                m[k] = val
+            elif val != UNSET_SENTINEL and (
+                not k in optional_fields or (optional_nullable and is_set)
+            ):
+                m[k] = val
+
+        return m
+
+
 class MailingAddressTypedDict(TypedDict):
     r"""The object containing data for the purpose of delivery physical mailings to a party; Typically used for statements, account updates, tax documents, and other postal mailings; May also be used as an alternative identity verification address to personalAddress. Required fields within the `mailing_address` object include:
     - `administrative_area`
@@ -304,6 +439,10 @@ class BeneficiaryTypedDict(TypedDict):
     r"""The entity type of the beneficiary; Required if the beneficiary is a legal entity."""
     family_name: NotRequired[str]
     r"""Family name of a natural person; Required if the beneficiary is a natural person."""
+    foreign_identification: NotRequired[
+        Nullable[BeneficiaryForeignIdentificationTypedDict]
+    ]
+    r"""Foreign identification for a beneficiary; required if birth_date and tax_id are not provided."""
     given_name: NotRequired[str]
     r"""The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person."""
     mailing_address: NotRequired[Nullable[MailingAddressTypedDict]]
@@ -349,6 +488,9 @@ class Beneficiary(BaseModel):
     family_name: Optional[str] = None
     r"""Family name of a natural person; Required if the beneficiary is a natural person."""
 
+    foreign_identification: OptionalNullable[BeneficiaryForeignIdentification] = UNSET
+    r"""Foreign identification for a beneficiary; required if birth_date and tax_id are not provided."""
+
     given_name: Optional[str] = None
     r"""The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person."""
 
@@ -389,6 +531,7 @@ class Beneficiary(BaseModel):
             "entity_name",
             "entity_type",
             "family_name",
+            "foreign_identification",
             "given_name",
             "mailing_address",
             "middle_names",
@@ -397,7 +540,12 @@ class Beneficiary(BaseModel):
             "tax_id",
             "tax_id_type",
         ]
-        nullable_fields = ["birth_date", "mailing_address", "phone_number"]
+        nullable_fields = [
+            "birth_date",
+            "foreign_identification",
+            "mailing_address",
+            "phone_number",
+        ]
         null_default_fields = []
 
         serialized = handler(self)

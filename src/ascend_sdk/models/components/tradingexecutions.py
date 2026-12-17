@@ -30,14 +30,14 @@ class AccruedInterestAmount(BaseModel):
 
 
 class GrossCreditAmountTypedDict(TypedDict):
-    r"""The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets."""
+    r"""The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets."""
 
     value: NotRequired[str]
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
 class GrossCreditAmount(BaseModel):
-    r"""The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets."""
+    r"""The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets."""
 
     value: Optional[str] = None
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
@@ -93,7 +93,7 @@ class TradingExecutionsTypedDict(TypedDict):
     execution_id: NotRequired[str]
     r"""This id field represents the unique id of the execution"""
     gross_credit_amount: NotRequired[Nullable[GrossCreditAmountTypedDict]]
-    r"""The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets."""
+    r"""The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets."""
     prevailing_market_price: NotRequired[Nullable[PrevailingMarketPriceTypedDict]]
     r"""The prevailing market price of the asset, without fees or commissions, up to 8 decimal places. Will only be present for orders of Fixed Income assets."""
     quantity: NotRequired[Nullable[TradingExecutionsQuantityTypedDict]]
@@ -126,7 +126,7 @@ class TradingExecutions(BaseModel):
     r"""This id field represents the unique id of the execution"""
 
     gross_credit_amount: OptionalNullable[GrossCreditAmount] = UNSET
-    r"""The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets."""
+    r"""The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets."""
 
     prevailing_market_price: OptionalNullable[PrevailingMarketPrice] = UNSET
     r"""The prevailing market price of the asset, without fees or commissions, up to 8 decimal places. Will only be present for orders of Fixed Income assets."""

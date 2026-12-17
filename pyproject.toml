@@ -1,7 +1,7 @@
 
 [project]
 name = "ascend-sdk"
-version = "1.8.15"
+version = "1.9.0"
 description = "Python Client SDK for Apex Ascend Platform"
 authors = [{ name = "Apex Fintech Solutions" },]
 readme = "README.md"
@@ -35,7 +35,7 @@ pylint = "==3.2.3"
 pytest = "^8.4.1"
 pytest-asyncio = "^1.1.0"
 pytest-xdist = "^3.8.0"
-pytz = "2024.2"
+tzdata = "2026.4"
 
 [build-system]
 requires = ["poetry-core"]

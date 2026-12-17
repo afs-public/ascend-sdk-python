@@ -10,6 +10,962 @@ from typing import Any, Mapping, Optional, Union
 
 
 class TestSimulation(BaseSDK):
+    def force_approve_holdings_group_deposit(
+        self,
+        *,
+        holdings_group_id: str,
+        deposit_id: str,
+        force_approve_holdings_group_deposit_request_create: Union[
+            components.ForceApproveHoldingsGroupDepositRequestCreate,
+            components.ForceApproveHoldingsGroupDepositRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse:
+        r"""Force Approve Holdings Group Deposit
+
+        Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param deposit_id: The deposit id.
+        :param force_approve_holdings_group_deposit_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest(
+            holdings_group_id=holdings_group_id,
+            deposit_id=deposit_id,
+            force_approve_holdings_group_deposit_request_create=utils.get_pydantic_model(
+                force_approve_holdings_group_deposit_request_create,
+                components.ForceApproveHoldingsGroupDepositRequestCreate,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceApprove",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_approve_holdings_group_deposit_request_create,
+                False,
+                False,
+                "json",
+                components.ForceApproveHoldingsGroupDepositRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse(
+                holdings_group_deposit=unmarshal_json_response(
+                    Optional[components.HoldingsGroupDeposit], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def force_approve_holdings_group_deposit_async(
+        self,
+        *,
+        holdings_group_id: str,
+        deposit_id: str,
+        force_approve_holdings_group_deposit_request_create: Union[
+            components.ForceApproveHoldingsGroupDepositRequestCreate,
+            components.ForceApproveHoldingsGroupDepositRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse:
+        r"""Force Approve Holdings Group Deposit
+
+        Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param deposit_id: The deposit id.
+        :param force_approve_holdings_group_deposit_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositRequest(
+            holdings_group_id=holdings_group_id,
+            deposit_id=deposit_id,
+            force_approve_holdings_group_deposit_request_create=utils.get_pydantic_model(
+                force_approve_holdings_group_deposit_request_create,
+                components.ForceApproveHoldingsGroupDepositRequestCreate,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceApprove",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_approve_holdings_group_deposit_request_create,
+                False,
+                False,
+                "json",
+                components.ForceApproveHoldingsGroupDepositRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse(
+                holdings_group_deposit=unmarshal_json_response(
+                    Optional[components.HoldingsGroupDeposit], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def force_reject_holdings_group_deposit(
+        self,
+        *,
+        holdings_group_id: str,
+        deposit_id: str,
+        force_reject_holdings_group_deposit_request_create: Union[
+            components.ForceRejectHoldingsGroupDepositRequestCreate,
+            components.ForceRejectHoldingsGroupDepositRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse:
+        r"""Force Reject Holdings Group Deposit
+
+        Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param deposit_id: The deposit id.
+        :param force_reject_holdings_group_deposit_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest(
+            holdings_group_id=holdings_group_id,
+            deposit_id=deposit_id,
+            force_reject_holdings_group_deposit_request_create=utils.get_pydantic_model(
+                force_reject_holdings_group_deposit_request_create,
+                components.ForceRejectHoldingsGroupDepositRequestCreate,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceReject",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_reject_holdings_group_deposit_request_create,
+                False,
+                False,
+                "json",
+                components.ForceRejectHoldingsGroupDepositRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return (
+                operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse(
+                    holdings_group_deposit=unmarshal_json_response(
+                        Optional[components.HoldingsGroupDeposit], http_res
+                    ),
+                    http_meta=components.HTTPMetadata(request=req, response=http_res),
+                )
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return (
+                operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse(
+                    status=unmarshal_json_response(
+                        Optional[components.Status], http_res
+                    ),
+                    http_meta=components.HTTPMetadata(request=req, response=http_res),
+                )
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def force_reject_holdings_group_deposit_async(
+        self,
+        *,
+        holdings_group_id: str,
+        deposit_id: str,
+        force_reject_holdings_group_deposit_request_create: Union[
+            components.ForceRejectHoldingsGroupDepositRequestCreate,
+            components.ForceRejectHoldingsGroupDepositRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse:
+        r"""Force Reject Holdings Group Deposit
+
+        Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param deposit_id: The deposit id.
+        :param force_reject_holdings_group_deposit_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositRequest(
+            holdings_group_id=holdings_group_id,
+            deposit_id=deposit_id,
+            force_reject_holdings_group_deposit_request_create=utils.get_pydantic_model(
+                force_reject_holdings_group_deposit_request_create,
+                components.ForceRejectHoldingsGroupDepositRequestCreate,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceReject",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_reject_holdings_group_deposit_request_create,
+                False,
+                False,
+                "json",
+                components.ForceRejectHoldingsGroupDepositRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return (
+                operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse(
+                    holdings_group_deposit=unmarshal_json_response(
+                        Optional[components.HoldingsGroupDeposit], http_res
+                    ),
+                    http_meta=components.HTTPMetadata(request=req, response=http_res),
+                )
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return (
+                operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse(
+                    status=unmarshal_json_response(
+                        Optional[components.Status], http_res
+                    ),
+                    http_meta=components.HTTPMetadata(request=req, response=http_res),
+                )
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def force_approve_holdings_group_withdrawal(
+        self,
+        *,
+        holdings_group_id: str,
+        withdrawal_id: str,
+        force_approve_holdings_group_withdrawal_request_create: Union[
+            components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            components.ForceApproveHoldingsGroupWithdrawalRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse:
+        r"""Force Approve Holdings Group Withdrawal
+
+        Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param withdrawal_id: The withdrawal id.
+        :param force_approve_holdings_group_withdrawal_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest(
+            holdings_group_id=holdings_group_id,
+            withdrawal_id=withdrawal_id,
+            force_approve_holdings_group_withdrawal_request_create=utils.get_pydantic_model(
+                force_approve_holdings_group_withdrawal_request_create,
+                components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceApprove",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_approve_holdings_group_withdrawal_request_create,
+                False,
+                False,
+                "json",
+                components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse(
+                holdings_group_withdrawal=unmarshal_json_response(
+                    Optional[components.HoldingsGroupWithdrawal], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def force_approve_holdings_group_withdrawal_async(
+        self,
+        *,
+        holdings_group_id: str,
+        withdrawal_id: str,
+        force_approve_holdings_group_withdrawal_request_create: Union[
+            components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            components.ForceApproveHoldingsGroupWithdrawalRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse:
+        r"""Force Approve Holdings Group Withdrawal
+
+        Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param withdrawal_id: The withdrawal id.
+        :param force_approve_holdings_group_withdrawal_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalRequest(
+            holdings_group_id=holdings_group_id,
+            withdrawal_id=withdrawal_id,
+            force_approve_holdings_group_withdrawal_request_create=utils.get_pydantic_model(
+                force_approve_holdings_group_withdrawal_request_create,
+                components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceApprove",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_approve_holdings_group_withdrawal_request_create,
+                False,
+                False,
+                "json",
+                components.ForceApproveHoldingsGroupWithdrawalRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse(
+                holdings_group_withdrawal=unmarshal_json_response(
+                    Optional[components.HoldingsGroupWithdrawal], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    def force_reject_holdings_group_withdrawal(
+        self,
+        *,
+        holdings_group_id: str,
+        withdrawal_id: str,
+        force_reject_holdings_group_withdrawal_request_create: Union[
+            components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            components.ForceRejectHoldingsGroupWithdrawalRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse:
+        r"""Force Reject Holdings Group Withdrawal
+
+        Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param withdrawal_id: The withdrawal id.
+        :param force_reject_holdings_group_withdrawal_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest(
+            holdings_group_id=holdings_group_id,
+            withdrawal_id=withdrawal_id,
+            force_reject_holdings_group_withdrawal_request_create=utils.get_pydantic_model(
+                force_reject_holdings_group_withdrawal_request_create,
+                components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceReject",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_reject_holdings_group_withdrawal_request_create,
+                False,
+                False,
+                "json",
+                components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse(
+                holdings_group_withdrawal=unmarshal_json_response(
+                    Optional[components.HoldingsGroupWithdrawal], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
+    async def force_reject_holdings_group_withdrawal_async(
+        self,
+        *,
+        holdings_group_id: str,
+        withdrawal_id: str,
+        force_reject_holdings_group_withdrawal_request_create: Union[
+            components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            components.ForceRejectHoldingsGroupWithdrawalRequestCreateTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse:
+        r"""Force Reject Holdings Group Withdrawal
+
+        Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+        :param holdings_group_id: The holdingsGroup id.
+        :param withdrawal_id: The withdrawal id.
+        :param force_reject_holdings_group_withdrawal_request_create:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalRequest(
+            holdings_group_id=holdings_group_id,
+            withdrawal_id=withdrawal_id,
+            force_reject_holdings_group_withdrawal_request_create=utils.get_pydantic_model(
+                force_reject_holdings_group_withdrawal_request_create,
+                components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceReject",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.force_reject_holdings_group_withdrawal_request_create,
+                False,
+                False,
+                "json",
+                components.ForceRejectHoldingsGroupWithdrawalRequestCreate,
+            ),
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 60000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["504", "429"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal",
+                oauth2_scopes=[],
+                security_source=self.sdk_configuration.security,
+            ),
+            request=req,
+            error_status_codes=["400", "403", "404", "4XX", "5XX"],
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse(
+                holdings_group_withdrawal=unmarshal_json_response(
+                    Optional[components.HoldingsGroupWithdrawal], http_res
+                ),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+        if utils.match_response(http_res, ["400", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.StatusData, http_res)
+            raise errors.Status(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "default", "application/json"):
+            return operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse(
+                status=unmarshal_json_response(Optional[components.Status], http_res),
+                http_meta=components.HTTPMetadata(request=req, response=http_res),
+            )
+
+        raise errors.SDKError("Unexpected response received", http_res)
+
     def simulate_create_check_deposit(
         self,
         *,

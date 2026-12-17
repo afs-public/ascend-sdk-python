@@ -41,7 +41,9 @@ class AccountsEnrollAccountResponseTypedDict(TypedDict):
     ]
     r"""OK"""
     status: NotRequired[components_status.StatusTypedDict]
-    r"""INVALID_ARGUMENT: The request is not valid, additional information may be present in the BadRequest details."""
+    r"""INVALID_ARGUMENT: The request is not valid, additional information may be present in the BadRequest details.
+    FAILED_PRECONDITION: The enrollment is not valid for the account's current enrollment state or registration type.
+    """
 
 
 class AccountsEnrollAccountResponse(BaseModel):
@@ -55,4 +57,6 @@ class AccountsEnrollAccountResponse(BaseModel):
     r"""OK"""
 
     status: Optional[components_status.Status] = None
-    r"""INVALID_ARGUMENT: The request is not valid, additional information may be present in the BadRequest details."""
+    r"""INVALID_ARGUMENT: The request is not valid, additional information may be present in the BadRequest details.
+    FAILED_PRECONDITION: The enrollment is not valid for the account's current enrollment state or registration type.
+    """

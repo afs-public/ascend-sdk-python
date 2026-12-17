@@ -346,6 +346,8 @@ class TradeAllocationTypedDict(TypedDict):
     r"""The unique identifier that is associated with an order. This is useful for associating the trade allocation with the original trade. This will be assigned a unique UUID if not provided."""
     commission_amount: NotRequired[Nullable[TradeAllocationCommissionAmountTypedDict]]
     r"""Commission amount of the trade allocation that will only be applied to the to_account_id."""
+    correction_trade_allocation_id: NotRequired[str]
+    r"""The ID of the trade allocation that replaced this one. It is set on the original trade allocation of a finished rebook when that allocation was booked from a stand-in account: the allocation is REBOOKED and its position is on the trade allocation named here. It is empty on every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account has it empty, either the replacement did not book or its ID was not recorded; contact Apex with the request_id of the rebook to find out which."""
     executing_broker: NotRequired[str]
     r"""Executing broker of the trade allocation."""
     execution_time: NotRequired[Nullable[datetime]]
@@ -434,6 +436,9 @@ class TradeAllocation(BaseModel):
 
     commission_amount: OptionalNullable[TradeAllocationCommissionAmount] = UNSET
     r"""Commission amount of the trade allocation that will only be applied to the to_account_id."""
+
+    correction_trade_allocation_id: Optional[str] = None
+    r"""The ID of the trade allocation that replaced this one. It is set on the original trade allocation of a finished rebook when that allocation was booked from a stand-in account: the allocation is REBOOKED and its position is on the trade allocation named here. It is empty on every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account has it empty, either the replacement did not book or its ID was not recorded; contact Apex with the request_id of the rebook to find out which."""
 
     executing_broker: Optional[str] = None
     r"""Executing broker of the trade allocation."""
@@ -546,6 +551,7 @@ class TradeAllocation(BaseModel):
             "broker_capacity",
             "client_order_id",
             "commission_amount",
+            "correction_trade_allocation_id",
             "executing_broker",
             "execution_time",
             "fees",

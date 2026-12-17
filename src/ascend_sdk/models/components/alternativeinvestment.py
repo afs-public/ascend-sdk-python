@@ -33,7 +33,7 @@ class CurrentPrice(BaseModel):
 
 
 class AlternativeInvestmentMailingAddressTypedDict(TypedDict):
-    r"""The issuer’s mailing address."""
+    r"""The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     address_lines: NotRequired[List[str]]
     r"""Unstructured address lines describing the lower levels of an address.
@@ -75,7 +75,7 @@ class AlternativeInvestmentMailingAddressTypedDict(TypedDict):
 
 
 class AlternativeInvestmentMailingAddress(BaseModel):
-    r"""The issuer’s mailing address."""
+    r"""The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     address_lines: Optional[List[str]] = None
     r"""Unstructured address lines describing the lower levels of an address.
@@ -127,7 +127,7 @@ class AlternativeInvestmentMailingAddress(BaseModel):
 
 
 class PhysicalAddressTypedDict(TypedDict):
-    r"""The issuer’s physical address."""
+    r"""The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     address_lines: NotRequired[List[str]]
     r"""Unstructured address lines describing the lower levels of an address.
@@ -169,7 +169,7 @@ class PhysicalAddressTypedDict(TypedDict):
 
 
 class PhysicalAddress(BaseModel):
-    r"""The issuer’s physical address."""
+    r"""The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     address_lines: Optional[List[str]] = None
     r"""Unstructured address lines describing the lower levels of an address.
@@ -256,13 +256,13 @@ class IssuerTypedDict(TypedDict):
     incorporated_region_code: NotRequired[str]
     r"""The issuer’s region of incorporation."""
     mailing_address: NotRequired[Nullable[AlternativeInvestmentMailingAddressTypedDict]]
-    r"""The issuer’s mailing address."""
+    r"""The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
     manager_crds: NotRequired[List[str]]
     r"""The issuer’s Manager CRDs."""
     phone_numbers: NotRequired[List[PhoneNumberTypedDict]]
     r"""The issuer’s phone numbers."""
     physical_address: NotRequired[Nullable[PhysicalAddressTypedDict]]
-    r"""The issuer’s physical address."""
+    r"""The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
     registration_type: NotRequired[AlternativeInvestmentRegistrationType]
     r"""The issuer’s registration type."""
     title: NotRequired[str]
@@ -287,7 +287,7 @@ class Issuer(BaseModel):
     r"""The issuer’s region of incorporation."""
 
     mailing_address: OptionalNullable[AlternativeInvestmentMailingAddress] = UNSET
-    r"""The issuer’s mailing address."""
+    r"""The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     manager_crds: Optional[List[str]] = None
     r"""The issuer’s Manager CRDs."""
@@ -296,7 +296,7 @@ class Issuer(BaseModel):
     r"""The issuer’s phone numbers."""
 
     physical_address: OptionalNullable[PhysicalAddress] = UNSET
-    r"""The issuer’s physical address."""
+    r"""The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set."""
 
     registration_type: Annotated[
         Optional[AlternativeInvestmentRegistrationType],
@@ -399,7 +399,7 @@ class PerShareFeeAmount(BaseModel):
 
 
 class RecordState(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Indicates the current state of the asset record.  The record state identifies which record types the asset allows."""
+    r"""Indicates the current state of the asset record. The record state identifies which record types the asset allows."""
 
     RECORD_STATE_UNSPECIFIED = "RECORD_STATE_UNSPECIFIED"
     ACTIVE = "ACTIVE"
@@ -447,6 +447,7 @@ class Strategy(str, Enum, metaclass=utils.OpenEnumMeta):
     COMMODITY_TRADING = "COMMODITY_TRADING"
     CTA_MANAGED_FUTURES = "CTA_MANAGED_FUTURES"
     OTHER = "OTHER"
+    DISTRESSED_SECURITIES = "DISTRESSED_SECURITIES"
 
 
 class SubscriptionFrequency(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -518,15 +519,22 @@ class AlternativeInvestmentTypedDict(TypedDict):
     asset_id: NotRequired[str]
     r"""The ID of the alternative asset specified in the request."""
     cash_distribution_allowed: NotRequired[bool]
-    r"""Indicates whether the asset allows cash distributions.   If `TRUE` the alternative order request can specify `CASH` as the `distribution type`."""
+    r"""Indicates whether the asset allows cash distributions.
+
+    If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
+    """
     current_price: NotRequired[Nullable[CurrentPriceTypedDict]]
     r"""The current price of one unit of the asset in USD."""
     cusip: NotRequired[str]
     r"""The CUSIP of the asset. It is a nine-character alphanumeric identifier used to uniquely identify securities, particularly in the United States and Canada.
 
-    A true CUSIP consists of:  - A six-character identifier for the issuer (company, municipality, etc.). - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.  - A single check digit.
+    A true CUSIP consists of:
+    - A six-character identifier for the issuer (company, municipality, etc.).
+    - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.
+    - A single check digit.
 
-    Many alternative investments assets do not have a true CUSIP.  In such cases, the system generates a synthetic CUSIP when the asset is created.
+    Many alternative investments assets do not have a true CUSIP.
+    In such cases, the system generates a synthetic CUSIP when the asset is created.
     """
     description: NotRequired[str]
     r"""A plain-text description of the asset, specified by the issuer."""
@@ -537,7 +545,10 @@ class AlternativeInvestmentTypedDict(TypedDict):
     isin: NotRequired[str]
     r"""The ISIN of the asset. It is a twelve-character alphanumeric code used to uniquely identify a security globally, as well as facilitate clearing, reporting, and settlement of trades defined by [ISO 6166](https://en.wikipedia.org/wiki/International_Securities_Identification_Number).
 
-    An ISIN consists of:  - A two-letter country code.  - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN). - A single check digit.
+    An ISIN consists of:
+    - A two-letter country code.
+    - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN).
+    - A single check digit.
 
     Not all alternative investment assets have an ISIN.
     """
@@ -558,7 +569,12 @@ class AlternativeInvestmentTypedDict(TypedDict):
     ]
     r"""The minimum purchase amount required for subsequent orders of this asset. Value is in USD."""
     name: NotRequired[str]
-    r"""The system-generated resource name of the alternative investment asset.  Format: assets/{asset}/alternativeInvestment   Note that `{asset}` will be the `asset_id` value."""
+    r"""The system-generated resource name of the alternative investment asset.
+
+    Format: assets/{asset}/alternativeInvestment
+
+    Note that `{asset}` will be the `asset_id` value.
+    """
     non_retirement_eligible: NotRequired[bool]
     r"""Indicates whether non-retirement accounts (ex: individual) are eligible to hold the alternative investment asset. - If `TRUE` then non-retirement accounts are eligible to hold the asset. - If `FALSE` then non-retirement accounts are not eligible to hold the asset."""
     per_share_fee_amount: NotRequired[Nullable[PerShareFeeAmountTypedDict]]
@@ -566,7 +582,7 @@ class AlternativeInvestmentTypedDict(TypedDict):
     pre_ipo_company_id: NotRequired[str]
     r"""The ID of the Pre IPO Company associated with the Alternative Investment. Not all Alternative Investments are associated with a Pre IPO Company."""
     record_state: NotRequired[RecordState]
-    r"""Indicates the current state of the asset record.  The record state identifies which record types the asset allows."""
+    r"""Indicates the current state of the asset record. The record state identifies which record types the asset allows."""
     redeemable: NotRequired[bool]
     r"""Indicates whether the asset is allowed to be redeemed."""
     redemption_frequency: NotRequired[RedemptionFrequency]
@@ -577,7 +593,7 @@ class AlternativeInvestmentTypedDict(TypedDict):
     If `TRUE` the alternative order request can specify `REINVESTMENT` as the `distribution type`.
     """
     retirement_eligible: NotRequired[bool]
-    r"""Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset.  - If `FALSE` then retirement accounts are not eligible to hold the asset."""
+    r"""Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset. - If `FALSE` then retirement accounts are not eligible to hold the asset."""
     share_class: NotRequired[str]
     r"""The asset’s designated share class."""
     state: NotRequired[AlternativeInvestmentState]
@@ -605,7 +621,10 @@ class AlternativeInvestment(BaseModel):
     r"""The ID of the alternative asset specified in the request."""
 
     cash_distribution_allowed: Optional[bool] = None
-    r"""Indicates whether the asset allows cash distributions.   If `TRUE` the alternative order request can specify `CASH` as the `distribution type`."""
+    r"""Indicates whether the asset allows cash distributions.
+
+    If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
+    """
 
     current_price: OptionalNullable[CurrentPrice] = UNSET
     r"""The current price of one unit of the asset in USD."""
@@ -613,9 +632,13 @@ class AlternativeInvestment(BaseModel):
     cusip: Optional[str] = None
     r"""The CUSIP of the asset. It is a nine-character alphanumeric identifier used to uniquely identify securities, particularly in the United States and Canada.
 
-    A true CUSIP consists of:  - A six-character identifier for the issuer (company, municipality, etc.). - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.  - A single check digit.
+    A true CUSIP consists of:
+    - A six-character identifier for the issuer (company, municipality, etc.).
+    - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.
+    - A single check digit.
 
-    Many alternative investments assets do not have a true CUSIP.  In such cases, the system generates a synthetic CUSIP when the asset is created.
+    Many alternative investments assets do not have a true CUSIP.
+    In such cases, the system generates a synthetic CUSIP when the asset is created.
     """
 
     description: Optional[str] = None
@@ -630,7 +653,10 @@ class AlternativeInvestment(BaseModel):
     isin: Optional[str] = None
     r"""The ISIN of the asset. It is a twelve-character alphanumeric code used to uniquely identify a security globally, as well as facilitate clearing, reporting, and settlement of trades defined by [ISO 6166](https://en.wikipedia.org/wiki/International_Securities_Identification_Number).
 
-    An ISIN consists of:  - A two-letter country code.  - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN). - A single check digit.
+    An ISIN consists of:
+    - A two-letter country code.
+    - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN).
+    - A single check digit.
 
     Not all alternative investment assets have an ISIN.
     """
@@ -658,7 +684,12 @@ class AlternativeInvestment(BaseModel):
     r"""The minimum purchase amount required for subsequent orders of this asset. Value is in USD."""
 
     name: Optional[str] = None
-    r"""The system-generated resource name of the alternative investment asset.  Format: assets/{asset}/alternativeInvestment   Note that `{asset}` will be the `asset_id` value."""
+    r"""The system-generated resource name of the alternative investment asset.
+
+    Format: assets/{asset}/alternativeInvestment
+
+    Note that `{asset}` will be the `asset_id` value.
+    """
 
     non_retirement_eligible: Optional[bool] = None
     r"""Indicates whether non-retirement accounts (ex: individual) are eligible to hold the alternative investment asset. - If `TRUE` then non-retirement accounts are eligible to hold the asset. - If `FALSE` then non-retirement accounts are not eligible to hold the asset."""
@@ -672,7 +703,7 @@ class AlternativeInvestment(BaseModel):
     record_state: Annotated[
         Optional[RecordState], PlainValidator(validate_open_enum(False))
     ] = None
-    r"""Indicates the current state of the asset record.  The record state identifies which record types the asset allows."""
+    r"""Indicates the current state of the asset record. The record state identifies which record types the asset allows."""
 
     redeemable: Optional[bool] = None
     r"""Indicates whether the asset is allowed to be redeemed."""
@@ -689,7 +720,7 @@ class AlternativeInvestment(BaseModel):
     """
 
     retirement_eligible: Optional[bool] = None
-    r"""Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset.  - If `FALSE` then retirement accounts are not eligible to hold the asset."""
+    r"""Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset. - If `FALSE` then retirement accounts are not eligible to hold the asset."""
 
     share_class: Optional[str] = None
     r"""The asset’s designated share class."""

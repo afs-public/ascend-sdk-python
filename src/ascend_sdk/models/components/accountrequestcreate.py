@@ -9,6 +9,7 @@ from .catreporterinformationcreate import (
     CatReporterInformationCreate,
     CatReporterInformationCreateTypedDict,
 )
+from .financialsourcecreate import FinancialSourceCreate, FinancialSourceCreateTypedDict
 from .identifiercreate import IdentifierCreate, IdentifierCreateTypedDict
 from .interestedpartycreate import InterestedPartyCreate, InterestedPartyCreateTypedDict
 from .investmentprofilecreate import (
@@ -72,6 +73,8 @@ class AccountRequestCreateTypedDict(TypedDict):
     r"""The previous account ID associated with the account; Must be unique"""
     primary_registered_rep_id: NotRequired[str]
     r"""The primary registered representative for the account"""
+    sources_of_funds: NotRequired[List[FinancialSourceCreateTypedDict]]
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
     tax_profile: NotRequired[AccountTaxProfileCreateTypedDict]
     r"""The account tax profile."""
     trusted_contacts: NotRequired[List[TrustedContactCreateTypedDict]]
@@ -131,6 +134,9 @@ class AccountRequestCreate(BaseModel):
 
     primary_registered_rep_id: Optional[str] = None
     r"""The primary registered representative for the account"""
+
+    sources_of_funds: Optional[List[FinancialSourceCreate]] = None
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
 
     tax_profile: Optional[AccountTaxProfileCreate] = None
     r"""The account tax profile."""

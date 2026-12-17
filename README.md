@@ -329,6 +329,7 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 * [update_interested_party](docs/sdks/accountmanagement/README.md#update_interested_party) - Update Interested Party
 * [delete_interested_party](docs/sdks/accountmanagement/README.md#delete_interested_party) - Delete Interested Party
 * [list_available_restrictions](docs/sdks/accountmanagement/README.md#list_available_restrictions) - List Available Restrictions
+* [list_restrictions](docs/sdks/accountmanagement/README.md#list_restrictions) - List Restrictions
 * [create_restriction](docs/sdks/accountmanagement/README.md#create_restriction) - Create Restriction
 * [end_restriction](docs/sdks/accountmanagement/README.md#end_restriction) - End Restriction
 * [create_note](docs/sdks/accountmanagement/README.md#create_note) - Create Note (Account)
@@ -376,6 +377,11 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 * [get_alternative_order](docs/sdks/alternativeorders/README.md#get_alternative_order) - Get Alternative Order
 * [retrieve_pending_investor_actions](docs/sdks/alternativeorders/README.md#retrieve_pending_investor_actions) - Get Pending Investor Actions
 * [settle_alternative_order](docs/sdks/alternativeorders/README.md#settle_alternative_order) - Simulate Alternative Order Booking
+
+### [alternative_prospective_offerings](docs/sdks/alternativeprospectiveofferings/README.md)
+
+* [list_alternative_prospective_offerings](docs/sdks/alternativeprospectiveofferings/README.md#list_alternative_prospective_offerings) - List Prospective Offerings
+* [get_alternative_prospective_offering](docs/sdks/alternativeprospectiveofferings/README.md#get_alternative_prospective_offering) - Get Prospective Offering
 
 ### [asset_trading_config](docs/sdks/assettradingconfig/README.md)
 
@@ -464,6 +470,39 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 * [retrieve_quote](docs/sdks/fixedincomepricing/README.md#retrieve_quote) - Retrieve Quote
 * [retrieve_fixed_income_marks](docs/sdks/fixedincomepricing/README.md#retrieve_fixed_income_marks) - Retrieve Fixed Income Marks
 
+### [holdings_group_management](docs/sdks/holdingsgroupmanagement/README.md)
+
+* [create_holdings_group](docs/sdks/holdingsgroupmanagement/README.md#create_holdings_group) - Create Holdings Group
+* [list_holdings_groups](docs/sdks/holdingsgroupmanagement/README.md#list_holdings_groups) - List Holdings Groups
+* [get_holdings_group](docs/sdks/holdingsgroupmanagement/README.md#get_holdings_group) - Get Holdings Group
+* [enroll_holdings_group](docs/sdks/holdingsgroupmanagement/README.md#enroll_holdings_group) - Enroll Holdings Group
+* [list_entitlements](docs/sdks/holdingsgroupmanagement/README.md#list_entitlements) - List Holdings Group Entitlements
+* [list_restrictions](docs/sdks/holdingsgroupmanagement/README.md#list_restrictions) - List Holdings Group Restrictions
+* [create_restriction](docs/sdks/holdingsgroupmanagement/README.md#create_restriction) - Create Holdings Group Restriction
+* [end_restriction](docs/sdks/holdingsgroupmanagement/README.md#end_restriction) - End Holdings Group Restriction
+* [close_holdings_group](docs/sdks/holdingsgroupmanagement/README.md#close_holdings_group) - Close Holdings Group
+* [list_available_enrollments](docs/sdks/holdingsgroupmanagement/README.md#list_available_enrollments) - List Available Enrollments (by Holdings Group)
+* [list_enrollments](docs/sdks/holdingsgroupmanagement/README.md#list_enrollments) - List Holdings Group Enrollments
+* [deactivate_enrollment](docs/sdks/holdingsgroupmanagement/README.md#deactivate_enrollment) - Deactivate Enrollment (Holdings Group)
+
+### [holdings_group_transfers](docs/sdks/holdingsgrouptransfers/README.md)
+
+* [create_holdings_group_deposit](docs/sdks/holdingsgrouptransfers/README.md#create_holdings_group_deposit) - Create Holdings Group Deposit
+* [get_holdings_group_deposit](docs/sdks/holdingsgrouptransfers/README.md#get_holdings_group_deposit) - Get Holdings Group Deposit
+* [cancel_holdings_group_deposit](docs/sdks/holdingsgrouptransfers/README.md#cancel_holdings_group_deposit) - Cancel Holdings Group Deposit
+* [create_holdings_group_withdrawal](docs/sdks/holdingsgrouptransfers/README.md#create_holdings_group_withdrawal) - Create Holdings Group Withdrawal
+* [get_holdings_group_withdrawal](docs/sdks/holdingsgrouptransfers/README.md#get_holdings_group_withdrawal) - Get Holdings Group Withdrawal
+* [cancel_holdings_group_withdrawal](docs/sdks/holdingsgrouptransfers/README.md#cancel_holdings_group_withdrawal) - Cancel Holdings Group Withdrawal
+* [locate_holdings_group_report](docs/sdks/holdingsgrouptransfers/README.md#locate_holdings_group_report) - Locate Holdings Group Report
+
+### [indication_of_interests](docs/sdks/indicationofinterests/README.md)
+
+* [create_indication_of_interest](docs/sdks/indicationofinterests/README.md#create_indication_of_interest) - Create Indication of Interest
+* [list_indication_of_interests](docs/sdks/indicationofinterests/README.md#list_indication_of_interests) - List Indication of Interests
+* [get_indication_of_interest](docs/sdks/indicationofinterests/README.md#get_indication_of_interest) - Get Indication of Interest
+* [update_indication_of_interest](docs/sdks/indicationofinterests/README.md#update_indication_of_interest) - Update Indication of Interest
+* [delete_indication_of_interest](docs/sdks/indicationofinterests/README.md#delete_indication_of_interest) - Delete Indication of Interest
+
 ### [instant_cash_transfer_ict](docs/sdks/instantcashtransferict/README.md)
 
 * [create_ict_deposit](docs/sdks/instantcashtransferict/README.md#create_ict_deposit) - Create ICT Deposit
@@ -521,6 +560,7 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 * [get_option_order](docs/sdks/optionorders/README.md#get_option_order) - Get Option Order
 * [cancel_option_order](docs/sdks/optionorders/README.md#cancel_option_order) - Cancel Option Order
 * [set_option_extra_reporting_data](docs/sdks/optionorders/README.md#set_option_extra_reporting_data) - Set Option Extra Reporting Data
+* [report_rejected_option_order](docs/sdks/optionorders/README.md#report_rejected_option_order) - Report Rejected Option Order
 
 ### [orders](docs/sdks/orders/README.md)
 
@@ -529,6 +569,7 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 * [get_order](docs/sdks/orders/README.md#get_order) - Get Order
 * [cancel_order](docs/sdks/orders/README.md#cancel_order) - Cancel Order
 * [set_extra_reporting_data](docs/sdks/orders/README.md#set_extra_reporting_data) - Set Extra Reporting Data
+* [report_rejected_order](docs/sdks/orders/README.md#report_rejected_order) - Report Rejected Order
 * [list_correspondent_orders](docs/sdks/orders/README.md#list_correspondent_orders) - List Correspondent Orders
 
 ### [person_management](docs/sdks/personmanagement/README.md)
@@ -565,6 +606,11 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 ### [pre_ipo_news_events](docs/sdks/preiponewsevents/README.md)
 
 * [list_pre_ipo_company_news_events](docs/sdks/preiponewsevents/README.md#list_pre_ipo_company_news_events) - List Pre IPO Company News Events
+
+### [pre_ipo_prices](docs/sdks/preipoprices/README.md)
+
+* [list_pre_ipo_company_prices](docs/sdks/preipoprices/README.md#list_pre_ipo_company_prices) - List Pre IPO Company Prices
+* [get_pre_ipo_company_price](docs/sdks/preipoprices/README.md#get_pre_ipo_company_price) - Get Pre IPO Company Price
 
 ### [pre_ipo_research_documents](docs/sdks/preiporesearchdocuments/README.md)
 
@@ -624,6 +670,10 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 
 ### [test_simulation](docs/sdks/testsimulation/README.md)
 
+* [force_approve_holdings_group_deposit](docs/sdks/testsimulation/README.md#force_approve_holdings_group_deposit) - Force Approve Holdings Group Deposit
+* [force_reject_holdings_group_deposit](docs/sdks/testsimulation/README.md#force_reject_holdings_group_deposit) - Force Reject Holdings Group Deposit
+* [force_approve_holdings_group_withdrawal](docs/sdks/testsimulation/README.md#force_approve_holdings_group_withdrawal) - Force Approve Holdings Group Withdrawal
+* [force_reject_holdings_group_withdrawal](docs/sdks/testsimulation/README.md#force_reject_holdings_group_withdrawal) - Force Reject Holdings Group Withdrawal
 * [simulate_create_check_deposit](docs/sdks/testsimulation/README.md#simulate_create_check_deposit) - Simulate Check Deposit Creation
 * [force_approve_check_deposit](docs/sdks/testsimulation/README.md#force_approve_check_deposit) - Check Deposit Approval
 * [force_approve_ach_deposit](docs/sdks/testsimulation/README.md#force_approve_ach_deposit) - ACH Deposit Approval

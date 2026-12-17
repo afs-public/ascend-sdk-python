@@ -53,3 +53,4 @@ The type of fee being assessed
 | `CONFIRM`                                | CONFIRM                                  |
 | `CLEARING`                               | CLEARING                                 |
 | `PROMOTIONAL_CREDIT_CLAWBACK`            | PROMOTIONAL_CREDIT_CLAWBACK              |
+| `SETTLEMENT`                             | SETTLEMENT                               |

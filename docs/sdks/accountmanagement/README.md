@@ -20,6 +20,7 @@
 * [update_interested_party](#update_interested_party) - Update Interested Party
 * [delete_interested_party](#delete_interested_party) - Delete Interested Party
 * [list_available_restrictions](#list_available_restrictions) - List Available Restrictions
+* [list_restrictions](#list_restrictions) - List Restrictions
 * [create_restriction](#create_restriction) - Create Restriction
 * [end_restriction](#end_restriction) - End Restriction
 * [create_note](#create_note) - Create Note (Account)
@@ -849,6 +850,64 @@ with SDK(
 ### Response
 
 **[operations.AccountsListAvailableRestrictionsResponse](../../models/operations/accountslistavailablerestrictionsresponse.md)**
+
+### Errors
+
+| Error Type       | Status Code      | Content Type     |
+| ---------------- | ---------------- | ---------------- |
+| errors.Status    | 400, 403, 404    | application/json |
+| errors.Status    | 500, 503         | application/json |
+| errors.SDKError  | 4XX, 5XX         | \*/\*            |
+
+## list_restrictions
+
+Gets a list of Restrictions on an Account, including both active and historical restrictions.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="Accounts_ListRestrictions" method="get" path="/accounts/v1/accounts/{account_id}/restrictions" -->
+```python
+from ascend_sdk import SDK
+from ascend_sdk.models import components
+
+
+with SDK(
+    security=components.Security(
+        api_key="ABCDEFGHIJ0123456789abcdefghij0123456789",
+        service_account_creds=components.ServiceAccountCreds(
+            private_key="-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+            name="FinFirm",
+            organization="correspondents/00000000-0000-0000-0000-000000000000",
+            type="serviceAccount",
+        ),
+    ),
+) as sdk:
+
+    res = sdk.account_management.list_restrictions(request={
+        "account_id": "01HC3MAQ4DR9QN1V8MJ4CN1HMK",
+        "page_size": 50,
+        "page_token": "4ZHd3wAaMD1IQ0ZKS2BKV0FSRVdLW4VLWkY1R1B3MU4",
+        "order_by": "create_time desc",
+        "filter_": "active == true",
+    })
+
+    assert res.list_restrictions_response is not None
+
+    # Handle response
+    print(res.list_restrictions_response)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `request`                                                                                                | [operations.AccountsListRestrictionsRequest](../../models/operations/accountslistrestrictionsrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `retries`                                                                                                | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                         | :heavy_minus_sign:                                                                                       | Configuration to override the default retry behavior of the client.                                      |
+
+### Response
+
+**[operations.AccountsListRestrictionsResponse](../../models/operations/accountslistrestrictionsresponse.md)**
 
 ### Errors
 

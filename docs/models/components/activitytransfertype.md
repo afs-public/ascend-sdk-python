@@ -18,3 +18,5 @@ Provides more granular detail on the purpose of transfer
 | `STOCK_REWARD`              | STOCK_REWARD                |
 | `TOKENIZATION_TRANSFER`     | TOKENIZATION_TRANSFER       |
 | `ESCHEATMENT`               | ESCHEATMENT                 |
+| `RETIREMENT_JOURNAL`        | RETIREMENT_JOURNAL          |
+| `POSITION_TRANSFER`         | POSITION_TRANSFER           |

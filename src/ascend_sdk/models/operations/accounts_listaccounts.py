@@ -71,6 +71,8 @@ class AccountsListAccountsRequestTypedDict(TypedDict):
     `create_time` with format of timestamp(\"2025-08-13T18:31:40Z\")
     `parties.legal_natural_person.investigation_id`
     `parties.legal_entity.investigation_id`
+    `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+    compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
     """
     view: NotRequired[View]
     r"""The view to return. Defaults to `BASIC`."""
@@ -141,6 +143,8 @@ class AccountsListAccountsRequest(BaseModel):
     `create_time` with format of timestamp(\"2025-08-13T18:31:40Z\")
     `parties.legal_natural_person.investigation_id`
     `parties.legal_entity.investigation_id`
+    `returned_mail.returned_mail_boolean` and `returned_mail.returned_mail_restricted_boolean`,
+    compared to `true` or `false`, e.g. `returned_mail.returned_mail_boolean == true`
     """
 
     view: Annotated[

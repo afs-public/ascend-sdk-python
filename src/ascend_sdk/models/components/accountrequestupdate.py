@@ -9,6 +9,7 @@ from .catreporterinformationupdate import (
     CatReporterInformationUpdate,
     CatReporterInformationUpdateTypedDict,
 )
+from .financialsourceupdate import FinancialSourceUpdate, FinancialSourceUpdateTypedDict
 from .identifierupdate import IdentifierUpdate, IdentifierUpdateTypedDict
 from .interestedpartyupdate import InterestedPartyUpdate, InterestedPartyUpdateTypedDict
 from .investmentprofileupdate import (
@@ -68,6 +69,8 @@ class AccountRequestUpdateTypedDict(TypedDict):
     r"""Parties associated with the account (e.g. custodian)."""
     primary_registered_rep_id: NotRequired[str]
     r"""The primary registered representative for the account"""
+    sources_of_funds: NotRequired[List[FinancialSourceUpdateTypedDict]]
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
     tax_profile: NotRequired[AccountTaxProfileUpdateTypedDict]
     r"""The account tax profile."""
     trusted_contacts: NotRequired[List[TrustedContactUpdateTypedDict]]
@@ -122,6 +125,9 @@ class AccountRequestUpdate(BaseModel):
 
     primary_registered_rep_id: Optional[str] = None
     r"""The primary registered representative for the account"""
+
+    sources_of_funds: Optional[List[FinancialSourceUpdate]] = None
+    r"""Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata"""
 
     tax_profile: Optional[AccountTaxProfileUpdate] = None
     r"""The account tax profile."""

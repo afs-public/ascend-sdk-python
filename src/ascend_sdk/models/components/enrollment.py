@@ -2291,6 +2291,35 @@ class FuturesEnrollmentMetadata(BaseModel):
         return m
 
 
+class HoldingsGroupEnrollmentMetadataTypedDict(TypedDict):
+    r"""Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type"""
+
+    legal_tax_region_code: NotRequired[str]
+    r"""The country of residence of the account holder for tax purposes. ISO 3166-1 alpha-2 format."""
+    treaty_benefits_requested: NotRequired[bool]
+    r"""Indicates whether the investor is claiming treaty benefits for reduced tax withholding rates."""
+    treaty_region_code: NotRequired[str]
+    r"""The treaty country to be used for tax withholding calculations. ISO 3166-1 alpha-2 format."""
+    w8_certified: NotRequired[bool]
+    r"""Indicates whether the account holder has a valid W-8 certification on file for tax treaty purposes."""
+
+
+class HoldingsGroupEnrollmentMetadata(BaseModel):
+    r"""Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type"""
+
+    legal_tax_region_code: Optional[str] = None
+    r"""The country of residence of the account holder for tax purposes. ISO 3166-1 alpha-2 format."""
+
+    treaty_benefits_requested: Optional[bool] = None
+    r"""Indicates whether the investor is claiming treaty benefits for reduced tax withholding rates."""
+
+    treaty_region_code: Optional[str] = None
+    r"""The treaty country to be used for tax withholding calculations. ISO 3166-1 alpha-2 format."""
+
+    w8_certified: Optional[bool] = None
+    r"""Indicates whether the account holder has a valid W-8 certification on file for tax treaty purposes."""
+
+
 class EnrollmentIndividualEnrollmentMetadataDividendReinvestmentPlan(
     str, Enum, metaclass=utils.OpenEnumMeta
 ):
@@ -3788,6 +3817,7 @@ class EnrollmentOperatingPurpose(str, Enum, metaclass=utils.OpenEnumMeta):
     SETTLEMENT = "SETTLEMENT"
     TRANSFER_LOCATION = "TRANSFER_LOCATION"
     CONTROL_DEPOSITORY = "CONTROL_DEPOSITORY"
+    AVERAGE_PRICE = "AVERAGE_PRICE"
 
 
 class EnrollmentTaxAuthority(str, Enum, metaclass=utils.OpenEnumMeta):
@@ -3886,7 +3916,7 @@ class OperatingEnrollmentMetadataTypedDict(TypedDict):
     operating_purpose: NotRequired[EnrollmentOperatingPurpose]
     r"""The purpose of the operating account."""
     represents_foreign_entity: NotRequired[bool]
-    r"""Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code."""
+    r"""Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic)."""
     subtitle: NotRequired[str]
     r"""Optional subtitle for the operating purpose"""
     tax_withholding_metadata: NotRequired[Nullable[TaxWithholdingMetadataTypedDict]]
@@ -3902,7 +3932,7 @@ class OperatingEnrollmentMetadata(BaseModel):
     r"""The purpose of the operating account."""
 
     represents_foreign_entity: Optional[bool] = None
-    r"""Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code."""
+    r"""Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic)."""
 
     subtitle: Optional[str] = None
     r"""Optional subtitle for the operating purpose"""
@@ -4978,6 +5008,7 @@ class EnrollmentType1(str, Enum, metaclass=utils.OpenEnumMeta):
     REGISTRATION_FUTURES = "REGISTRATION_FUTURES"
     EVENT_CONTRACTS_KALSHI = "EVENT_CONTRACTS_KALSHI"
     REGISTRATION_CUSTODIAL_IRA_ROTH = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+    REGISTRATION_HOLDINGS_GROUP = "REGISTRATION_HOLDINGS_GROUP"
 
 
 class VirtualAccountNumberEnrollmentMetadataTypedDict(TypedDict):
@@ -5040,6 +5071,10 @@ class EnrollmentTypedDict(TypedDict):
         Nullable[FuturesEnrollmentMetadataTypedDict]
     ]
     r"""Metadata for the REGISTRATION_FUTURES enrollment type"""
+    holdings_group_enrollment_metadata: NotRequired[
+        Nullable[HoldingsGroupEnrollmentMetadataTypedDict]
+    ]
+    r"""Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type"""
     individual_enrollment_metadata: NotRequired[
         Nullable[IndividualEnrollmentMetadataTypedDict]
     ]
@@ -5101,7 +5136,7 @@ class EnrollmentTypedDict(TypedDict):
     ]
     r"""Metadata for the REGISTRATION_PARTNERSHIP enrollment type"""
     principal_approver_id: NotRequired[str]
-    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver."""
+    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead."""
     sole_proprietorship_enrollment_metadata: NotRequired[
         Nullable[SoleProprietorshipEnrollmentMetadataTypedDict]
     ]
@@ -5170,6 +5205,11 @@ class Enrollment(BaseModel):
 
     futures_enrollment_metadata: OptionalNullable[FuturesEnrollmentMetadata] = UNSET
     r"""Metadata for the REGISTRATION_FUTURES enrollment type"""
+
+    holdings_group_enrollment_metadata: OptionalNullable[
+        HoldingsGroupEnrollmentMetadata
+    ] = UNSET
+    r"""Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type"""
 
     individual_enrollment_metadata: OptionalNullable[IndividualEnrollmentMetadata] = (
         UNSET
@@ -5242,7 +5282,7 @@ class Enrollment(BaseModel):
     r"""Metadata for the REGISTRATION_PARTNERSHIP enrollment type"""
 
     principal_approver_id: Optional[str] = None
-    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver."""
+    r"""The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead."""
 
     sole_proprietorship_enrollment_metadata: OptionalNullable[
         SoleProprietorshipEnrollmentMetadata
@@ -5285,6 +5325,7 @@ class Enrollment(BaseModel):
             "foreign_joint_account_enrollment_metadata",
             "fpsl_enrollment_metadata",
             "futures_enrollment_metadata",
+            "holdings_group_enrollment_metadata",
             "individual_enrollment_metadata",
             "ira_beneficiary_enrollment_metadata",
             "ira_rollover_enrollment_metadata",
@@ -5320,6 +5361,7 @@ class Enrollment(BaseModel):
             "foreign_joint_account_enrollment_metadata",
             "fpsl_enrollment_metadata",
             "futures_enrollment_metadata",
+            "holdings_group_enrollment_metadata",
             "individual_enrollment_metadata",
             "ira_beneficiary_enrollment_metadata",
             "ira_rollover_enrollment_metadata",

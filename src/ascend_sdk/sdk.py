@@ -28,6 +28,9 @@ if TYPE_CHECKING:
     )
     from ascend_sdk.alternative_investments import AlternativeInvestments
     from ascend_sdk.alternative_orders import AlternativeOrders
+    from ascend_sdk.alternative_prospective_offerings import (
+        AlternativeProspectiveOfferings,
+    )
     from ascend_sdk.asset_trading_config import AssetTradingConfig
     from ascend_sdk.assets import Assets
     from ascend_sdk.authentication import Authentication
@@ -41,6 +44,9 @@ if TYPE_CHECKING:
     from ascend_sdk.enrollments_and_agreements import EnrollmentsAndAgreements
     from ascend_sdk.fees_and_credits import FeesAndCredits
     from ascend_sdk.fixed_income_pricing import FixedIncomePricing
+    from ascend_sdk.holdings_group_management import HoldingsGroupManagement
+    from ascend_sdk.holdings_group_transfers import HoldingsGroupTransfers
+    from ascend_sdk.indication_of_interests import IndicationOfInterests
     from ascend_sdk.instant_cash_transfer_ict_ import InstantCashTransferICT
     from ascend_sdk.investigations import Investigations
     from ascend_sdk.investor_docs import InvestorDocs
@@ -54,6 +60,7 @@ if TYPE_CHECKING:
     from ascend_sdk.pre_ipo_companies import PreIPOCompanies
     from ascend_sdk.pre_ipo_funding_rounds import PreIPOFundingRounds
     from ascend_sdk.pre_ipo_news_events import PreIPONewsEvents
+    from ascend_sdk.pre_ipo_prices import PreIPOPrices
     from ascend_sdk.pre_ipo_research_documents import PreIPOResearchDocuments
     from ascend_sdk.reader import Reader
     from ascend_sdk.retirements import Retirements
@@ -75,15 +82,17 @@ class SDK(BaseSDK):
     account_creation: "AccountCreation"
     account_management: "AccountManagement"
     enrollments_and_agreements: "EnrollmentsAndAgreements"
+    holdings_group_management: "HoldingsGroupManagement"
     investigations: "Investigations"
     bank_relationships: "BankRelationships"
     ach_transfers: "ACHTransfers"
     instant_cash_transfer_ict: "InstantCashTransferICT"
+    holdings_group_transfers: "HoldingsGroupTransfers"
+    test_simulation: "TestSimulation"
     retirements: "Retirements"
     journals: "Journals"
     schedule_transfers: "ScheduleTransfers"
     checks: "Checks"
-    test_simulation: "TestSimulation"
     wires: "Wires"
     position_journals: "PositionJournals"
     cash_balances: "CashBalances"
@@ -98,10 +107,13 @@ class SDK(BaseSDK):
     alternative_orders: "AlternativeOrders"
     alternative_investments: "AlternativeInvestments"
     alternative_investment_documents: "AlternativeInvestmentDocuments"
+    indication_of_interests: "IndicationOfInterests"
     pre_ipo_companies: "PreIPOCompanies"
     pre_ipo_news_events: "PreIPONewsEvents"
     pre_ipo_research_documents: "PreIPOResearchDocuments"
     pre_ipo_funding_rounds: "PreIPOFundingRounds"
+    pre_ipo_prices: "PreIPOPrices"
+    alternative_prospective_offerings: "AlternativeProspectiveOfferings"
     trade_booking: "TradeBooking"
     trade_allocation: "TradeAllocation"
     assets: "Assets"
@@ -122,6 +134,10 @@ class SDK(BaseSDK):
             "ascend_sdk.enrollments_and_agreements",
             "EnrollmentsAndAgreements",
         ),
+        "holdings_group_management": (
+            "ascend_sdk.holdings_group_management",
+            "HoldingsGroupManagement",
+        ),
         "investigations": ("ascend_sdk.investigations", "Investigations"),
         "bank_relationships": ("ascend_sdk.bank_relationships", "BankRelationships"),
         "ach_transfers": ("ascend_sdk.ach_transfers", "ACHTransfers"),
@@ -129,11 +145,15 @@ class SDK(BaseSDK):
             "ascend_sdk.instant_cash_transfer_ict_",
             "InstantCashTransferICT",
         ),
+        "holdings_group_transfers": (
+            "ascend_sdk.holdings_group_transfers",
+            "HoldingsGroupTransfers",
+        ),
+        "test_simulation": ("ascend_sdk.test_simulation", "TestSimulation"),
         "retirements": ("ascend_sdk.retirements", "Retirements"),
         "journals": ("ascend_sdk.journals", "Journals"),
         "schedule_transfers": ("ascend_sdk.schedule_transfers", "ScheduleTransfers"),
         "checks": ("ascend_sdk.checks", "Checks"),
-        "test_simulation": ("ascend_sdk.test_simulation", "TestSimulation"),
         "wires": ("ascend_sdk.wires", "Wires"),
         "position_journals": ("ascend_sdk.position_journals", "PositionJournals"),
         "cash_balances": ("ascend_sdk.cash_balances", "CashBalances"),
@@ -163,6 +183,10 @@ class SDK(BaseSDK):
             "ascend_sdk.alternative_investment_documents",
             "AlternativeInvestmentDocuments",
         ),
+        "indication_of_interests": (
+            "ascend_sdk.indication_of_interests",
+            "IndicationOfInterests",
+        ),
         "pre_ipo_companies": ("ascend_sdk.pre_ipo_companies", "PreIPOCompanies"),
         "pre_ipo_news_events": ("ascend_sdk.pre_ipo_news_events", "PreIPONewsEvents"),
         "pre_ipo_research_documents": (
@@ -172,6 +196,11 @@ class SDK(BaseSDK):
         "pre_ipo_funding_rounds": (
             "ascend_sdk.pre_ipo_funding_rounds",
             "PreIPOFundingRounds",
+        ),
+        "pre_ipo_prices": ("ascend_sdk.pre_ipo_prices", "PreIPOPrices"),
+        "alternative_prospective_offerings": (
+            "ascend_sdk.alternative_prospective_offerings",
+            "AlternativeProspectiveOfferings",
         ),
         "trade_booking": ("ascend_sdk.trade_booking", "TradeBooking"),
         "trade_allocation": ("ascend_sdk.trade_allocation", "TradeAllocation"),

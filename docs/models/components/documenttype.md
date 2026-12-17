@@ -120,3 +120,4 @@ Describes the contents of a document and how it is used; Required for all accoun
 | `OPTIONS_AGREEMENT`                            | OPTIONS_AGREEMENT                              |
 | `STATE_WAIVER_FORM`                            | STATE_WAIVER_FORM                              |
 | `ALTS_SUBSCRIPTION_AGREEMENT`                  | ALTS_SUBSCRIPTION_AGREEMENT                    |
+| `CHANGE_OF_BENEFICIARY_DESIGNATION_FORM`       | CHANGE_OF_BENEFICIARY_DESIGNATION_FORM         |

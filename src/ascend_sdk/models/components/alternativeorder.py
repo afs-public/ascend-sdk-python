@@ -33,7 +33,7 @@ class AlternativeOrderCumulativeNotionalValue(BaseModel):
 
 
 class AlternativeOrderDistributionType(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
+    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
 
     DISTRIBUTION_TYPE_UNSPECIFIED = "DISTRIBUTION_TYPE_UNSPECIFIED"
     CASH = "CASH"
@@ -88,14 +88,14 @@ class AlternativeOrderOrderStatus(str, Enum, metaclass=utils.OpenEnumMeta):
 
 
 class AlternativeOrderQuantityTypedDict(TypedDict):
-    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Only relevant to redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
+    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - May only be set for redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
 
     value: NotRequired[str]
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
 
 
 class AlternativeOrderQuantity(BaseModel):
-    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Only relevant to redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
+    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - May only be set for redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
 
     value: Optional[str] = None
     r"""The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details"""
@@ -154,11 +154,11 @@ class AlternativeOrderTypedDict(TypedDict):
     currency_code: NotRequired[str]
     r"""The currency code of the order. Supports only \"USD\" and will default to \"USD\" if unspecified in the request."""
     distribution_type: NotRequired[AlternativeOrderDistributionType]
-    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
+    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
     filled_quantity: NotRequired[Nullable[AlternativeOrderFilledQuantityTypedDict]]
     r"""The actual filled share quantity of the order, which is determined after the issuer accepts the order. May differ from the requested `quantity`."""
     full: NotRequired[bool]
-    r"""Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may allow only partial redemption. - Not relevant to subscription orders."""
+    r"""Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may allow only partial redemption. - Must not be set for subscription orders."""
     identifier: NotRequired[str]
     r"""The asset identifier value, dependent on enum value set for `identifier_type`.
 
@@ -178,7 +178,7 @@ class AlternativeOrderTypedDict(TypedDict):
     order_status: NotRequired[AlternativeOrderOrderStatus]
     r"""The order’s status at the time of the response."""
     quantity: NotRequired[Nullable[AlternativeOrderQuantityTypedDict]]
-    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Only relevant to redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
+    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - May only be set for redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
     settlement_date: NotRequired[Nullable[SettlementDateTypedDict]]
     r"""The date the order will be/was settled. Value will be `null` until the issuer sets a settlement date."""
     side: NotRequired[AlternativeOrderSide]
@@ -219,13 +219,13 @@ class AlternativeOrder(BaseModel):
         Optional[AlternativeOrderDistributionType],
         PlainValidator(validate_open_enum(False)),
     ] = None
-    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Not relevant for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
+    r"""Identifies the distribution type for buy side orders (that is, when `side` value = `BUY`). - Orders will be rejected if the alternative investment asset does not allow the requested distribution type. - Must not be set for sell orders (that is, when `side` value = `SELL`). - Confirm the asset’s `cash_distribution_allowed` and `reinvestment_distribution_allowed` properties to know what it allows."""
 
     filled_quantity: OptionalNullable[AlternativeOrderFilledQuantity] = UNSET
     r"""The actual filled share quantity of the order, which is determined after the issuer accepts the order. May differ from the requested `quantity`."""
 
     full: Optional[bool] = None
-    r"""Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may allow only partial redemption. - Not relevant to subscription orders."""
+    r"""Indicates whether this order is for a full redemption (as in, all shares redeemed). - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Note that the issuer may allow only partial redemption. - Must not be set for subscription orders."""
 
     identifier: Optional[str] = None
     r"""The asset identifier value, dependent on enum value set for `identifier_type`.
@@ -256,7 +256,7 @@ class AlternativeOrder(BaseModel):
     r"""The order’s status at the time of the response."""
 
     quantity: OptionalNullable[AlternativeOrderQuantity] = UNSET
-    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - Only relevant to redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
+    r"""The requested quantity of shares for the order. - Orders can specify only one of `full`, `notional_value`, or `quantity`. - May only be set for redemption orders. - The value must be positive. - Note that the issuer may allow only an order for less than the requested quantity."""
 
     settlement_date: OptionalNullable[SettlementDate] = UNSET
     r"""The date the order will be/was settled. Value will be `null` until the issuer sets a settlement date."""

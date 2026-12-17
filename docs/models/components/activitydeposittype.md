@@ -16,3 +16,4 @@ The mechanism by which funds were deposited
 | `ICT`                                | ICT                                  |
 | `JOURNAL`                            | JOURNAL                              |
 | `EXTERNAL_ACH`                       | EXTERNAL_ACH                         |
+| `HOLDINGS_GROUP`                     | HOLDINGS_GROUP                       |
